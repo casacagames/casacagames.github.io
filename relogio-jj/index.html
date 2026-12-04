@@ -168,11 +168,60 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
 </div>
 
+<style>
+/* ---- layout vertical (celular em pé): palco 9:16, medidas relativas à largura de 720 */
+.stage.portrait{width:720px;height:1280px}
+.portrait #setup{padding:5cqw 5cqw 6cqw;gap:4cqw}
+.portrait .hd{display:flex;flex-direction:column;gap:3cqw;padding-top:4cqw}
+.portrait .logo{justify-self:auto;width:26cqw}
+.portrait .hd h1 small{font-size:3.6cqw}
+.portrait .hd h1 span{font-size:11cqw}
+.portrait .tg,.portrait .fsb{top:4cqw;width:8cqw;height:8cqw}
+.portrait .tg{right:5cqw}.portrait .fsb{right:15cqw}.portrait .fsb.ins{right:25cqw}
+.portrait .tip{top:14cqw;right:5cqw;max-width:70cqw;font-size:3.4cqw;padding:2.4cqw 3cqw}
+.portrait .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;align-content:start}
+.portrait .card{padding:3.6cqw;gap:2cqw;border-radius:2.4cqw}
+.portrait .card:nth-child(3){grid-column:1/-1}
+.portrait .card h2{font-size:4.4cqw}
+.portrait .card .hint{font-size:3cqw}
+.portrait .f label{font-size:2.8cqw}
+.portrait .f input{font-size:10cqw;border-radius:1.6cqw;padding:1.2cqw .6cqw .4cqw}
+.portrait .sep{font-size:8cqw;padding-bottom:1.6cqw}
+.portrait .card .rnd label{font-size:4cqw}
+.portrait .card .rnd input{width:22cqw}
+.portrait .card .tot input{font-size:9cqw}
+.portrait .card .tot .sep{font-size:7cqw}
+.portrait .auto{font-size:2.8cqw;text-align:center}
+.portrait .ft{flex-wrap:wrap;gap:3cqw;justify-content:space-between}
+.portrait .sum{flex:1 1 100%;font-size:3.6cqw;text-align:center}
+.portrait .vol{font-size:3.4cqw;flex:1 1 100%;justify-content:center}.portrait .vol input{width:50cqw}
+.portrait .ghost{font-size:3.8cqw;padding:2cqw 4cqw;border-radius:2cqw}
+.portrait .btn{flex:1;font-size:6cqw;padding:2.4cqw 4cqw;border-radius:2cqw}
+.portrait #run{padding:7cqw 5cqw 6cqw}
+.portrait .top{flex-direction:column;gap:2cqw;font-size:5cqw}
+.portrait .top .lbl{font-size:12cqw}
+.portrait .clock{font-size:40cqw;padding-top:0}
+.portrait .clock.big{font-size:80cqw}
+.portrait .next{font-size:4.4cqw;margin-top:2cqw}
+.portrait .bot{gap:3cqw}
+.portrait .bar{height:2.4cqw;border-radius:2cqw}
+.portrait .row{flex-direction:column;gap:3cqw;font-size:4.4cqw}
+.portrait .ctl{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%}
+.portrait .ctl button{font-size:4.4cqw;padding:2.6cqw;border-radius:2cqw}
+.portrait .paused{font-size:18cqw}
+.portrait .card .hint,.portrait .auto{display:none}
+.portrait .hd{padding-top:1cqw;gap:2cqw}.portrait .logo{width:20cqw}.portrait .hd h1 span{font-size:10cqw}
+.portrait .vol{flex:1 1 auto;justify-content:flex-start}.portrait .vol input{width:34cqw}
+.portrait .btn{flex:1 1 100%;font-size:6.4cqw;padding:3cqw}
+.portrait #run>div:nth-child(2){display:grid;align-content:center}
+.portrait .clock{font-size:48cqw}
+</style>
+
 <script>
 {
 const $=id=>document.getElementById(id);
 const stage=$('stage');
-const fit=()=>{const w=innerWidth,h=innerHeight;stage.style.setProperty('--k',Math.min(w/1280,h/720))};
+const fit=()=>{const w=innerWidth,h=innerHeight,p=h>w;stage.classList.toggle('portrait',p);const W=p?720:1280,H=p?1280:720;stage.style.setProperty('--k',Math.min(w/W,h/H))};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));document.addEventListener('fullscreenchange',fit);
 const COLORS={prep:'var(--prep)',work:'var(--go)',rest:'var(--rest)',done:'var(--done)'};
 const LABEL={prep:'Prepare-se',work:'Luta',rest:'Descanso',done:'Treino concluído'};
