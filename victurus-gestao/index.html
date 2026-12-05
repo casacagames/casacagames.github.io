@@ -284,7 +284,7 @@ function serraExemplo(){
     alunos,sessoes:sess};
 }
 const pend=(id,nome,prof,end)=>({id,nome,prof,endereco:end,insta:"",whats:"",status:"pendente",metas:{...METAS_PAD},turmas:[],grade:[],atividades:[],profsPub:[],alunos:[],sessoes:[]});
-function exemplo(){return{pct:3,minimo:0,
+function exemplo(){return{
   users:[{id:"ctrl",email:"controlador@exemplo.com",nome:"Controlador da rede",papel:"controlador",unit:null,senha:"victurus"},
     {id:"tiago",email:"tiago@exemplo.com",nome:"Tiago Stabnow",papel:"dono",unit:"serra",senha:"victurus"},
     {id:"filipe",email:"filipe@exemplo.com",nome:"Filipe Stabnow",papel:"gestor",unit:"serra",senha:"victurus"},
@@ -315,7 +315,8 @@ const tcls=(u,id)=>"c"+(u.turmas.findIndex(t=>t.id===id)%5+1);
 const beltsOf=(u,tid)=>{const t=T(u,tid);return t.tipo==="kids"?(t.cat==="juvenil"?KB.concat(["azul"]):KB):AB};
 const previsto=u=>ativos(u).reduce((s,a)=>s+T(u,a.turma).preco,0);
 const recebido=u=>ativos(u).filter(a=>a.pagos[MES]).reduce((s,a)=>s+T(u,a.turma).preco,0);
-const fatura=u=>u.status==="ativa"&&ativos(u).length?Math.max(S.minimo,Math.round(previsto(u)*S.pct)/100):0;
+const MENSAL=99.9;
+const fatura=u=>u.status==="ativa"?MENSAL:0;
 const vencDe=(m,a)=>m+"-"+pad2(Math.min(28,a.venc));
 const mesCurto=m=>MESES[+m.slice(5,7)-1].slice(0,3)+"/"+m.slice(2,4);
 function devidos(a){const ini=a.inicio.slice(0,7),out=[];for(let i=-3;i<=0;i++){const m=mAdd(MES,i);if(m<ini)continue;if(!a.pagos[m]&&vencDe(m,a)<HOJE)out.push(m)}return out}
@@ -491,9 +492,8 @@ function painel(){
   const c=v=>v?`<span class="yes">Sim</span>`:`<span class="no">Não</span>`;
   return `<h1 class="t">Painel da rede</h1><p class="lede">Você vê os números de cada unidade. Nomes, valores e dados dos alunos ficam só com a equipe de cada academia.</p>
   <div class="kpis"><div class="kpi"><span>Unidades no sistema</span><b class="num">${at.length} de ${us.length}</b><small>${us.filter(u=>u.status==="pendente").length} aguardando cadastro</small></div>
-  <div class="kpi"><span>Alunos ativos</span><b class="num">${tot}</b></div><div class="kpi"><span>Sua receita em ${MESES[now.getMonth()]}</span><b class="num">${brl(fat)}</b><small>${S.pct}% · mínimo ${brl(S.minimo)}</small></div></div>
-  <div class="ctrl"><div class="fld"><span class="lbl">Sua porcentagem</span><div class="seg">${[2,3].map(p=>`<button type="button" data-pct="${p}" aria-pressed="${S.pct===p}">${p}%</button>`).join("")}</div></div><div class="fld"><label for="minimo">Mínimo por unidade (R$)</label><input id="minimo" type="number" min="0" step="10" value="${S.minimo}" style="width:150px"></div></div>
-  <div class="card"><table class="stack"><thead><tr><th>Unidade</th><th>Responsável</th><th class="r">Alunos</th><th class="r">Sua fatura</th><th>Status</th><th></th></tr></thead><tbody>
+  <div class="kpi"><span>Alunos ativos</span><b class="num">${tot}</b></div><div class="kpi"><span>Sua receita em ${MESES[now.getMonth()]}</span><b class="num">${brl(fat)}</b><small>${brl(MENSAL)} por unidade ativa</small></div></div>
+    <div class="card"><table class="stack"><thead><tr><th>Unidade</th><th>Responsável</th><th class="r">Alunos</th><th class="r">Sua fatura</th><th>Status</th><th></th></tr></thead><tbody>
   ${us.map(u=>`<tr><td data-l="Unidade"><b>${esc(u.nome)}</b></td><td data-l="Responsável">${esc(u.prof)}</td><td class="r num" data-l="Alunos">${ativos(u).length}</td><td class="r num" data-l="Sua fatura">${u.status==="ativa"?brl(fatura(u)):"—"}</td>
   <td data-l="Status"><span class="pill ${u.status==="ativa"?"on":u.status==="pendente"?"wait":"off"}">${u.status==="ativa"?"Ativa":u.status==="pendente"?"Aguardando cadastro":"Bloqueada"}</span></td>
   <td class="r" data-l="">${u.status==="pendente"?`<button class="btn sm" type="button" data-copylink="${u.id}">Copiar link de cadastro</button> <button class="btn sm" type="button" data-form="${u.id}">Abrir formulário</button>`:`<button class="btn sm ${u.status==="ativa"?"dng":"pri"}" type="button" data-toggle="${u.id}">${u.status==="ativa"?"Bloquear":"Liberar"}</button>`}</td></tr>`).join("")}</tbody></table>
@@ -614,7 +614,7 @@ function tGrad(u){
 function tFin(u){
   const at=ativos(u).sort((x,y)=>atraso(y)-atraso(x)||(!!x.pagos[MES]-!!y.pagos[MES])||x.nome.localeCompare(y.nome,"pt-BR"));
   const dev=at.filter(a=>devidos(a).length),tot=dev.reduce((s,a)=>s+emAberto(u,a),0),av=at.filter(a=>!devidos(a).length&&!a.pagos[MES]).length;
-  return `<div class="kpis"><div class="kpi"><span>Recebido em ${MESES[now.getMonth()]}</span><b class="num">${brl(recebido(u))}</b><small>de ${brl(previsto(u))}</small></div><div class="kpi"><span>Em atraso</span><b class="num">${dev.length}</b><small>${brl(tot)} em aberto</small></div><div class="kpi"><span>A vencer este mês</span><b class="num">${av}</b></div><div class="kpi"><span>Fatura Victurus</span><b class="num">${brl(fatura(u))}</b><small>${S.pct}% dos alunos ativos</small></div></div>
+  return `<div class="kpis"><div class="kpi"><span>Recebido em ${MESES[now.getMonth()]}</span><b class="num">${brl(recebido(u))}</b><small>de ${brl(previsto(u))}</small></div><div class="kpi"><span>Em atraso</span><b class="num">${dev.length}</b><small>${brl(tot)} em aberto</small></div><div class="kpi"><span>A vencer este mês</span><b class="num">${av}</b></div><div class="kpi"><span>Assinatura do sistema</span><b class="num">${brl(fatura(u))}</b><small>valor fixo por mês</small></div></div>
   <div class="card"><table class="cmp"><thead><tr><th>Aluno</th><th>Turma</th><th>Situação</th><th></th></tr></thead><tbody>
   ${at.map(a=>{const d=atraso(a);return `<tr><td>${nomeLink(a)}</td><td class="sub">${T(u,a.turma).nome} · ${brl(T(u,a.turma).preco)}${menor(u,a)?" · responsável: "+esc(a.respNome||"—"):""} · plano ${a.plano} · vence dia ${a.venc}</td><td class="sub">${situacao(a)}</td><td class="act r"><div class="actw">${d>=10?msgCobranca(u,a):""}${botaoPag(a)}</div></td></tr>`}).join("")}</tbody></table></div>`;
 }
@@ -667,7 +667,6 @@ document.body.addEventListener("click",e=>{
     if(d.rmp){const[k,i]=d.rmp.split(".");F[k].splice(+i,1);return render()}
     if(b.id==="enviarForm")return enviarForm();
   }
-  if(d.pct){S.pct=+d.pct;save();return render()}
   if(d.toggle){const x=U(d.toggle);x.status=x.status==="ativa"?"bloqueada":"ativa";save();render();return toast(x.status==="ativa"?x.nome+" liberada":x.nome+" bloqueada: a equipe perdeu o acesso")}
   if(d.tab){tab=d.tab;gradId=null;perfilId=null;return render()}
   if(d.perfil){perfilId=d.perfil;render();return window.scrollTo(0,0)}
@@ -701,7 +700,6 @@ document.body.addEventListener("change",e=>{
     if(d.g){const[i,f]=d.g.split(".");F.grade[+i][f]=t.value}
     if(d.p){const[k,i,f]=d.p.split(".");F[k][+i][f]=t.value}
     return}
-  if(t.id==="minimo"){S.minimo=Math.max(0,+t.value||0);save();return render()}
   if(t.id==="chDate"&&t.value){chDate=t.value>HOJE?HOJE:t.value;chHora=null;chSel=null;return render()}
   if(!u)return;
   if(d.preco&&adm(m)){u.turmas.find(x=>x.id===d.preco).preco=Math.max(0,+t.value||0);save();toast("Mensalidade atualizada")}
