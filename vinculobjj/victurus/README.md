@@ -4,7 +4,7 @@ Sistema de gestão para as unidades da Victurus Escola de Jiu-Jitsu: alunos, cha
 graduação por estimativa de aulas, mensalidades e avisos por WhatsApp, com acesso
 separado para responsável, gestão e professores.
 
-Endereço: https://casacagames.github.io/victurus-gestao/
+Endereço: https://casacagames.github.io/vinculobjj/victurus/
 
 ## Sobre esta versão
 
