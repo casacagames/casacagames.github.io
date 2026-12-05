@@ -7,6 +7,15 @@
 <meta name="description" content="Chamada, graduação, mensalidades e a página da sua academia de jiu-jitsu, no celular. R$ 99,90 por mês, alunos ilimitados.">
 <meta property="og:title" content="VínculoBJJ · Gestão para academias de jiu-jitsu">
 <meta property="og:description" content="Chamada, graduação, mensalidades e a página da sua academia. R$ 99,90 por mês, alunos ilimitados.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/vinculo-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vínculo BJJ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Vínculo BJJ">
 <meta name="theme-color" content="#0E0E0E">
 <link rel="preload" href="fonts/black-ops-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -533,5 +542,6 @@ document.querySelectorAll('[data-lang-toggle]').forEach(b=>b.addEventListener('c
 document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setTheme(root.dataset.theme==='dark'?'light':'dark')}));
 setTheme(root.dataset.theme||'dark');if(root.dataset.lang==='en')setLang('en');
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
