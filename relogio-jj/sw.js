@@ -1,5 +1,5 @@
 // Guarda o relógio no aparelho para abrir até sem internet
-const CACHE = 'relogio-jj-v3';
+const CACHE = 'relogio-jj-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/relogio-192.png', './icons/relogio-512.png', './icons/relogio-maskable-512.png', './icons/relogio-apple-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
