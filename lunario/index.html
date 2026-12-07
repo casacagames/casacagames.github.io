@@ -556,7 +556,7 @@
     const caminho = new URL('./', location.href).pathname;
     OneSignalDeferred.push(async (OneSignal) => {
       try {
-        await OneSignal.init({ appId: CFG.onesignalAppId, serviceWorkerPath: caminho.replace(/^\//, '') + 'sw.js', serviceWorkerParam: { scope: caminho },
+        await OneSignal.init({ appId: CFG.onesignalAppId, safari_web_id: CFG.safariWebId, serviceWorkerPath: caminho.replace(/^\//, '') + 'sw.js', serviceWorkerParam: { scope: caminho },
           notifyButton: { enable: false }, welcomeNotification: { disable: false, title: 'Lunário', message: '✨ Pronto! Você vai receber os avisos do céu que escolheu.' } });
         const salvarTags = () => OneSignal.User.addTags(Object.fromEntries(CATS.map((c) => [c.id, escolhidos.includes(c.id) ? '1' : '0'])));
         const ativo = () => OneSignal.User.PushSubscription.optedIn;

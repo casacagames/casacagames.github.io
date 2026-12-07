@@ -22,7 +22,7 @@ jobs:
       - name: Enviar os alertas de hoje
         run: node lunario/scripts/enviar-alertas.js
         env:
-          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_APP_ID: fda18435-fe19-4ecd-b625-82e427fd6231
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
           SITE_URL: https://casacagames.github.io/lunario/
           TESTE: ${{ github.event.inputs.teste }}
