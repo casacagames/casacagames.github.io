@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Victurus Gestão</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Victurus Gestão: alunos, chamada, graduação e mensalidades das unidades Victurus.">
+<meta name="description" content="Victurus Gestão: alunos/as, chamada, graduação e mensalidades das unidades Victurus.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="icons/victurus-192.png">
@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);over
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pg{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ink);padding:14px;margin:4px 0}.pgh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}.pgh b{flex:1 1 240px}.pgtxt{white-space:pre-wrap;font:14px/1.45 var(--fb);margin:0 0 12px;padding:12px;background:var(--bg);border:1px dashed var(--ln);max-height:360px;overflow:auto}.pedi{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.pedi>div:first-child{flex:1 1 260px}</style>
+.pg{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ink);padding:14px;margin:4px 0}.pgh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}.pgh b{flex:1 1 240px}.pgtxt{white-space:pre-wrap;font:14px/1.45 var(--fb);margin:0 0 12px;padding:12px;background:var(--bg);border:1px dashed var(--ln);max-height:360px;overflow:auto}.pedi{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.pedi>div:first-child{flex:1 1 260px}.vals{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.vl{list-style:none;margin:0;padding:0}.vl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}.vl li:first-child{border-top:0}.vl .r{display:grid;justify-items:end;text-align:right}.vl small{font-size:12.5px}</style>
 </head>
 <body>
 <style>
@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 @media(max-width:700px){.mast .wrap{grid-template-columns:1fr auto;row-gap:8px}.brand{grid-column:1/-1;grid-row:1}.tema{grid-row:2;grid-column:1}.sess{grid-row:2;grid-column:2}}
 .sess button.lt{background:#F4F4F4;color:#0B0B0C;border-color:#F4F4F4;font-weight:600}
 </style>
-<div class="proto"><div class="wrap"><b>Demonstração</b><span>Alunos, logins e e-mails são exemplos</span><button type="button" id="reset">Restaurar exemplo</button></div></div>
+<div class="proto"><div class="wrap"><b>Demonstração</b><span>Alunos/as, logins e e-mails são exemplos</span><button type="button" id="reset">Restaurar exemplo</button></div></div>
 <header class="mast"><div class="wrap"><button class="tema" type="button" id="tema" aria-label="Mudar tema"></button><button class="brand" type="button" id="brand"><img class="logo" alt=""><span><b>VICTURUS</b><small id="sub">Gestão das unidades</small></span></button><div class="sess" id="sess"></div></div></header>
 
 <style>
@@ -268,7 +268,7 @@ function serraExemplo(){
     ["adulto",[["Alan","azul"],["Mateus","azul"],["Gnomo","roxa"],["Arthur","roxa"],["Brunela","marrom"],["Ewerton Demolidor","preta"],["Manolo","azul"],["Luís","azul"],["Fernando","roxa"],["Fofão","preta"],["Tarcio","branca"],["Rafael Cabelinho","branca"],["Carlos Daniel","branca"],["Fidelinho","branca"],["Tiago","preta"],["Filipe","preta"],["Bebeto","roxa"]]]];
   const alunos=[];let n=0;
   LISTA.forEach(([t,l])=>l.forEach(([nm,f])=>{const ini=addDays(HOJE,-Math.floor(R()*640)-40);const plano=R()<.25?(R()<.5?"anual":"semestral"):"mensal";
-    alunos.push({id:"s"+(n++),nome:nm,apelido:nm,site:true,turma:t,faixa:f,grau:Math.floor(R()*3),grauDesde:addDays(HOJE,-Math.floor(R()*120)-10),inicio:ini,plano,venc:[5,10,15][Math.floor(R()*3)],pagos:{[mAdd(MES,-3)]:true,[mAdd(MES,-2)]:true,[mAdd(MES,-1)]:true,...(R()<.6?{[MES]:true}:{})},indicadoPor:R()<.12?"Indicação de aluno":"",assid:R()<.12?.08:.55+R()*.4,ativo:true})}));
+    alunos.push({id:"s"+(n++),nome:nm,apelido:nm,site:true,turma:t,faixa:f,grau:Math.floor(R()*3),grauDesde:addDays(HOJE,-Math.floor(R()*120)-10),inicio:ini,plano,venc:[5,10,15][Math.floor(R()*3)],pagos:{[mAdd(MES,-3)]:true,[mAdd(MES,-2)]:true,[mAdd(MES,-1)]:true,...(R()<.6?{[MES]:true}:{})},indicadoPor:R()<.12?"Indicação de aluno/a":"",assid:R()<.12?.08:.55+R()*.4,ativo:true})}));
   const sess=[];for(let d=-24;d<=-1;d++){const dt=addDays(HOJE,d),dw=dowOf(dt);const hs={};grade.filter(g=>g[0]===dw).forEach(g=>{(hs[g[1]]=hs[g[1]]||[]).push(g[2]);if(g[3]==="Juvenil e Adulto")hs[g[1]].push("adulto")});
     for(const h in hs){const ts=[...new Set(hs[h])];sess.push({id:dt+"_"+h,data:dt,hora:h,turmas:ts,presentes:alunos.filter(a=>ts.includes(a.turma)&&a.inicio<=dt&&R()<a.assid*(h==="16h"?.35:1)).map(a=>a.id)})}}
   const tel=()=>"+55 27 90000-"+String(Math.floor(R()*9000)+1000);
@@ -310,6 +310,8 @@ const fin=m=>m&&(m.papel==="dono"||m.papel==="gestor");
 const adm=fin;
 const podeRemover=(m,x)=>x.papel==="professor"?adm(m):x.papel==="gestor"?m.papel==="dono":false;
 const ativos=u=>u.alunos.filter(a=>a.ativo);
+const PLANOS=[["mensal","Mensal",1],["trimestral","Trimestral",3],["semestral","Semestral",6],["anual","Anual",12]];
+const planosOf=u=>u.planos||{trimestral:5,semestral:10,anual:15};
 const T=(u,id)=>u.turmas.find(t=>t.id===id)||{nome:id,preco:0,tipo:"adulto"};
 const tcls=(u,id)=>"c"+(u.turmas.findIndex(t=>t.id===id)%5+1);
 const beltsOf=(u,tid)=>{const t=T(u,tid);return t.tipo==="kids"?(t.cat==="juvenil"?KB.concat(["azul"]):KB):AB};
@@ -357,26 +359,26 @@ const ATUALIZ="04/12/2026";
 const DOCS={
 termos:["Termos de uso",`<p>Estes termos valem para quem entra no Victurus Gestão: professores responsáveis, gestão e professores. Ao entrar, você aceita estas regras.</p>
 <h2>Sua conta</h2><p>O acesso é pessoal, com o seu e-mail e uma senha. No primeiro acesso, troque a senha provisória. Não compartilhe a senha. Se notar uso indevido, avise o responsável da unidade e o suporte.</p>
-<h2>Níveis de acesso</h2><ul><li><b>Responsável:</b> tudo da unidade, inclusive financeiro, horários, página e acessos da equipe.</li><li><b>Gestão:</b> tudo da unidade, inclusive financeiro e horários. Cria e remove acessos de professores.</li><li><b>Professor:</b> alunos, chamada, graduação e perfil dos alunos, sem valores nem mensalidades.</li></ul>
-<h2>Uso permitido</h2><p>Use o sistema só para a gestão da sua unidade. Os dados de alunos e responsáveis são confidenciais: não copie nem repasse para fora da unidade.</p>
-<h2>Mensagens</h2><p>As mensagens prontas de falta, evolução e cobrança saem do seu próprio WhatsApp. Cobranças de alunos menores de idade vão sempre para o responsável.</p>
-<h2>Fotos</h2><p>A foto do aluno é opcional e só pode ser de kimono, no tatame. Para menores, só com autorização do responsável no termo de matrícula.</p>
-<h2>É proibido</h2><ul><li>Acessar outra unidade ou tentar burlar os níveis de acesso.</li><li>Cadastrar dados falsos.</li><li>Usar contatos dos alunos para fins que não sejam da academia.</li><li>Expor alunos, especialmente crianças e adolescentes.</li></ul>
+<h2>Níveis de acesso</h2><ul><li><b>Responsável:</b> tudo da unidade, inclusive financeiro, horários, página e acessos da equipe.</li><li><b>Gestão:</b> tudo da unidade, inclusive financeiro e horários. Cria e remove acessos de professores.</li><li><b>Professor:</b> alunos/as, chamada, graduação e perfil dos alunos/as, sem valores nem mensalidades.</li></ul>
+<h2>Uso permitido</h2><p>Use o sistema só para a gestão da sua unidade. Os dados de alunos/as e responsáveis são confidenciais: não copie nem repasse para fora da unidade.</p>
+<h2>Mensagens</h2><p>As mensagens prontas de falta, evolução e cobrança saem do seu próprio WhatsApp. Cobranças de alunos/as menores de idade vão sempre para o responsável.</p>
+<h2>Fotos</h2><p>A foto do aluno/a é opcional e só pode ser de kimono, no tatame. Para menores, só com autorização do responsável no termo de matrícula.</p>
+<h2>É proibido</h2><ul><li>Acessar outra unidade ou tentar burlar os níveis de acesso.</li><li>Cadastrar dados falsos.</li><li>Usar contatos dos alunos/as para fins que não sejam da academia.</li><li>Expor alunos/as, especialmente crianças e adolescentes.</li></ul>
 <h2>Suspensão e mudanças</h2><p>O acesso pode ser suspenso se estes termos forem descumpridos ou se a unidade estiver com o pagamento do sistema em atraso. Mudanças nestes termos são avisadas no sistema antes de valer.</p>`],
-privacidade:["Política de privacidade",`<p>Cada unidade Victurus decide sobre os dados dos seus alunos (controladora). O Victurus Gestão guarda esses dados em nome dela (operador), conforme a Lei nº 13.709/2018 (LGPD).</p>
+privacidade:["Política de privacidade",`<p>Cada unidade Victurus decide sobre os dados dos seus alunos/as (controladora). O Victurus Gestão guarda esses dados em nome dela (operador), conforme a Lei nº 13.709/2018 (LGPD).</p>
 <h2>Dados que guardamos</h2><div class="card"><table class="stack"><thead><tr><th>Dado</th><th>Para quê</th><th>Base legal</th></tr></thead><tbody>
 <tr><td data-l="Dado">Nome, apelido, turma, faixa, grau e graduações</td><td data-l="Para quê">Organizar turmas e acompanhar a evolução</td><td data-l="Base legal">Execução do contrato (art. 7º, V)</td></tr>
 <tr><td data-l="Dado">Presença nos treinos</td><td data-l="Para quê">Estimativa de grau e avisos de falta</td><td data-l="Base legal">Contrato e legítimo interesse (art. 7º, V e IX)</td></tr>
-<tr><td data-l="Dado">Telefone do aluno e do responsável</td><td data-l="Para quê">Avisos de falta, evolução e cobrança</td><td data-l="Base legal">Execução do contrato (art. 7º, V)</td></tr>
+<tr><td data-l="Dado">Telefone do aluno/a e do responsável</td><td data-l="Para quê">Avisos de falta, evolução e cobrança</td><td data-l="Base legal">Execução do contrato (art. 7º, V)</td></tr>
 <tr><td data-l="Dado">Plano, vencimento e pagamentos</td><td data-l="Para quê">Controle financeiro da unidade</td><td data-l="Base legal">Contrato e obrigação legal (art. 7º, II e V)</td></tr>
-<tr><td data-l="Dado">Foto de kimono no tatame (opcional)</td><td data-l="Para quê">Identificar o aluno no perfil interno e, se autorizado, na página pública</td><td data-l="Base legal">Consentimento; de menores, do responsável (art. 14)</td></tr>
+<tr><td data-l="Dado">Foto de kimono no tatame (opcional)</td><td data-l="Para quê">Identificar o aluno/a no perfil interno e, se autorizado, na página pública</td><td data-l="Base legal">Consentimento; de menores, do responsável (art. 14)</td></tr>
 <tr><td data-l="Dado">Apelido e faixa na página pública (opcional)</td><td data-l="Para quê">Mostrar a turma no site da unidade</td><td data-l="Base legal">Consentimento; de menores, do responsável (art. 14)</td></tr>
 <tr><td data-l="Dado">Nome, e-mail e senha da equipe</td><td data-l="Para quê">Login e controle de acesso</td><td data-l="Base legal">Execução do contrato (art. 7º, V)</td></tr></tbody></table></div>
 <h2>Crianças e adolescentes</h2><p>Dados de menores são tratados no melhor interesse deles. Exibir apelido, faixa e foto na página pública só com autorização específica do responsável. Cobranças e avisos de falta repetida vão para o responsável.</p>
 <h2>Quem vê</h2><p>Só a equipe da própria unidade vê nomes completos, contatos e valores. Na página pública aparecem apenas apelido, faixa e, quando autorizada, a foto. Professores sem acesso de gestão não veem valores. A coordenação da rede vê apenas totais por unidade, sem nomes. Não vendemos nem cedemos dados.</p>
-<h2>Onde ficam e por quanto tempo</h2><p>Em servidores de hospedagem contratados para o sistema, com conexão criptografada e backup diário. Depois da saída do aluno, os dados ficam guardados por até 5 anos por causa de registros financeiros e então são eliminados. A foto é apagada assim que pedirem.</p>
+<h2>Onde ficam e por quanto tempo</h2><p>Em servidores de hospedagem contratados para o sistema, com conexão criptografada e backup diário. Depois da saída do aluno/a, os dados ficam guardados por até 5 anos por causa de registros financeiros e então são eliminados. A foto é apagada assim que pedirem.</p>
 <h2>Contato de privacidade</h2><p>[NOME DO ENCARREGADO] · [E-MAIL DE PRIVACIDADE]</p>`],
-direitos:["Seus direitos sobre os dados",`<p>Alunos e responsáveis podem fazer estes pedidos a qualquer momento, à própria unidade ou pelo contato de privacidade. A resposta vem em até 15 dias.</p>
+direitos:["Seus direitos sobre os dados",`<p>Alunos/as e responsáveis podem fazer estes pedidos a qualquer momento, à própria unidade ou pelo contato de privacidade. A resposta vem em até 15 dias.</p>
 <div class="card pad"><ul><li><b>Confirmar e acessar:</b> saber se tratamos seus dados e receber uma cópia.</li><li><b>Corrigir:</b> atualizar nome, telefone ou qualquer dado errado.</li><li><b>Retirar autorizações:</b> tirar a foto ou o apelido da página pública. Sai em até 5 dias.</li><li><b>Eliminar:</b> apagar os dados tratados com consentimento.</li><li><b>Saber com quem compartilhamos:</b> a lista dos serviços de hospedagem usados.</li><li><b>Reclamar:</b> à Autoridade Nacional de Proteção de Dados (ANPD), se não ficar satisfeito.</li></ul></div>
 <p>Base: Lei nº 13.709/2018, art. 18. Contato de privacidade: [E-MAIL DE PRIVACIDADE].</p>`],
 instalar:["Instalar no celular",`<p>O Victurus Gestão funciona como um app: você coloca o ícone na tela inicial e ele abre em tela cheia, sem loja e sem download. Funciona no Android e no iPhone.</p>
@@ -388,7 +390,7 @@ function docPage(k){const d=DOCS[k];return `<p style="margin:0 0 6px"><button ty
 /* ---------- início ---------- */
 function home(){
   const [serra,...outras]=S.units;
-  const card=u=>`<button class="ucard" type="button" data-unit="${u.id}"><span class="lbl">Victurus</span><b>${esc(u.nome)}</b><span class="mu">${esc(u.prof)}</span>${u.status==="ativa"?`<span class="pill on" style="justify-self:start">${ativos(u).length} alunos ativos</span>`:`<span class="pill wait" style="justify-self:start">Em breve no sistema</span>`}<span class="go">Ver unidade →</span></button>`;
+  const card=u=>`<button class="ucard" type="button" data-unit="${u.id}"><span class="lbl">Victurus</span><b>${esc(u.nome)}</b><span class="mu">${esc(u.prof)}</span>${u.status==="ativa"?`<span class="pill on" style="justify-self:start">${ativos(u).length} alunos/as ativos</span>`:`<span class="pill wait" style="justify-self:start">Em breve no sistema</span>`}<span class="go">Ver unidade →</span></button>`;
   return `<section class="hero"><img class="logo" alt="Victurus Escola de Jiu-Jitsu"><h1>VICTURUS</h1><p>Escola de Jiu-Jitsu · Unidades</p></section>
   <div class="units"><button class="ucard main" type="button" data-unit="${serra.id}"><img src="${FOTO_TIAGO}" alt="Prof. Tiago Stabnow"><span class="lbl" style="color:#A6A8AC">Victurus</span><b>${esc(serra.nome)}</b><span>${esc(serra.prof)}</span><span class="mu">${esc(serra.endereco)}</span></button>
   ${outras.map(card).join("")}</div>
@@ -416,22 +418,27 @@ function unidade(u){
   const roster=u.turmas.map(t=>{const deT=pub.filter(a=>a.turma===t.id);if(!deT.length)return "";const b=beltsOf(u,t.id).slice().reverse();
     return `<div class="sec"><h3>${esc(t.nome)}</h3><div class="card roster">${b.map(f=>{const ns=deT.filter(a=>a.faixa===f).sort((x,y)=>x.apelido.localeCompare(y.apelido,"pt-BR"));return ns.length?`<div class="brow"><div class="bl">${belt(f)} <span>${f.replace("/"," e ")} · ${ns.length}</span></div><ul class="names">${ns.map(x=>`<li><button type="button" class="chipb" data-pubal="${x.id}">${x.foto&&x.fotoPub?`<img src="${x.foto}" alt="">`:""}${esc(x.apelido)}</button></li>`).join("")}</ul></div>`:""}).join("")}</div></div>`}).join("");
   const wa=n=>{const d=String(n||"").replace(/\D/g,"");return d?`<a class="btn sm" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a> <span class="mu num" style="font-size:14px">${esc(n)}</span>`:""};
-  const PT=[["inicio","Início"],["horarios","Horários"],["alunos","Alunos"],["matricula","Matrícula"]];
+  const PT=[["inicio","Início"],["horarios","Horários"],["valores","Valores"],["alunos","Alunos/as"],["matricula","Matrícula"]];
   const inicio=`<div class="card pad bar" style="margin-bottom:14px"><span><b>Quer treinar com a gente?</b><br><span class="mu">Faça o pedido de matrícula pelo site.</span></span><button class="btn pri" type="button" data-ptab="matricula">Fazer minha matrícula</button></div><div class="bar" style="justify-content:flex-start">${u.whats?wa(u.whats):""}${u.insta?`<a class="btn sm" href="${esc(u.insta)}" target="_blank" rel="noopener">Instagram</a>`:""}</div>
   ${u.atividades.length?`<section class="sec"><h3>Atividades</h3><div class="offer">${u.atividades.map(x=>`<div class="card"><b>${esc(x.nome)}</b><span>${esc(x.desc)}</span>${x.prof?`<span class="mu">${esc(x.prof)}</span>`:""}</div>`).join("")}</div><p style="margin:12px 0 0"><button type="button" class="link" data-ptab="horarios">Ver o quadro de horários →</button></p></section>`:""}
   ${u.profsPub.length?`<section class="sec"><h3>Professores</h3><div class="profs">${u.profsPub.map(p=>`<div class="card prof">${p.foto==="tiago"?`<img src="${FOTO_TIAGO}" alt="">`:`<span class="mono">${esc(p.nome.split(" ").map(x=>x[0]).slice(0,2).join(""))}</span>`}<div style="display:grid;gap:4px"><b>Prof. ${esc(p.nome)}</b><span class="mu" style="font-size:14px">${esc(p.papel)}</span>${p.bio?`<span>${esc(p.bio)}</span>`:""}<span>${wa(p.whats)}</span></div></div>`).join("")}</div></section>`:""}`;
-  const horarios=`<section>${gradeHtml(u,false)}<div class="bar" style="justify-content:flex-start;margin-top:12px;gap:8px 12px">${u.turmas.map(t=>`<span class="slot ${tcls(u,t.id)}" style="display:inline-block">${esc(t.nome)} · ${brl(t.preco)}/mês</span>`).join("")}</div>
+  const horarios=`<section>${gradeHtml(u,false)}<div class="bar" style="justify-content:flex-start;margin-top:12px;gap:8px 12px">${u.turmas.map(t=>`<span class="slot ${tcls(u,t.id)}" style="display:inline-block">${esc(t.nome)}</span>`).join("")}</div>
   ${u.atividades.filter(x=>/combinar/i.test(x.desc)).length?`<div class="card pad" style="margin-top:14px;border-style:dashed"><b>Também com horário a combinar</b><p class="mu" style="margin:4px 0 0">${u.atividades.filter(x=>/combinar/i.test(x.desc)).map(x=>esc(x.nome)+(x.prof?" com "+esc(x.prof):"")).join(" · ")}</p></div>`:""}</section>`;
 
+  const pl=planosOf(u),ofer=PLANOS.filter(([k])=>k==="mensal"||(pl[k]!==undefined&&pl[k]!==null&&pl[k]!==""));
+  const valores=`<p class="lede" style="margin:0 0 14px">Mensalidade por turma e planos com desconto para quem paga o período de uma vez.</p>
+  <div class="vals">${u.turmas.map(t=>`<div class="card pad"><h3 style="margin:0 0 10px">${esc(t.nome)}</h3><ul class="vl">${ofer.map(([k,n,mm])=>{const d=k==="mensal"?0:+pl[k]||0,tot=Math.round(t.preco*mm*(1-d/100)*100)/100;return `<li><span>${n}${d?` <span class="pill on">${d}% off</span>`:""}</span><span class="r"><b class="num">${k==="mensal"?brl(t.preco)+" por mês":brl(tot)}</b>${k==="mensal"?"":`<small class="mu num">equivale a ${brl(tot/mm)} por mês</small>`}</span></li>`}).join("")}</ul></div>`).join("")}</div>
+  <p class="note" style="margin:12px 0 0">Nos planos trimestral, semestral e anual, o valor é pago de uma vez no início do período.</p>
+  <div class="card pad bar" style="margin-top:14px"><span><b>Gostou?</b> Faça o pedido de matrícula pelo site.</span><button class="btn pri" type="button" data-ptab="matricula">Fazer minha matrícula</button></div>`;
   const t0=u.turmas[0],ad0=!t0||(t0.cat||"adulto")==="adulto";
-  const matricula=matOk?`<div class="card pad" style="text-align:center;display:grid;gap:10px;justify-items:center"><b style="font-size:20px">Pedido de matrícula enviado</b><p class="lede" style="margin:0">A equipe da Victurus ${esc(u.nome)} vai conferir os seus dados. Depois da aprovação, você aparece na lista de alunos da unidade.</p><button class="btn" type="button" data-matnovo="1">Fazer outro pedido</button></div>`
-  :`<p class="lede" style="margin:0 0 14px">Preencha os seus dados para pedir a matrícula. Eles só ficam visíveis como aluno da unidade depois que um professor ou a gestão aprovar.</p>
+  const matricula=matOk?`<div class="card pad" style="text-align:center;display:grid;gap:10px;justify-items:center"><b style="font-size:20px">Pedido de matrícula enviado</b><p class="lede" style="margin:0">A equipe da Victurus ${esc(u.nome)} vai conferir os seus dados. Depois da aprovação, você aparece na lista de alunos/as da unidade.</p><button class="btn" type="button" data-matnovo="1">Fazer outro pedido</button></div>`
+  :`<p class="lede" style="margin:0 0 14px">Preencha os seus dados para pedir a matrícula. Eles só ficam visíveis como aluno/a da unidade depois que um professor ou a gestão aprovar.</p>
   <form class="card pad form" id="fMatric" style="display:grid;gap:12px">
   <div class="cols"><div class="fld"><label for="mNome">Nome completo</label><input id="mNome" required maxlength="80" autocomplete="name"></div>
   <div class="fld"><label for="mApel">Apelido (como te chamam no tatame)</label><input id="mApel" maxlength="24"></div>
   <div class="fld"><label for="mNasc">Data de nascimento</label><input id="mNasc" type="date" required max="${HOJE}"></div>
   <div class="fld"><label for="mTel">WhatsApp</label><input id="mTel" type="tel" placeholder="(27) 9…" autocomplete="tel"></div>
-  <div class="fld"><label for="mTurma">Turma</label><select id="mTurma">${u.turmas.map(t=>`<option value="${t.id}">${esc(t.nome)} · ${brl(t.preco)}/mês</option>`).join("")}</select></div>
+  <div class="fld"><label for="mTurma">Turma <button type="button" class="link" data-ptab="valores" style="font-weight:400">ver valores</button></label><select id="mTurma">${u.turmas.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join("")}</select></div>
   <div class="fld"><label for="mFaixa">Faixa atual</label><select id="mFaixa">${beltsOf(u,t0?.id).map(f=>`<option>${f}</option>`).join("")}</select></div>
   <div class="fld"><label for="mGrau">Graus</label><select id="mGrau">${[0,1,2,3,4].map(g=>`<option value="${g}">${g}</option>`).join("")}</select></div>
   <div class="fld"><label for="mInd">Quem indicou (opcional)</label><input id="mInd" maxlength="40"></div>
@@ -441,10 +448,10 @@ function unidade(u){
   <label class="okf"><input type="checkbox" id="mSite" checked> Autorizo mostrar o apelido e a faixa na página pública da unidade</label>
   <label class="okf"><input type="checkbox" id="mOk"> Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button></label>
   <button class="btn pri" type="submit" style="justify-self:start">Enviar pedido de matrícula</button></form>`;
-  const alunos=`<p class="lede" style="margin:0">${pub.length} alunos ativos, por turma e faixa.</p>${roster||`<div class="card pad" style="margin-top:14px"><p class="note" style="margin:0">A lista aparece quando a equipe cadastrar os alunos.</p></div>`}`;
+  const alunos=`<p class="lede" style="margin:0">${pub.length} alunos/as ativos, por turma e faixa.</p>${roster||`<div class="card pad" style="margin-top:14px"><p class="note" style="margin:0">A lista aparece quando a equipe cadastrar os alunos/as.</p></div>`}`;
   return back+`<header class="uhead">${u.logo==="stab"?`<img class="ulogo" src="${LOGO_STAB}" alt="Victurus Escola de Jiu-Jitsu · Irmãos Stab">`:""}<h1 class="t">Victurus ${esc(u.nome)}</h1><p class="uprof">${esc(u.prof)}</p>${u.endereco?`<p class="uend"><a href="${mapsUrl(u)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(u.endereco.replace("Serra – ES","Serra – Espírito Santo"))}</a></p>`:""}</header>
   <div class="tabs" role="tablist">${PT.map(([k,n])=>`<button type="button" role="tab" data-ptab="${k}" aria-selected="${pubTab===k}">${n}</button>`).join("")}</div>
-  ${pubTab==="horarios"?horarios:pubTab==="alunos"?alunos:pubTab==="matricula"?matricula:inicio}
+  ${pubTab==="horarios"?horarios:pubTab==="valores"?valores:pubTab==="alunos"?alunos:pubTab==="matricula"?matricula:inicio}
   <div class="card pad bar" style="margin-top:34px"><span>Professor desta unidade?</span><button class="btn pri" type="button" data-act="login">Acesso dos professores</button></div>`;
 }
 
@@ -474,7 +481,7 @@ function formUnidade(){
     <button class="btn sm" type="button" data-addg="1" style="justify-self:start">+ Adicionar treino</button>`:`<p class="note" style="margin:0">Marque as turmas no passo 3 para montar o quadro.</p>`}</section>
   <section class="card step"><h3><span>5</span>O que a unidade oferece</h3><div class="opts">${APAD.map(a=>`<label class="opt" style="grid-template-columns:auto 1fr"><input type="checkbox" data-achk="${esc(a)}" ${f.ativ[a].on?"checked":""}><span>${a}${f.ativ[a].on?`<input data-ap="${esc(a)}" value="${esc(f.ativ[a].prof)}" placeholder="Com qual professor? Horário?" style="width:100%;margin-top:6px;border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:15px">`:""}</span></label>`).join("")}</div>
     <div class="fld"><label>Outras atividades</label>${inp("outras",f.outras,"text","Ex.: treino feminino aos sábados")}</div></section>
-  <section class="card step"><h3><span>6</span>Professores da unidade</h3><p class="note" style="margin:0">Acesso a chamada, alunos e graduação. Não veem mensalidades nem valores.</p><div class="rows">${f.profs.map((p,i)=>`<div class="row"><div class="fld"><label>Nome</label><input data-p="profs.${i}.nome" value="${esc(p.nome)}"></div><div class="fld"><label>E-mail</label><input type="email" data-p="profs.${i}.email" value="${esc(p.email)}"></div><div class="fld"><label>Faixa</label><select data-p="profs.${i}.faixa">${AB.map(b=>`<option ${p.faixa===b?"selected":""}>${b}</option>`).join("")}</select></div><button class="btn sm dng" type="button" data-rmp="profs.${i}">Remover</button></div>`).join("")}</div><button class="btn sm" type="button" data-addp="profs" style="justify-self:start">+ Adicionar professor</button></section>
+  <section class="card step"><h3><span>6</span>Professores da unidade</h3><p class="note" style="margin:0">Acesso a chamada, alunos/as e graduação. Não veem mensalidades nem valores.</p><div class="rows">${f.profs.map((p,i)=>`<div class="row"><div class="fld"><label>Nome</label><input data-p="profs.${i}.nome" value="${esc(p.nome)}"></div><div class="fld"><label>E-mail</label><input type="email" data-p="profs.${i}.email" value="${esc(p.email)}"></div><div class="fld"><label>Faixa</label><select data-p="profs.${i}.faixa">${AB.map(b=>`<option ${p.faixa===b?"selected":""}>${b}</option>`).join("")}</select></div><button class="btn sm dng" type="button" data-rmp="profs.${i}">Remover</button></div>`).join("")}</div><button class="btn sm" type="button" data-addp="profs" style="justify-self:start">+ Adicionar professor</button></section>
   <section class="card step"><h3><span>7</span>Gestão geral</h3><p class="note" style="margin:0">Pessoas com acesso a tudo da unidade, inclusive mensalidades, atrasos e valores. Você, como responsável, já tem esse acesso.</p><div class="rows">${f.gestores.map((p,i)=>`<div class="row"><div class="fld"><label>Nome</label><input data-p="gestores.${i}.nome" value="${esc(p.nome)}"></div><div class="fld"><label>E-mail</label><input type="email" data-p="gestores.${i}.email" value="${esc(p.email)}"></div><button class="btn sm dng" type="button" data-rmp="gestores.${i}">Remover</button></div>`).join("")}</div><button class="btn sm" type="button" data-addp="gestores" style="justify-self:start">+ Adicionar pessoa da gestão</button></section>
   ${f.err?`<p class="err">${esc(f.err)}</p>`:""}<div class="bar"><span class="note" style="margin:0">Tudo pode ser editado depois, dentro da área da unidade.</span><button class="btn pri" type="button" id="enviarForm">Enviar cadastro e criar acessos</button></div></div>`;
 }
@@ -507,13 +514,13 @@ function enviarForm(){
 /* ---------- painel do controlador ---------- */
 function painel(){
   const us=S.units,at=us.filter(u=>u.status==="ativa"),tot=us.reduce((s,u)=>s+ativos(u).length,0),fat=us.reduce((s,u)=>s+fatura(u),0);
-  const perm=[["Ver os números de todas as unidades",1,0,0,0],["Criar unidade e enviar o link de cadastro",1,0,0,0],["Bloquear ou liberar uma unidade",1,0,0,0],["Editar horários, turmas e estimativas de grau",0,1,1,0],["Criar e remover acessos de professores",0,1,1,0],["Criar e remover acessos de gestão",0,1,0,0],["Mensalidades, atrasos e valores",0,1,1,0],["Alunos, chamada e graduação",0,1,1,1]];
+  const perm=[["Ver os números de todas as unidades",1,0,0,0],["Criar unidade e enviar o link de cadastro",1,0,0,0],["Bloquear ou liberar uma unidade",1,0,0,0],["Editar horários, turmas e estimativas de grau",0,1,1,0],["Criar e remover acessos de professores",0,1,1,0],["Criar e remover acessos de gestão",0,1,0,0],["Mensalidades, atrasos e valores",0,1,1,0],["Alunos/as, chamada e graduação",0,1,1,1]];
   const c=v=>v?`<span class="yes">Sim</span>`:`<span class="no">Não</span>`;
-  return `<h1 class="t">Painel da rede</h1><p class="lede">Você vê os números de cada unidade. Nomes, valores e dados dos alunos ficam só com a equipe de cada academia.</p>
+  return `<h1 class="t">Painel da rede</h1><p class="lede">Você vê os números de cada unidade. Nomes, valores e dados dos alunos/as ficam só com a equipe de cada academia.</p>
   <div class="kpis"><div class="kpi"><span>Unidades no sistema</span><b class="num">${at.length} de ${us.length}</b><small>${us.filter(u=>u.status==="pendente").length} aguardando cadastro</small></div>
-  <div class="kpi"><span>Alunos ativos</span><b class="num">${tot}</b></div><div class="kpi"><span>Sua receita em ${MESES[now.getMonth()]}</span><b class="num">${brl(fat)}</b><small>${brl(MENSAL)} por unidade ativa</small></div></div>
-    <div class="card"><table class="stack"><thead><tr><th>Unidade</th><th>Responsável</th><th class="r">Alunos</th><th class="r">Sua fatura</th><th>Status</th><th></th></tr></thead><tbody>
-  ${us.map(u=>`<tr><td data-l="Unidade"><b>${esc(u.nome)}</b></td><td data-l="Responsável">${esc(u.prof)}</td><td class="r num" data-l="Alunos">${ativos(u).length}</td><td class="r num" data-l="Sua fatura">${u.status==="ativa"?brl(fatura(u)):"—"}</td>
+  <div class="kpi"><span>Alunos/as ativos</span><b class="num">${tot}</b></div><div class="kpi"><span>Sua receita em ${MESES[now.getMonth()]}</span><b class="num">${brl(fat)}</b><small>${brl(MENSAL)} por unidade ativa</small></div></div>
+    <div class="card"><table class="stack"><thead><tr><th>Unidade</th><th>Responsável</th><th class="r">Alunos/as</th><th class="r">Sua fatura</th><th>Status</th><th></th></tr></thead><tbody>
+  ${us.map(u=>`<tr><td data-l="Unidade"><b>${esc(u.nome)}</b></td><td data-l="Responsável">${esc(u.prof)}</td><td class="r num" data-l="Alunos/as">${ativos(u).length}</td><td class="r num" data-l="Sua fatura">${u.status==="ativa"?brl(fatura(u)):"—"}</td>
   <td data-l="Status"><span class="pill ${u.status==="ativa"?"on":u.status==="pendente"?"wait":"off"}">${u.status==="ativa"?"Ativa":u.status==="pendente"?"Aguardando cadastro":"Bloqueada"}</span></td>
   <td class="r" data-l="">${u.status==="pendente"?`<button class="btn sm" type="button" data-copylink="${u.id}">Copiar link de cadastro</button> <button class="btn sm" type="button" data-form="${u.id}">Abrir formulário</button>`:`<button class="btn sm ${u.status==="ativa"?"dng":"pri"}" type="button" data-toggle="${u.id}">${u.status==="ativa"?"Bloquear":"Liberar"}</button>`}</td></tr>`).join("")}</tbody></table>
   <form class="form" id="fUnit"><div class="fld"><label for="nuNome">Nova unidade</label><input id="nuNome" placeholder="Nome do bairro" required></div><div class="fld"><label for="nuProf">Professor responsável</label><input id="nuProf" placeholder="Nome" required></div><button class="btn pri" type="submit">Adicionar unidade</button></form></div>
@@ -526,10 +533,10 @@ function painel(){
 function gestao(m){
   const u=U(m.unit);
   if(u.status!=="ativa")return `<div class="card lock"><b>Acesso suspenso</b><p class="lede" style="margin:0">O acesso da Victurus ${esc(u.nome)} está bloqueado pela coordenação da rede.</p></div>`;
-  const nP=(u.pedidos||[]).length,tabs=[["hoje","Hoje"],["alunos",nP?`Alunos (${nP} novo${nP>1?"s":""})`:"Alunos"],["chamada","Chamada"],["grad","Graduação"]].concat(fin(m)?[["fin","Financeiro"]]:[]).concat(adm(m)?[["unidade","Unidade e equipe"]]:[]);
+  const nP=(u.pedidos||[]).length,tabs=[["hoje","Hoje"],["alunos",nP?`Alunos/as (${nP} pedido${nP>1?"s":""})`:"Alunos/as"],["chamada","Chamada"],["grad","Graduação"]].concat(fin(m)?[["fin","Financeiro"]]:[]).concat(adm(m)?[["unidade","Unidade e equipe"]]:[]);
   if(!tabs.some(t=>t[0]===tab))tab="hoje";
   const senhaBanner=m.trocar?`<div class="banner"><b>Primeiro acesso:</b> crie a sua senha e aceite os termos para continuar.<form id="fSenha"><label class="okf" style="flex-basis:100%"><input type="checkbox" id="nsOk"> Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button></label><input id="ns1" type="password" placeholder="Nova senha (mín. 6)" autocomplete="new-password" aria-label="Nova senha"><input id="ns2" type="password" placeholder="Repita a senha" autocomplete="new-password" aria-label="Repita a senha"><button class="btn pri" type="submit">Salvar senha</button></form></div>`:"";
-  return senhaBanner+`<h1 class="t">Victurus ${esc(u.nome)}</h1><p class="lede">${ativos(u).length} alunos ativos · <button type="button" class="link" data-unit="${u.id}">Ver página pública</button></p>
+  return senhaBanner+`<h1 class="t">Victurus ${esc(u.nome)}</h1><p class="lede">${ativos(u).length} alunos/as ativos · <button type="button" class="link" data-unit="${u.id}">Ver página pública</button></p>
   <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${tab===k}">${n}</button>`).join("")}</div>
   ${perfilId&&u.alunos.find(a=>a.id===perfilId)?perfil(u,m,u.alunos.find(a=>a.id===perfilId)):({hoje:tHoje,alunos:tAlunos,chamada:tChamada,grad:tGrad,fin:tFin,unidade:tUnidade})[tab](u,m)}`;
 }
@@ -539,15 +546,15 @@ function msgFalta(u,a,n){
   const ult=u.sessoes.filter(s=>s.presentes.includes(a.id)).map(s=>s.data).sort().pop();
   const info=`${T(u,a.turma).nome} · ${n} treinos seguidos sem vir${ult?" · último em "+br(ult):""}`;
   const pAluno=`Fala, ${nome1(a)}! Senti sua falta no treino. Tá tudo bem? Te espero na próxima aula.`;
-  if(!menor(u,a))return {info,acts:contato(a.tel,pAluno,"aluno")};
+  if(!menor(u,a))return {info,acts:contato(a.tel,pAluno,"aluno/a")};
   const pResp=`Olá, ${a.respNome?a.respNome.split(" ")[0]:"tudo bem"}! Aqui é da Victurus ${u.nome}. ${nome1(a)} faltou aos últimos ${n} treinos e sentimos falta. Está tudo bem? Se precisar de algo, conte com a gente.`;
-  return {info,acts:(a.tel?contato(a.tel,pAluno,"aluno"):"")+(n>=3||!a.tel?contato(a.respTel,pResp,"responsável"):"")};
+  return {info,acts:(a.tel?contato(a.tel,pAluno,"aluno/a"):"")+(n>=3||!a.tel?contato(a.respTel,pResp,"responsável"):"")};
 }
 function msgCobranca(u,a){
   const dv=devidos(a),ms=dv.length?dv.map(mesCurto).join(" e "):mesCurto(MES),val=brl(Math.max(1,dv.length)*T(u,a.turma).preco);
   const quais=dv.length>1?`as mensalidades de ${ms}`:`a mensalidade de ${ms}`;
   const txt=menor(u,a)?`Olá, ${a.respNome?a.respNome.split(" ")[0]:""}! Consta em aberto ${quais} de ${nome1(a)}, no total de ${val}. Consegue acertar esta semana? Obrigado!`:`Olá, ${nome1(a)}! Consta em aberto ${quais}, no total de ${val}. Consegue acertar esta semana?`;
-  return menor(u,a)?contato(a.respTel,txt,"responsável"):contato(a.tel,txt,"aluno");
+  return menor(u,a)?contato(a.respTel,txt,"responsável"):contato(a.tel,txt,"aluno/a");
 }
 
 // Pedido de dados para troca de faixa (diploma, tamanho e bordado)
@@ -566,7 +573,7 @@ function textoGrad(u,a,fx){
 }
 function painelGrad(u,a){
   const fx=pgFaixa&&beltsOf(u,a.turma).includes(pgFaixa)?pgFaixa:(proxFaixa(u,a)||a.faixa),txt=textoGrad(u,a,fx);
-  const btn=menor(u,a)?contato(a.respTel,txt,"responsável"):contato(a.tel,txt,"aluno");
+  const btn=menor(u,a)?contato(a.respTel,txt,"responsável"):contato(a.tel,txt,"aluno/a");
   return `<tr class="pgrow"><td colspan="4" style="grid-column:1/-1"><div class="pg"><div class="pgh"><b>Dados para a faixa ${esc(fx)} · ${esc(a.nome)}</b><div class="fld"><label for="gPF">Nova faixa</label><select id="gPF">${beltsOf(u,a.turma).map(f=>`<option ${f===fx?"selected":""}>${f}</option>`).join("")}</select></div></div>
   <pre class="pgtxt">${esc(txt)}</pre><div class="bar" style="justify-content:flex-start;gap:8px" data-pgsend="${a.id}" data-pgfx="${esc(fx)}">${btn}<button class="btn sm" type="button" data-pgx="1">Fechar</button></div>
   ${a.pedGrad?`<p class="note" style="margin:8px 0 0">Pedido enviado em ${br(a.pedGrad.data)} para a faixa ${esc(a.pedGrad.faixa)}.</p>`:""}</div></td></tr>`;
@@ -586,10 +593,10 @@ function tHoje(u,m){
   <div class="alerts">
   ${(u.pedidos||[]).length?box("Pedidos de matrícula",u.pedidos.length,u.pedidos.map(p=>`<li><span>${esc(p.nome)}<small>${T(u,p.turma).nome} · ${p.faixa} · pedido em ${br(p.data)}</small></span><button class="btn sm pri" type="button" data-tab="alunos">Ver e aprovar</button></li>`).join(""),""):""}
   ${box("Faltando aos treinos",resg.length,lim(resg,({a,n})=>{const x=msgFalta(u,a,n);return `<li><span>${nomeLink(a)}<small>${x.info}</small></span>${x.acts}</li>`}),"Ninguém faltou dois treinos seguidos.")}
-  ${box("No primeiro mês",ini.length,lim(ini,a=>`<li><span>${nomeLink(a)}<small>começou em ${br(a.inicio)} · ${presencas(u,a)} treinos</small></span>${contato(menor(u,a)&&!a.tel?a.respTel:a.tel,`${nome1(a)}, que bom ter você no tatame! Qualquer dúvida sobre os treinos, fala comigo.`,menor(u,a)&&!a.tel?"responsável":"aluno")}</li>`),"Nenhum aluno novo nos últimos 30 dias.")}
-  ${box("Perto do próximo grau",perto.length,lim(perto,({a,n,t})=>`<li><span>${nomeLink(a)}<small>${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""} · ${n} de ${t} aulas</small></span>${contato(a.tel||(menor(u,a)?a.respTel:""),`${nome1(a)}, pela estimativa faltam ${Math.max(0,t-n)} aulas pro seu próximo grau. Bora fechar este mês?`,a.tel?"aluno":"responsável")}</li>`),"Ninguém perto da meta de presença.")}
+  ${box("No primeiro mês",ini.length,lim(ini,a=>`<li><span>${nomeLink(a)}<small>começou em ${br(a.inicio)} · ${presencas(u,a)} treinos</small></span>${contato(menor(u,a)&&!a.tel?a.respTel:a.tel,`${nome1(a)}, que bom ter você no tatame! Qualquer dúvida sobre os treinos, fala comigo.`,menor(u,a)&&!a.tel?"responsável":"aluno/a")}</li>`),"Nenhum aluno/a novo nos últimos 30 dias.")}
+  ${box("Perto do próximo grau",perto.length,lim(perto,({a,n,t})=>`<li><span>${nomeLink(a)}<small>${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""} · ${n} de ${t} aulas</small></span>${contato(a.tel||(menor(u,a)?a.respTel:""),`${nome1(a)}, pela estimativa faltam ${Math.max(0,t-n)} aulas pro seu próximo grau. Bora fechar este mês?`,a.tel?"aluno/a":"responsável")}</li>`),"Ninguém perto da meta de presença.")}
   ${fin(m)?box("10 dias ou mais de atraso",late.length,lim(late,a=>`<li><span>${nomeLink(a)}<small>${atraso(a)} dias · ${devidos(a).length} em aberto (${devidos(a).map(mesCurto).join(", ")}) · ${brl(emAberto(u,a))}${menor(u,a)?" · cobrar de "+esc(a.respNome||"responsável"):""}</small></span>${msgCobranca(u,a)}</li>`),"Nenhum atraso de 10 dias ou mais."):""}
-  </div><p class="note">Faltas: a mensagem vai para o aluno. Em Kids e Juvenil, a partir de 3 treinos seguidos sem vir, aparece também a mensagem para o responsável. Cobranças de menores vão sempre para o responsável.</p>`;
+  </div><p class="note">Faltas: a mensagem vai para o aluno/a. Em Kids e Juvenil, a partir de 3 treinos seguidos sem vir, aparece também a mensagem para o responsável. Cobranças de menores vão sempre para o responsável.</p>`;
 }
 function perfil(u,m,a){
   const t=metaOf(u,a),n=presencas(u,a,a.grauDesde),tot=presencas(u,a),u30=presencas(u,a,addDays(HOJE,-30)),fs=faltasSeguidas(u,a);
@@ -602,14 +609,14 @@ function perfil(u,m,a){
     <label class="okf"><input type="checkbox" id="fotoOk"> Confirmo que a foto é de kimono, no tatame</label>
     <label class="btn sm" for="fotoIn">${a.foto?"Trocar foto":"Adicionar foto"}</label><input id="fotoIn" type="file" accept="image/*" hidden data-foto="${a.id}">
     ${a.foto?`<button class="btn sm dng" type="button" data-rmfoto="${a.id}">Remover foto</button>`:""}<small class="mu">Opcional. Só aparece no site se marcar a opção abaixo, com autorização.</small></div>
-  <div style="display:grid;gap:14px;align-content:start"><div><h2 class="pfn">${esc(a.nome)}</h2><p class="lede" style="margin:0">${a.apelido?"“"+esc(a.apelido)+"” · ":""}${T(u,a.turma).nome} · aluno desde ${br(a.inicio)} ${a.ativo?"":`<span class="pill off">Inativo</span>`}</p></div>
+  <div style="display:grid;gap:14px;align-content:start"><div><h2 class="pfn">${esc(a.nome)}</h2><p class="lede" style="margin:0">${a.apelido?"“"+esc(a.apelido)+"” · ":""}${T(u,a.turma).nome} · aluno/a desde ${br(a.inicio)} ${a.ativo?"":`<span class="pill off">Inativo</span>`}</p></div>
     <div class="card pad"><div class="bar"><span>${belt(a.faixa)} <b style="text-transform:capitalize">${a.faixa}</b>${a.grau?" · "+a.grau+"º grau":""} <span class="mu">desde ${br(a.grauDesde)}</span></span><button class="btn sm" type="button" data-grad="${a.id}" data-tabgo="grad">Graduar</button></div>
     ${t?`<div style="margin-top:12px"><div class="bar"><span>Próximo grau (estimativa)</span><b class="num">${n} de ${t} aulas</b></div><div class="meter wide"><i style="width:${Math.min(100,n/t*100)}%"></i></div><p class="note">${n>=t?"Já passou da estimativa de aulas. Avalie a graduação.":"Faltam cerca de "+(t-n)+" aulas."}</p></div>`:`<p class="note">${n} aulas desde a última graduação.</p>`}</div>
     <div class="kpis" style="margin:0"><div class="kpi"><span>Últimos 30 dias</span><b class="num">${u30}</b><small>treinos</small></div><div class="kpi"><span>Total registrado</span><b class="num">${tot}</b><small>${ult?"último em "+br(ult):"sem presença"}</small></div><div class="kpi"><span>Faltas seguidas</span><b class="num">${fs}</b><small>treinos da turma</small></div></div>
     <div class="card pad"><span class="lbl">Últimos treinos da turma</span><div class="dots">${dias.map(d=>{const v=u.sessoes.some(s=>s.data===d&&s.presentes.includes(a.id));return `<span class="${v?"in":""}" title="${br(d)} · ${v?"presente":"faltou"}"></span>`}).join("")||`<small class="mu">Sem treinos registrados.</small>`}</div><small class="mu">Cheio: presente · vazio: faltou</small></div>
     <div class="card pad"><span class="lbl">Graduações</span><ul class="gl">${hist.map(h=>`<li>${belt(h.faixa)} <span style="text-transform:capitalize">${h.faixa}</span>${h.grau?" · "+h.grau+"º grau":""}<span class="mu num">${br(h.data)}</span></li>`).join("")}</ul></div>
     <form class="card pad" id="fPerfil" data-id="${a.id}" style="display:grid;gap:10px"><span class="lbl">Contatos</span><div class="cols">
-      <div class="fld"><label for="pTel">Telefone do aluno (opcional)</label><input id="pTel" type="tel" value="${esc(a.tel)}"></div>
+      <div class="fld"><label for="pTel">Telefone do aluno/a (opcional)</label><input id="pTel" type="tel" value="${esc(a.tel)}"></div>
       ${menor(u,a)?`<div class="fld"><label for="pRN">Responsável</label><input id="pRN" value="${esc(a.respNome)}"></div><div class="fld"><label for="pRT">Telefone do responsável</label><input id="pRT" type="tel" value="${esc(a.respTel)}"></div>`:""}
       <div class="fld"><label for="pApel">Apelido no site</label><input id="pApel" value="${esc(a.apelido)}" maxlength="24"></div></div>
       <span class="lbl" style="margin-top:6px">Faixa e diploma</span><div class="cols">
@@ -624,25 +631,25 @@ function perfil(u,m,a){
 }
 function idade(d){if(!d)return "";const b=new Date(d+"T12:00"),n=new Date(HOJE+"T12:00");let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y}
 function pedidosHtml(u){const P=u.pedidos||[];if(!P.length)return "";
-  return `<div class="card pad ped" style="margin-bottom:16px"><div class="bar"><b>Pedidos de matrícula pelo site</b><span class="pill wait">${P.length}</span></div><p class="note" style="margin:4px 0 10px">Só aparecem como alunos da unidade depois de aprovados.</p>
+  return `<div class="card pad ped" style="margin-bottom:16px"><div class="bar"><b>Pedidos de matrícula pelo site</b><span class="pill wait">${P.length}</span></div><p class="note" style="margin:4px 0 10px">Só aparecem como alunos/as da unidade depois de aprovados.</p>
   ${P.map(p=>`<div class="pedi"><div><b>${esc(p.nome)}</b>${p.apelido?` <span class="mu">“${esc(p.apelido)}”</span>`:""}<br><small class="mu">${T(u,p.turma).nome} · ${belt(p.faixa)} ${p.faixa}${p.grau?" · "+p.grau+"º grau":""} · ${p.nasc?idade(p.nasc)+" anos":""} · pedido em ${br(p.data)}${p.indicadoPor?" · indicado por "+esc(p.indicadoPor):""}<br>${[p.tel?"WhatsApp "+esc(p.tel):"",p.respNome?"responsável: "+esc(p.respNome)+" · "+esc(p.respTel):"",p.site?"":"não quer aparecer na página pública"].filter(Boolean).join(" · ")}</small></div>
   <div class="actw"><button class="btn sm pri" type="button" data-pedok="${p.id}">Aprovar</button><button class="btn sm" type="button" data-pedno="${p.id}">Recusar</button></div></div>`).join("")}</div>`}
 
 function tAlunos(u,m){
   const ql=q.trim().toLowerCase(),list=u.alunos.filter(a=>(fT==="todos"||a.turma===fT)&&(!ql||(a.nome+" "+a.apelido).toLowerCase().includes(ql))).sort((x,y)=>(y.ativo-x.ativo)||x.nome.localeCompare(y.nome,"pt-BR"));
   return pedidosHtml(u)+`<div class="ctrl"><div class="seg">${[["todos","Todos"],...u.turmas.map(t=>[t.id,t.nome])].map(([k,n])=>`<button type="button" data-ft="${k}" aria-pressed="${fT===k}">${n}</button>`).join("")}</div><div class="fld" style="flex:1 1 200px"><label for="q">Buscar</label><input id="q" type="search" value="${esc(q)}" placeholder="Nome ou apelido"></div></div>
-  <div class="card"><table class="cmp"><thead><tr><th>Aluno</th><th>Turma</th><th>Faixa</th><th>Origem</th><th></th></tr></thead><tbody>
+  <div class="card"><table class="cmp"><thead><tr><th>Aluno/a</th><th>Turma</th><th>Faixa</th><th>Origem</th><th></th></tr></thead><tbody>
   ${list.map(a=>`<tr><td>${a.foto?`<img class="av" src="${a.foto}" alt="">`:""}${nomeLink(a)}${a.apelido?` <span class="mu">“${esc(a.apelido)}”</span>`:""}</td><td class="sub">${T(u,a.turma).nome} · desde ${br(a.inicio)}${fin(m)?" · plano "+a.plano:""}</td><td class="sub">${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""}</td><td class="sub">${a.indicadoPor?"Indicado por "+esc(a.indicadoPor):""}</td>
-  <td class="act r"><button class="btn sm" type="button" data-atv="${a.id}">${a.ativo?"Desativar":"Reativar"}</button></td></tr>`).join("")||`<tr><td>Nenhum aluno nesse filtro.</td></tr>`}</tbody></table>
+  <td class="act r"><button class="btn sm" type="button" data-atv="${a.id}">${a.ativo?"Desativar":"Reativar"}</button></td></tr>`).join("")||`<tr><td>Nenhum aluno/a nesse filtro.</td></tr>`}</tbody></table>
   <form class="form" id="fAluno"><div class="fld"><label for="aNome">Nome completo</label><input id="aNome" required></div><div class="fld"><label for="aApel">Apelido no site</label><input id="aApel" maxlength="24"></div>
   <div class="fld"><label for="aTurma">Turma</label><select id="aTurma">${u.turmas.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join("")}</select></div>
   <div class="fld"><label for="aFaixa">Faixa</label><select id="aFaixa">${beltsOf(u,u.turmas[0]?.id).map(f=>`<option>${f}</option>`).join("")}</select></div>
-  <div class="fld"><label for="aTel">Telefone do aluno (opcional)</label><input id="aTel" type="tel" placeholder="(27) 9…"></div>
+  <div class="fld"><label for="aTel">Telefone do aluno/a (opcional)</label><input id="aTel" type="tel" placeholder="(27) 9…"></div>
   <div class="fld resp" ${u.turmas[0]&&(u.turmas[0].cat||"adulto")==="adulto"?"hidden":""}><label for="aRespN">Nome do responsável</label><input id="aRespN"></div>
   <label class="okf" style="align-self:center"><input type="checkbox" id="aSite"> Aparece na página pública (menores: só com autorização do responsável)</label>
   <div class="fld resp" ${u.turmas[0]&&(u.turmas[0].cat||"adulto")==="adulto"?"hidden":""}><label for="aRespT">Telefone do responsável</label><input id="aRespT" type="tel" placeholder="(27) 9…"></div>
-  ${fin(m)?`<div class="fld"><label for="aPlano">Plano</label><select id="aPlano"><option value="mensal">Mensal</option><option value="semestral">Semestral</option><option value="anual">Anual</option></select></div><div class="fld"><label for="aVenc">Vencimento</label><select id="aVenc">${[5,10,15,20].map(d=>`<option value="${d}">Dia ${d}</option>`).join("")}</select></div>`:""}
-  <div class="fld"><label for="aInd">Indicado por</label><input id="aInd" placeholder="Nome de quem indicou"></div><button class="btn pri" type="submit">Cadastrar aluno</button></form></div>`;
+  ${fin(m)?`<div class="fld"><label for="aPlano">Plano</label><select id="aPlano">${PLANOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></div><div class="fld"><label for="aVenc">Vencimento</label><select id="aVenc">${[5,10,15,20].map(d=>`<option value="${d}">Dia ${d}</option>`).join("")}</select></div>`:""}
+  <div class="fld"><label for="aInd">Indicado por</label><input id="aInd" placeholder="Nome de quem indicou"></div><button class="btn pri" type="submit">Cadastrar aluno/a</button></form></div>`;
 }
 function sessoesDoDia(u,d){const dw=dowOf(d),out={};u.grade.filter(g=>g[0]===dw).forEach(g=>{const o=out[g[1]]=out[g[1]]||{hora:g[1],turmas:[],nome:[]};o.turmas.push(g[2]);if(g[3]==="Juvenil e Adulto"&&!o.turmas.includes("adulto"))o.turmas.push("adulto");o.nome.push(g[3]||T(u,g[2]).nome)});
   const l=Object.values(out).sort((a,b)=>parseInt(a.hora)-parseInt(b.hora)).map(o=>({...o,nome:[...new Set(o.nome)].join(" e ")}));l.push({hora:"extra",turmas:u.turmas.map(t=>t.id),nome:"Treino extra"});return l}
@@ -653,13 +660,13 @@ function tChamada(u){
   const list=ativos(u).filter(a=>cur.turmas.includes(a.turma)).sort((x,y)=>nome1(x).localeCompare(nome1(y),"pt-BR"));
   return `<div class="ctrl"><div class="fld"><label for="chDate">Data</label><input id="chDate" type="date" value="${chDate}" max="${HOJE}"></div><div class="fld"><span class="lbl">Treino</span><div class="seg">${ss.map(s=>`<button type="button" data-hora="${s.hora}" aria-pressed="${s.hora===chHora}">${s.hora==="extra"?"":s.hora+" · "}${esc(s.nome)}</button>`).join("")}</div></div></div>
   <p class="note" style="margin:0 0 10px">${saved?"Chamada já registrada. Você pode corrigir e salvar de novo.":"Chamada ainda não feita."}</p>
-  <div class="chlist">${list.map(a=>`<button type="button" class="chk" data-ch="${a.id}" aria-pressed="${chSel.has(a.id)}"><span class="box">${chSel.has(a.id)?"✓":""}</span><span class="who"><b>${esc(nome1(a))}</b><small>${esc(a.nome)} · ${T(u,a.turma).nome}</small></span>${belt(a.faixa)}</button>`).join("")||`<p class="note">Nenhum aluno ativo nas turmas deste treino.</p>`}</div>
+  <div class="chlist">${list.map(a=>`<button type="button" class="chk" data-ch="${a.id}" aria-pressed="${chSel.has(a.id)}"><span class="box">${chSel.has(a.id)?"✓":""}</span><span class="who"><b>${esc(nome1(a))}</b><small>${esc(a.nome)} · ${T(u,a.turma).nome}</small></span>${belt(a.faixa)}</button>`).join("")||`<p class="note">Nenhum aluno/a ativo nas turmas deste treino.</p>`}</div>
   <div class="card bar sticky"><b class="num">${chSel.size} ${chSel.size===1?"presente":"presentes"}</b><button class="btn pri" type="button" id="saveCh">Salvar chamada</button></div>`;
 }
 function tGrad(u){
   const list=ativos(u).map(a=>({a,n:presencas(u,a,a.grauDesde),t:metaOf(u,a)})).sort((x,y)=>(y.t?y.n/y.t:-1)-(x.t?x.n/x.t:-1));const M=MT(u);
-  return `<p class="note" style="margin:0 0 12px">Estimativa de aulas por grau, para o aluno acompanhar (não é regra): Kids ${M.kids} · Juvenil ${M.juvenil} · Adulto: branca ${M.branca}, azul ${M.azul}, roxa ${M.roxa}, marrom ${M.marrom}. Contadas pela chamada desde a última graduação.</p>
-  <div class="card"><table class="cmp"><thead><tr><th>Aluno</th><th>Faixa</th><th>Presença</th><th></th></tr></thead><tbody>
+  return `<p class="note" style="margin:0 0 12px">Estimativa de aulas por grau, para o aluno/a acompanhar (não é regra): Kids ${M.kids} · Juvenil ${M.juvenil} · Adulto: branca ${M.branca}, azul ${M.azul}, roxa ${M.roxa}, marrom ${M.marrom}. Contadas pela chamada desde a última graduação.</p>
+  <div class="card"><table class="cmp"><thead><tr><th>Aluno/a</th><th>Faixa</th><th>Presença</th><th></th></tr></thead><tbody>
   ${list.map(({a,n,t})=>a.id===gradId?`<tr><td colspan="4" style="grid-column:1/-1"><form id="fGrad" data-id="${a.id}" class="form" style="border:0;padding:4px 0"><b style="align-self:center">${esc(a.nome)}</b><div class="fld"><label for="gF">Faixa</label><select id="gF">${beltsOf(u,a.turma).map(f=>`<option ${f===a.faixa?"selected":""}>${f}</option>`).join("")}</select></div><div class="fld"><label for="gG">Grau</label><select id="gG">${[0,1,2,3,4].map(g=>`<option value="${g}" ${g===Math.min(4,a.grau+1)?"selected":""}>${g}</option>`).join("")}</select></div><div class="fld"><label for="gD">Data</label><input id="gD" type="date" value="${HOJE}" max="${HOJE}"></div><button class="btn pri" type="submit">Registrar</button><button class="btn" type="button" data-gx="1">Cancelar</button></form></td></tr>`
   :`<tr><td>${nomeLink(a)}</td><td class="sub">${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""} · desde ${br(a.grauDesde)}</td><td class="sub num">${t?`<span class="meter"><i style="width:${Math.min(100,n/t*100)}%"></i></span> ${n} de ${t} aulas`:`${n} aulas desde então`}</td><td class="act r"><div class="actw"><button class="btn sm" type="button" data-pg="${a.id}">Pedir dados da faixa</button><button class="btn sm" type="button" data-grad="${a.id}">Graduar</button></div></td></tr>${a.id===pgId?painelGrad(u,a):""}`).join("")}</tbody></table></div>`;
 }
@@ -667,7 +674,7 @@ function tFin(u){
   const at=ativos(u).sort((x,y)=>atraso(y)-atraso(x)||(!!x.pagos[MES]-!!y.pagos[MES])||x.nome.localeCompare(y.nome,"pt-BR"));
   const dev=at.filter(a=>devidos(a).length),tot=dev.reduce((s,a)=>s+emAberto(u,a),0),av=at.filter(a=>!devidos(a).length&&!a.pagos[MES]).length;
   return `<div class="kpis"><div class="kpi"><span>Recebido em ${MESES[now.getMonth()]}</span><b class="num">${brl(recebido(u))}</b><small>de ${brl(previsto(u))}</small></div><div class="kpi"><span>Em atraso</span><b class="num">${dev.length}</b><small>${brl(tot)} em aberto</small></div><div class="kpi"><span>A vencer este mês</span><b class="num">${av}</b></div><div class="kpi"><span>Assinatura do sistema</span><b class="num">${brl(fatura(u))}</b><small>valor fixo por mês</small></div></div>
-  <div class="card"><table class="cmp"><thead><tr><th>Aluno</th><th>Turma</th><th>Situação</th><th></th></tr></thead><tbody>
+  <div class="card"><table class="cmp"><thead><tr><th>Aluno/a</th><th>Turma</th><th>Situação</th><th></th></tr></thead><tbody>
   ${at.map(a=>{const d=atraso(a);return `<tr><td>${nomeLink(a)}</td><td class="sub">${T(u,a.turma).nome} · ${brl(T(u,a.turma).preco)}${menor(u,a)?" · responsável: "+esc(a.respNome||"—"):""} · plano ${a.plano} · vence dia ${a.venc}</td><td class="sub">${situacao(a)}</td><td class="act r"><div class="actw">${d>=10?msgCobranca(u,a):""}${botaoPag(a)}</div></td></tr>`}).join("")}</tbody></table></div>`;
 }
 function tUnidade(u,m){
@@ -675,7 +682,8 @@ function tUnidade(u,m){
   return `<section><h3 style="font-family:var(--fd);font-size:21px;margin:0 0 12px">Quadro de horários</h3>${gradeHtml(u,true)}
   <form class="form card" id="fSlot" style="margin-top:10px"><div class="fld"><label for="sDia">Dia</label><select id="sDia">${DIAS.map(d=>`<option value="${d[0]}">${d[2]}</option>`).join("")}</select></div><div class="fld"><label for="sHora">Horário</label><select id="sHora">${["06h","07h","08h","09h","10h","11h","12h","14h","15h","16h","17h","18h","19h","20h","21h"].map(h=>`<option ${h==="19h"?"selected":""}>${h}</option>`).join("")}</select></div><div class="fld"><label for="sTurma">Turma</label><select id="sTurma">${u.turmas.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join("")}</select></div><div class="fld"><label for="sNome">Nome no quadro (opcional)</label><input id="sNome" placeholder="Ex.: Preparação"></div><button class="btn pri" type="submit">Adicionar treino</button></form></section>
   <section class="sec"><h3>Turmas e mensalidades</h3><div class="card"><table class="stack"><tbody>${u.turmas.map(t=>`<tr><td data-l="Turma">${esc(t.nome)}</td><td class="r" data-l="Mensalidade"><input type="number" min="0" step="5" value="${t.preco}" data-preco="${t.id}" aria-label="Mensalidade ${esc(t.nome)}" style="width:110px;border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:6px 8px;font-size:16px"></td></tr>`).join("")}</tbody></table></div>
-  </section><section class="sec"><h3>Estimativa de aulas por grau</h3><p class="note" style="margin:0 0 10px">Referência para o aluno acompanhar a evolução. Não é regra de graduação.</p><div class="cols">${[["kids","Kids"],["juvenil","Juvenil"],["branca","Adulto · branca"],["azul","Adulto · azul"],["roxa","Adulto · roxa"],["marrom","Adulto · marrom"]].map(([k,n])=>`<div class="fld"><label for="mt-${k}">${n}</label><input id="mt-${k}" type="number" min="1" value="${MT(u)[k]}" data-metak="${k}"></div>`).join("")}</div></section>
+  </section>
+  <section class="sec"><h3>Planos</h3><p class="note" style="margin:0 0 10px">Desconto de cada plano sobre a mensalidade, pago de uma vez no início do período. Deixe em branco o plano que a unidade não oferece. Aparece na aba Valores da página pública.</p><div class="cols">${PLANOS.slice(1).map(([k,n])=>`<div class="fld"><label for="pl_${k}">${n} · desconto (%)</label><input id="pl_${k}" type="number" min="0" max="50" step="1" value="${planosOf(u)[k]??""}" data-plano="${k}"></div>`).join("")}</div></section><section class="sec"><h3>Estimativa de aulas por grau</h3><p class="note" style="margin:0 0 10px">Referência para o aluno/a acompanhar a evolução. Não é regra de graduação.</p><div class="cols">${[["kids","Kids"],["juvenil","Juvenil"],["branca","Adulto · branca"],["azul","Adulto · azul"],["roxa","Adulto · roxa"],["marrom","Adulto · marrom"]].map(([k,n])=>`<div class="fld"><label for="mt-${k}">${n}</label><input id="mt-${k}" type="number" min="1" value="${MT(u)[k]}" data-metak="${k}"></div>`).join("")}</div></section>
   <section class="sec"><h3>Equipe e acessos</h3><div class="card"><table class="stack"><thead><tr><th>Pessoa</th><th>Acesso</th><th></th></tr></thead><tbody>${eq.map(x=>`<tr><td data-l="Pessoa"><b>${esc(x.nome||"—")}</b><br><small class="mu">${esc(x.email)}</small></td><td data-l="Acesso">${x.papel==="dono"?"Responsável (tudo)":x.papel==="gestor"?"Gestão geral (com financeiro)":"Professor (sem financeiro)"}${x.trocar?` · <span class="pill wait">senha provisória</span>`:""}</td><td class="r">${podeRemover(m,x)?`<button class="btn sm dng" type="button" data-rmuser="${x.id}">Remover</button>`:""}</td></tr>`).join("")}</tbody></table>
   <form class="form" id="fEq"><div class="fld"><label for="eNome">Nome</label><input id="eNome" required></div><div class="fld"><label for="eEmail">E-mail</label><input id="eEmail" type="email" required></div><div class="fld"><label for="ePapel">Acesso</label><select id="ePapel"><option value="professor">Professor (sem financeiro)</option>${m.papel==="dono"?`<option value="gestor">Gestão geral (com financeiro)</option>`:""}</select></div><button class="btn pri" type="submit">Criar acesso</button></form></div></section>`;
 }
@@ -692,7 +700,7 @@ function render(){
   const at=$("aTurma");if(at)at.onchange=()=>{const uu=U(m.unit);$("aFaixa").innerHTML=beltsOf(uu,at.value).map(f=>`<option>${f}</option>`).join("");const ad=(T(uu,at.value).cat||"adulto")==="adulto";document.querySelectorAll(".resp").forEach(x=>x.hidden=ad)};
 }
 function entrar(x){setSess(x.id);loginErr="";tab="hoje";go(x.papel==="controlador"?{n:"painel"}:{n:"gestao",u:x.unit})}
-function copiar(txt){const done=()=>toast("Mensagem copiada. Cole no WhatsApp do aluno.");try{navigator.clipboard.writeText(txt).then(done,()=>toast(txt))}catch(e){toast(txt)}}
+function copiar(txt){const done=()=>toast("Mensagem copiada. Cole no WhatsApp do aluno/a.");try{navigator.clipboard.writeText(txt).then(done,()=>toast(txt))}catch(e){toast(txt)}}
 document.body.addEventListener("click",e=>{
   const w=e.target.closest("[data-pgsend]");if(w&&e.target.closest("a.wa,[data-copy]")){const m0=me(),u0=m0&&m0.unit?U(m0.unit):null,al=u0&&u0.alunos.find(x=>x.id===w.dataset.pgsend);if(al){al.pedGrad={faixa:w.dataset.pgfx,data:HOJE};save();setTimeout(render,600)}}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset,m=me(),u=m&&m.unit?U(m.unit):null;
@@ -763,6 +771,7 @@ document.body.addEventListener("change",e=>{
     return}
   if(t.id==="chDate"&&t.value){chDate=t.value>HOJE?HOJE:t.value;chHora=null;chSel=null;return render()}
   if(!u)return;
+  if(d.plano&&adm(m)){const pl={...planosOf(u)};if(t.value==="")delete pl[d.plano];else pl[d.plano]=Math.min(50,Math.max(0,+t.value||0));u.planos=pl;save();return toast("Plano atualizado")}
   if(d.preco&&adm(m)){u.turmas.find(x=>x.id===d.preco).preco=Math.max(0,+t.value||0);save();toast("Mensalidade atualizada")}
   if(d.foto){const file=t.files&&t.files[0];if(!file)return;if(!$("fotoOk").checked){t.value="";return toast("Marque a confirmação: a foto precisa ser de kimono, no tatame")}
     const a=u.alunos.find(x=>x.id===d.foto),rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const z=320,c=document.createElement("canvas");c.width=c.height=z;const k=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,z,z);a.foto=c.toDataURL("image/jpeg",.82);save();render();toast("Foto salva no perfil")};img.onerror=()=>toast("Não consegui abrir essa imagem. Tente outra em JPG ou PNG.");img.src=rd.result};rd.readAsDataURL(file);return}
@@ -788,10 +797,10 @@ document.body.addEventListener("submit",e=>{
     matOk=true;save();render();window.scrollTo(0,0);return}
   if(!u)return;
   if(f.id==="fAluno"){const nm=$("aNome").value.trim();if(!nm)return;const tu=$("aTurma").value,ad=(T(u,tu).cat||"adulto")==="adulto",rn=$("aRespN").value.trim(),rt=$("aRespT").value.trim(),tl=$("aTel").value.trim();
-    if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno, com DDD");
+    if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno/a, com DDD");
     if(!ad&&(!rn||digits(rt).length<12))return toast("Para Kids e Juvenil, informe o nome e o telefone do responsável, com DDD");
     u.alunos.push({id:uid("a"),site:$("aSite").checked,tel:tl,respNome:ad?"":rn,respTel:ad?"":rt,foto:"",hist:[{faixa:$("aFaixa").value,grau:0,data:HOJE}],nome:nm,apelido:$("aApel").value.trim(),turma:tu,faixa:$("aFaixa").value,grau:0,grauDesde:HOJE,inicio:HOJE,plano:$("aPlano")?.value||"mensal",venc:+($("aVenc")?.value||10),pagos:{},indicadoPor:$("aInd").value.trim(),ativo:true});save();render();return toast(nm+" cadastrado")}
-  if(f.id==="fPerfil"){const a=u.alunos.find(x=>x.id===f.dataset.id),tl=$("pTel").value.trim();if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno, com DDD");
+  if(f.id==="fPerfil"){const a=u.alunos.find(x=>x.id===f.dataset.id),tl=$("pTel").value.trim();if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno/a, com DDD");
     if(menor(u,a)){const rt=$("pRT").value.trim();if(digits(rt).length<12)return toast("Informe o telefone do responsável, com DDD");a.respNome=$("pRN").value.trim();a.respTel=rt}
     a.tel=tl;a.site=$("pSite").checked;a.fotoPub=!!a.foto&&$("pFotoPub").checked&&a.site;a.apelido=$("pApel").value.trim();const nd=$("pNDip").value.trim();a.nomeDip=nd&&nd!==a.nome?nd:"";a.apelidoFaixa=$("pApF").value.trim();a.tamFaixa=$("pTamF").value;save();render();return toast("Perfil atualizado")}
   if(f.id==="fGrad"){const a=u.alunos.find(x=>x.id===f.dataset.id);a.faixa=$("gF").value;a.grau=+$("gG").value;a.grauDesde=$("gD").value||HOJE;(a.hist=a.hist||[]).push({faixa:a.faixa,grau:a.grau,data:a.grauDesde});gradId=null;save();render();return toast(nome1(a)+" graduado: "+a.faixa+(a.grau?" "+a.grau+"º grau":""))}
