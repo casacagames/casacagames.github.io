@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);over
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pg{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ink);padding:14px;margin:4px 0}.pgh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}.pgh b{flex:1 1 240px}.pgtxt{white-space:pre-wrap;font:14px/1.45 var(--fb);margin:0 0 12px;padding:12px;background:var(--bg);border:1px dashed var(--ln);max-height:360px;overflow:auto}</style>
+.pg{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ink);padding:14px;margin:4px 0}.pgh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}.pgh b{flex:1 1 240px}.pgtxt{white-space:pre-wrap;font:14px/1.45 var(--fb);margin:0 0 12px;padding:12px;background:var(--bg);border:1px dashed var(--ln);max-height:360px;overflow:auto}.pedi{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.pedi>div:first-child{flex:1 1 260px}</style>
 </head>
 <body>
 <style>
@@ -278,7 +278,7 @@ function serraExemplo(){
   alunos.forEach(a=>{delete a.assid;a.foto=AVATARES[a.nome]||(a.nome==="Tiago"?FOTO_TIAGO:"");a.fotoPub=!!a.foto;a.hist=[{faixa:a.faixa,grau:a.grau,data:a.grauDesde}];
     if(a.turma==="adulto"){a.tel=R()<.8?tel():"";a.respNome="";a.respTel=""}
     else{a.tel=a.turma==="juvenil"&&R()<.6?tel():"";a.respNome=NOMES[Math.floor(R()*NOMES.length)]+" "+a.nome.split(" ").pop();a.respTel=tel()}});
-  return {id:"serra",logo:"stab",nome:"Serra Dourada III",prof:"Prof. Tiago Stabnow",endereco:"Rua Jaó, 42 · Serra Dourada III · Serra – ES",insta:"https://www.instagram.com/victurus_serradourada/",whats:"+55 27 98835-9317",status:"ativa",metas:{...METAS_PAD},
+  return {id:"serra",pedidos:[{id:"pd1",nome:"Rafael Moura Lima",apelido:"Rafa",nasc:"1998-04-12",turma:"adulto",faixa:"branca",grau:0,tel:"(27) 99812-4410",respNome:"",respTel:"",indicadoPor:"Mateus",site:true,data:addDays(HOJE,-1)}],logo:"stab",nome:"Serra Dourada III",prof:"Prof. Tiago Stabnow",endereco:"Rua Jaó, 42 · Serra Dourada III · Serra – ES",insta:"https://www.instagram.com/victurus_serradourada/",whats:"+55 27 98835-9317",status:"ativa",metas:{...METAS_PAD},
     turmas,grade,atividades:[{nome:"Jiu-jitsu em turma",desc:"Kids, Juvenil e Adulto, de segunda a sexta, à tarde e à noite.",prof:""},{nome:"Preparação",desc:"Para adultos. Treino voltado ao desenvolvimento e aperfeiçoamento do jiu-jitsu. Ter e Qui às 20h.",prof:""},{nome:"Personal de jiu-jitsu",desc:"Horário a combinar.",prof:"Prof. Filipe Stabnow"},{nome:"MMA e defesa pessoal",desc:"Horário a combinar.",prof:"Prof. Tiago Stabnow"}],
     profsPub:[{nome:"Tiago Stabnow",papel:"Professor responsável · jiu-jitsu, MMA e defesa pessoal",bio:"",whats:"+55 27 98835-9317",foto:"tiago"},{nome:"Filipe Stabnow",papel:"Professor · jiu-jitsu e personal",bio:"Faixa preta desde 26 de janeiro de 2025.",whats:"+55 27 99237-0460",foto:""}],
     alunos,sessoes:sess};
@@ -400,7 +400,7 @@ const mapsUrl=u=>"https://www.google.com/maps/search/?api=1&query="+encodeURICom
 
 const CURTO={"Juvenil e Adulto":"Juv + Adu","Juvenil":"Juv","Adulto":"Adu","Preparação":"Prep","Kids":"Kids","Baby":"Baby","Juvenil 1":"Juv1","Juvenil 2":"Juv2","Feminino":"Fem","Iniciantes":"Inic"};
 const curto=n=>CURTO[n]||n.slice(0,4);
-let pubTab="inicio";
+let pubTab="inicio",matOk=false;
 function gradeHtml(u,edit){
   const horas=[...new Set(u.grade.map(g=>g[1]))].sort((a,b)=>parseInt(a)-parseInt(b));
   const dias=DIAS.filter(d=>d[0]!=="sab"||u.grade.some(g=>g[0]==="sab"));
@@ -416,16 +416,35 @@ function unidade(u){
   const roster=u.turmas.map(t=>{const deT=pub.filter(a=>a.turma===t.id);if(!deT.length)return "";const b=beltsOf(u,t.id).slice().reverse();
     return `<div class="sec"><h3>${esc(t.nome)}</h3><div class="card roster">${b.map(f=>{const ns=deT.filter(a=>a.faixa===f).sort((x,y)=>x.apelido.localeCompare(y.apelido,"pt-BR"));return ns.length?`<div class="brow"><div class="bl">${belt(f)} <span>${f.replace("/"," e ")} · ${ns.length}</span></div><ul class="names">${ns.map(x=>`<li><button type="button" class="chipb" data-pubal="${x.id}">${x.foto&&x.fotoPub?`<img src="${x.foto}" alt="">`:""}${esc(x.apelido)}</button></li>`).join("")}</ul></div>`:""}).join("")}</div></div>`}).join("");
   const wa=n=>{const d=String(n||"").replace(/\D/g,"");return d?`<a class="btn sm" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a> <span class="mu num" style="font-size:14px">${esc(n)}</span>`:""};
-  const PT=[["inicio","Início"],["horarios","Horários"],["alunos","Alunos"]];
-  const inicio=`<div class="bar" style="justify-content:flex-start">${u.whats?wa(u.whats):""}${u.insta?`<a class="btn sm" href="${esc(u.insta)}" target="_blank" rel="noopener">Instagram</a>`:""}</div>
+  const PT=[["inicio","Início"],["horarios","Horários"],["alunos","Alunos"],["matricula","Matrícula"]];
+  const inicio=`<div class="card pad bar" style="margin-bottom:14px"><span><b>Quer treinar com a gente?</b><br><span class="mu">Faça o pedido de matrícula pelo site.</span></span><button class="btn pri" type="button" data-ptab="matricula">Fazer minha matrícula</button></div><div class="bar" style="justify-content:flex-start">${u.whats?wa(u.whats):""}${u.insta?`<a class="btn sm" href="${esc(u.insta)}" target="_blank" rel="noopener">Instagram</a>`:""}</div>
   ${u.atividades.length?`<section class="sec"><h3>Atividades</h3><div class="offer">${u.atividades.map(x=>`<div class="card"><b>${esc(x.nome)}</b><span>${esc(x.desc)}</span>${x.prof?`<span class="mu">${esc(x.prof)}</span>`:""}</div>`).join("")}</div><p style="margin:12px 0 0"><button type="button" class="link" data-ptab="horarios">Ver o quadro de horários →</button></p></section>`:""}
   ${u.profsPub.length?`<section class="sec"><h3>Professores</h3><div class="profs">${u.profsPub.map(p=>`<div class="card prof">${p.foto==="tiago"?`<img src="${FOTO_TIAGO}" alt="">`:`<span class="mono">${esc(p.nome.split(" ").map(x=>x[0]).slice(0,2).join(""))}</span>`}<div style="display:grid;gap:4px"><b>Prof. ${esc(p.nome)}</b><span class="mu" style="font-size:14px">${esc(p.papel)}</span>${p.bio?`<span>${esc(p.bio)}</span>`:""}<span>${wa(p.whats)}</span></div></div>`).join("")}</div></section>`:""}`;
   const horarios=`<section>${gradeHtml(u,false)}<div class="bar" style="justify-content:flex-start;margin-top:12px;gap:8px 12px">${u.turmas.map(t=>`<span class="slot ${tcls(u,t.id)}" style="display:inline-block">${esc(t.nome)} · ${brl(t.preco)}/mês</span>`).join("")}</div>
   ${u.atividades.filter(x=>/combinar/i.test(x.desc)).length?`<div class="card pad" style="margin-top:14px;border-style:dashed"><b>Também com horário a combinar</b><p class="mu" style="margin:4px 0 0">${u.atividades.filter(x=>/combinar/i.test(x.desc)).map(x=>esc(x.nome)+(x.prof?" com "+esc(x.prof):"")).join(" · ")}</p></div>`:""}</section>`;
+
+  const t0=u.turmas[0],ad0=!t0||(t0.cat||"adulto")==="adulto";
+  const matricula=matOk?`<div class="card pad" style="text-align:center;display:grid;gap:10px;justify-items:center"><b style="font-size:20px">Pedido de matrícula enviado</b><p class="lede" style="margin:0">A equipe da Victurus ${esc(u.nome)} vai conferir os seus dados. Depois da aprovação, você aparece na lista de alunos da unidade.</p><button class="btn" type="button" data-matnovo="1">Fazer outro pedido</button></div>`
+  :`<p class="lede" style="margin:0 0 14px">Preencha os seus dados para pedir a matrícula. Eles só ficam visíveis como aluno da unidade depois que um professor ou a gestão aprovar.</p>
+  <form class="card pad form" id="fMatric" style="display:grid;gap:12px">
+  <div class="cols"><div class="fld"><label for="mNome">Nome completo</label><input id="mNome" required maxlength="80" autocomplete="name"></div>
+  <div class="fld"><label for="mApel">Apelido (como te chamam no tatame)</label><input id="mApel" maxlength="24"></div>
+  <div class="fld"><label for="mNasc">Data de nascimento</label><input id="mNasc" type="date" required max="${HOJE}"></div>
+  <div class="fld"><label for="mTel">WhatsApp</label><input id="mTel" type="tel" placeholder="(27) 9…" autocomplete="tel"></div>
+  <div class="fld"><label for="mTurma">Turma</label><select id="mTurma">${u.turmas.map(t=>`<option value="${t.id}">${esc(t.nome)} · ${brl(t.preco)}/mês</option>`).join("")}</select></div>
+  <div class="fld"><label for="mFaixa">Faixa atual</label><select id="mFaixa">${beltsOf(u,t0?.id).map(f=>`<option>${f}</option>`).join("")}</select></div>
+  <div class="fld"><label for="mGrau">Graus</label><select id="mGrau">${[0,1,2,3,4].map(g=>`<option value="${g}">${g}</option>`).join("")}</select></div>
+  <div class="fld"><label for="mInd">Quem indicou (opcional)</label><input id="mInd" maxlength="40"></div>
+  <div class="fld mresp" ${ad0?"hidden":""}><label for="mRespN">Nome do responsável</label><input id="mRespN" maxlength="80"></div>
+  <div class="fld mresp" ${ad0?"hidden":""}><label for="mRespT">WhatsApp do responsável</label><input id="mRespT" type="tel" placeholder="(27) 9…"></div></div>
+  <p class="note mresp" style="margin:0" ${ad0?"hidden":""}>Kids e Juvenil: o pedido deve ser feito ou confirmado pelo responsável.</p>
+  <label class="okf"><input type="checkbox" id="mSite" checked> Autorizo mostrar o apelido e a faixa na página pública da unidade</label>
+  <label class="okf"><input type="checkbox" id="mOk"> Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button></label>
+  <button class="btn pri" type="submit" style="justify-self:start">Enviar pedido de matrícula</button></form>`;
   const alunos=`<p class="lede" style="margin:0">${pub.length} alunos ativos, por turma e faixa.</p>${roster||`<div class="card pad" style="margin-top:14px"><p class="note" style="margin:0">A lista aparece quando a equipe cadastrar os alunos.</p></div>`}`;
   return back+`<header class="uhead">${u.logo==="stab"?`<img class="ulogo" src="${LOGO_STAB}" alt="Victurus Escola de Jiu-Jitsu · Irmãos Stab">`:""}<h1 class="t">Victurus ${esc(u.nome)}</h1><p class="uprof">${esc(u.prof)}</p>${u.endereco?`<p class="uend"><a href="${mapsUrl(u)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(u.endereco.replace("Serra – ES","Serra – Espírito Santo"))}</a></p>`:""}</header>
   <div class="tabs" role="tablist">${PT.map(([k,n])=>`<button type="button" role="tab" data-ptab="${k}" aria-selected="${pubTab===k}">${n}</button>`).join("")}</div>
-  ${pubTab==="horarios"?horarios:pubTab==="alunos"?alunos:inicio}
+  ${pubTab==="horarios"?horarios:pubTab==="alunos"?alunos:pubTab==="matricula"?matricula:inicio}
   <div class="card pad bar" style="margin-top:34px"><span>Professor desta unidade?</span><button class="btn pri" type="button" data-act="login">Acesso dos professores</button></div>`;
 }
 
@@ -507,7 +526,7 @@ function painel(){
 function gestao(m){
   const u=U(m.unit);
   if(u.status!=="ativa")return `<div class="card lock"><b>Acesso suspenso</b><p class="lede" style="margin:0">O acesso da Victurus ${esc(u.nome)} está bloqueado pela coordenação da rede.</p></div>`;
-  const tabs=[["hoje","Hoje"],["alunos","Alunos"],["chamada","Chamada"],["grad","Graduação"]].concat(fin(m)?[["fin","Financeiro"]]:[]).concat(adm(m)?[["unidade","Unidade e equipe"]]:[]);
+  const nP=(u.pedidos||[]).length,tabs=[["hoje","Hoje"],["alunos",nP?`Alunos (${nP} novo${nP>1?"s":""})`:"Alunos"],["chamada","Chamada"],["grad","Graduação"]].concat(fin(m)?[["fin","Financeiro"]]:[]).concat(adm(m)?[["unidade","Unidade e equipe"]]:[]);
   if(!tabs.some(t=>t[0]===tab))tab="hoje";
   const senhaBanner=m.trocar?`<div class="banner"><b>Primeiro acesso:</b> crie a sua senha e aceite os termos para continuar.<form id="fSenha"><label class="okf" style="flex-basis:100%"><input type="checkbox" id="nsOk"> Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button></label><input id="ns1" type="password" placeholder="Nova senha (mín. 6)" autocomplete="new-password" aria-label="Nova senha"><input id="ns2" type="password" placeholder="Repita a senha" autocomplete="new-password" aria-label="Repita a senha"><button class="btn pri" type="submit">Salvar senha</button></form></div>`:"";
   return senhaBanner+`<h1 class="t">Victurus ${esc(u.nome)}</h1><p class="lede">${ativos(u).length} alunos ativos · <button type="button" class="link" data-unit="${u.id}">Ver página pública</button></p>
@@ -565,6 +584,7 @@ function tHoje(u,m){
   const box=(tit,qt,items,vazio)=>`<div class="card alert"><h4><span>${tit}</span><span class="pill ${qt?"wait":"on"}">${qt}</span></h4><ul>${items||`<li class="empty">${vazio}</li>`}</ul></div>`;
   return `<div class="kpis"><div class="kpi"><span>Treinaram em ${MESES[now.getMonth()]}</span><b class="num">${pres} de ${at.length}</b></div><div class="kpi"><span>Em plano semestral ou anual</span><b class="num">${longo}</b></div><div class="kpi"><span>Vieram por indicação</span><b class="num">${ind}</b></div>${fin(m)?`<div class="kpi"><span>Recebido no mês</span><b class="num">${brl(recebido(u))}</b><small>de ${brl(previsto(u))}</small></div>`:""}</div>
   <div class="alerts">
+  ${(u.pedidos||[]).length?box("Pedidos de matrícula",u.pedidos.length,u.pedidos.map(p=>`<li><span>${esc(p.nome)}<small>${T(u,p.turma).nome} · ${p.faixa} · pedido em ${br(p.data)}</small></span><button class="btn sm pri" type="button" data-tab="alunos">Ver e aprovar</button></li>`).join(""),""):""}
   ${box("Faltando aos treinos",resg.length,lim(resg,({a,n})=>{const x=msgFalta(u,a,n);return `<li><span>${nomeLink(a)}<small>${x.info}</small></span>${x.acts}</li>`}),"Ninguém faltou dois treinos seguidos.")}
   ${box("No primeiro mês",ini.length,lim(ini,a=>`<li><span>${nomeLink(a)}<small>começou em ${br(a.inicio)} · ${presencas(u,a)} treinos</small></span>${contato(menor(u,a)&&!a.tel?a.respTel:a.tel,`${nome1(a)}, que bom ter você no tatame! Qualquer dúvida sobre os treinos, fala comigo.`,menor(u,a)&&!a.tel?"responsável":"aluno")}</li>`),"Nenhum aluno novo nos últimos 30 dias.")}
   ${box("Perto do próximo grau",perto.length,lim(perto,({a,n,t})=>`<li><span>${nomeLink(a)}<small>${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""} · ${n} de ${t} aulas</small></span>${contato(a.tel||(menor(u,a)?a.respTel:""),`${nome1(a)}, pela estimativa faltam ${Math.max(0,t-n)} aulas pro seu próximo grau. Bora fechar este mês?`,a.tel?"aluno":"responsável")}</li>`),"Ninguém perto da meta de presença.")}
@@ -602,9 +622,15 @@ function perfil(u,m,a){
     ${fin(m)?`<div class="card pad"><span class="lbl">Financeiro</span><p style="margin:6px 0 0">${brl(T(u,a.turma).preco)} · plano ${a.plano} · vence dia ${a.venc}</p><p style="margin:6px 0 0">${situacao(a)}</p><p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px">${devidos(a).length?msgCobranca(u,a):""}${botaoPag(a)}</p></div>`:""}
   </div></div>`;
 }
+function idade(d){if(!d)return "";const b=new Date(d+"T12:00"),n=new Date(HOJE+"T12:00");let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y}
+function pedidosHtml(u){const P=u.pedidos||[];if(!P.length)return "";
+  return `<div class="card pad ped" style="margin-bottom:16px"><div class="bar"><b>Pedidos de matrícula pelo site</b><span class="pill wait">${P.length}</span></div><p class="note" style="margin:4px 0 10px">Só aparecem como alunos da unidade depois de aprovados.</p>
+  ${P.map(p=>`<div class="pedi"><div><b>${esc(p.nome)}</b>${p.apelido?` <span class="mu">“${esc(p.apelido)}”</span>`:""}<br><small class="mu">${T(u,p.turma).nome} · ${belt(p.faixa)} ${p.faixa}${p.grau?" · "+p.grau+"º grau":""} · ${p.nasc?idade(p.nasc)+" anos":""} · pedido em ${br(p.data)}${p.indicadoPor?" · indicado por "+esc(p.indicadoPor):""}<br>${[p.tel?"WhatsApp "+esc(p.tel):"",p.respNome?"responsável: "+esc(p.respNome)+" · "+esc(p.respTel):"",p.site?"":"não quer aparecer na página pública"].filter(Boolean).join(" · ")}</small></div>
+  <div class="actw"><button class="btn sm pri" type="button" data-pedok="${p.id}">Aprovar</button><button class="btn sm" type="button" data-pedno="${p.id}">Recusar</button></div></div>`).join("")}</div>`}
+
 function tAlunos(u,m){
   const ql=q.trim().toLowerCase(),list=u.alunos.filter(a=>(fT==="todos"||a.turma===fT)&&(!ql||(a.nome+" "+a.apelido).toLowerCase().includes(ql))).sort((x,y)=>(y.ativo-x.ativo)||x.nome.localeCompare(y.nome,"pt-BR"));
-  return `<div class="ctrl"><div class="seg">${[["todos","Todos"],...u.turmas.map(t=>[t.id,t.nome])].map(([k,n])=>`<button type="button" data-ft="${k}" aria-pressed="${fT===k}">${n}</button>`).join("")}</div><div class="fld" style="flex:1 1 200px"><label for="q">Buscar</label><input id="q" type="search" value="${esc(q)}" placeholder="Nome ou apelido"></div></div>
+  return pedidosHtml(u)+`<div class="ctrl"><div class="seg">${[["todos","Todos"],...u.turmas.map(t=>[t.id,t.nome])].map(([k,n])=>`<button type="button" data-ft="${k}" aria-pressed="${fT===k}">${n}</button>`).join("")}</div><div class="fld" style="flex:1 1 200px"><label for="q">Buscar</label><input id="q" type="search" value="${esc(q)}" placeholder="Nome ou apelido"></div></div>
   <div class="card"><table class="cmp"><thead><tr><th>Aluno</th><th>Turma</th><th>Faixa</th><th>Origem</th><th></th></tr></thead><tbody>
   ${list.map(a=>`<tr><td>${a.foto?`<img class="av" src="${a.foto}" alt="">`:""}${nomeLink(a)}${a.apelido?` <span class="mu">“${esc(a.apelido)}”</span>`:""}</td><td class="sub">${T(u,a.turma).nome} · desde ${br(a.inicio)}${fin(m)?" · plano "+a.plano:""}</td><td class="sub">${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""}</td><td class="sub">${a.indicadoPor?"Indicado por "+esc(a.indicadoPor):""}</td>
   <td class="act r"><button class="btn sm" type="button" data-atv="${a.id}">${a.ativo?"Desativar":"Reativar"}</button></td></tr>`).join("")||`<tr><td>Nenhum aluno nesse filtro.</td></tr>`}</tbody></table>
@@ -682,7 +708,8 @@ document.body.addEventListener("click",e=>{
   if(d.closedlg){$("pubDlg").close();return}
   if(d.doc){return go({n:"doc",d:d.doc})}
   if(d.unit){pubTab="inicio";return go({n:"unit",u:d.unit})}
-  if(d.ptab){pubTab=d.ptab;return render()}
+  if(d.ptab){pubTab=d.ptab;matOk=false;return render()}
+  if(d.matnovo){matOk=false;return render()}
   if(d.fill){$("lEmail").value=d.fill;$("lSenha").value=d.pw;return}
   if(d.form){F=novoForm(U(d.form));return go({n:"form",u:d.form})}
   if(d.copylink){copiar("Link de cadastro da unidade (simulado no protótipo): cadastro/"+d.copylink+"-"+Math.random().toString(36).slice(2,8));return}
@@ -708,6 +735,9 @@ document.body.addEventListener("click",e=>{
   if(b.id==="saveCh"){const key=chDate+"_"+chHora,cur=sessoesDoDia(u,chDate).find(s=>s.hora===chHora);u.sessoes=u.sessoes.filter(s=>s.id!==key);if(chSel.size)u.sessoes.push({id:key,data:chDate,hora:chHora,turmas:cur.turmas,presentes:[...chSel]});save();render();return toast("Chamada salva: "+chSel.size+" presentes")}
   if(d.pg){pgId=pgId===d.pg?null:d.pg;pgFaixa=null;gradId=null;return render()}
   if(d.pgx){pgId=null;return render()}
+  if(d.pedok&&u){const i=(u.pedidos||[]).findIndex(x=>x.id===d.pedok);if(i<0)return;const p=u.pedidos[i];u.pedidos.splice(i,1);
+    u.alunos.push({id:uid("a"),site:p.site,tel:p.tel,respNome:p.respNome,respTel:p.respTel,nasc:p.nasc,foto:"",hist:[{faixa:p.faixa,grau:p.grau,data:HOJE}],nome:p.nome,apelido:p.apelido,turma:p.turma,faixa:p.faixa,grau:p.grau,grauDesde:HOJE,inicio:HOJE,plano:"mensal",venc:10,pagos:{},indicadoPor:p.indicadoPor,ativo:true,aprovadoPor:m.nome,aceite:p.aceite});save();render();return toast(p.nome+" aprovado e incluído nos alunos")}
+  if(d.pedno&&u){const i=(u.pedidos||[]).findIndex(x=>x.id===d.pedno);if(i<0)return;const p=u.pedidos[i];if(!confirm("Recusar o pedido de "+p.nome+"? Os dados serão apagados."))return;u.pedidos.splice(i,1);save();render();return toast("Pedido recusado e dados apagados")}
   if(d.grad){gradId=d.grad;pgId=null;if(d.tabgo){tab="grad";perfilId=null}return render()}
   if(d.rmfoto){A(d.rmfoto).foto="";A(d.rmfoto).fotoPub=false;save();render();return toast("Foto removida")}
   if(d.gx){gradId=null;return render()}
@@ -724,6 +754,7 @@ document.body.addEventListener("input",e=>{
 document.body.addEventListener("change",e=>{
   const t=e.target,d=t.dataset,m=me(),u=m&&m.unit?U(m.unit):null;
   if(t.id==="gPF"){pgFaixa=t.value;return render()}
+  if(t.id==="mTurma"&&V.n==="unit"){const uu=U(V.u),ad=(T(uu,t.value).cat||"adulto")==="adulto";$("mFaixa").innerHTML=beltsOf(uu,t.value).map(f=>`<option>${f}</option>`).join("");document.querySelectorAll(".mresp").forEach(x=>x.hidden=ad);return}
   if(V.n==="form"&&F){
     if(d.tchk){F.turmas[d.tchk].on=t.checked;const on=TPAD.filter(x=>F.turmas[x[0]].on).map(x=>x[0]);F.grade.forEach(g=>{if(!on.includes(g.turma))g.turma=on[0]||""});return render()}
     if(d.achk){F.ativ[d.achk].on=t.checked;return render()}
@@ -746,6 +777,15 @@ document.body.addEventListener("submit",e=>{
     return entrar(x)}
   if(f.id==="fSenha"){if(!$("nsOk").checked)return toast("Para continuar, aceite os Termos de uso e a Política de privacidade");const a=$("ns1").value,b=$("ns2").value;if(a.length<6)return toast("A senha precisa ter pelo menos 6 caracteres");if(a!==b)return toast("As senhas não são iguais");m.senha=a;m.trocar=false;m.aceite=new Date().toISOString();save();render();return toast("Senha alterada")}
   if(f.id==="fUnit"){const nm=$("nuNome").value.trim(),pr=$("nuProf").value.trim();if(!nm||!pr)return;S.units.push(pend(uid("u"),nm,pr,""));save();render();return toast(nm+" adicionada. Envie o link de cadastro ao responsável.")}
+  if(f.id==="fMatric"){const uu=U(V.u);if(!uu)return;const nm=$("mNome").value.trim(),tu=$("mTurma").value,ad=(T(uu,tu).cat||"adulto")==="adulto",tl=$("mTel").value.trim(),rn=$("mRespN").value.trim(),rt=$("mRespT").value.trim(),nasc=$("mNasc").value;
+    if(nm.split(/\s+/).length<2)return toast("Escreva o nome completo, com sobrenome");
+    if(!nasc)return toast("Informe a data de nascimento");
+    if(ad&&digits(tl).length<12)return toast("Informe o seu WhatsApp, com DDD");
+    if(tl&&digits(tl).length<12)return toast("Confira o WhatsApp, com DDD");
+    if(!ad&&(!rn||digits(rt).length<12))return toast("Informe o nome e o WhatsApp do responsável, com DDD");
+    if(!$("mOk").checked)return toast("Para enviar, aceite os Termos de uso e a Política de privacidade");
+    (uu.pedidos=uu.pedidos||[]).push({id:uid("pd"),nome:nm,apelido:$("mApel").value.trim(),nasc,turma:tu,faixa:$("mFaixa").value,grau:+$("mGrau").value,tel:tl,respNome:ad?"":rn,respTel:ad?"":rt,indicadoPor:$("mInd").value.trim(),site:$("mSite").checked,data:HOJE,aceite:new Date().toISOString()});
+    matOk=true;save();render();window.scrollTo(0,0);return}
   if(!u)return;
   if(f.id==="fAluno"){const nm=$("aNome").value.trim();if(!nm)return;const tu=$("aTurma").value,ad=(T(u,tu).cat||"adulto")==="adulto",rn=$("aRespN").value.trim(),rt=$("aRespT").value.trim(),tl=$("aTel").value.trim();
     if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno, com DDD");
