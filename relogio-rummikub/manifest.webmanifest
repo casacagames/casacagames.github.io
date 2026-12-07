@@ -1,0 +1,18 @@
+{
+  "name": "Relógio Rummikub",
+  "short_name": "Rummikub",
+  "description": "Relógio de 1 minuto por jogada para partidas de Rummikub.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#0f1d7a",
+  "theme_color": "#0f1d7a",
+  "icons": [
+    {"src": "icons/rummikub-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/rummikub-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/rummikub-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

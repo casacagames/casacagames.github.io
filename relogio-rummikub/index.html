@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relógio Rummikub</title>
+<meta name="description" content="Relógio de 1 minuto por jogada para partidas de Rummikub.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1d7a">
+<link rel="icon" href="icons/rummikub-192.png">
+<link rel="apple-touch-icon" href="icons/rummikub-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rummikub">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1d7a;--bg2:#2a47d6;--tile:#f3e6c8;--tileS:#cbb58a;--ink:#16120c;--red:#d42a1e;--orange:#f07a12;--blue:#1d3fd0;--alarm:#c4140c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#070c33;color:#fff;font:16px/1.4 Rubik,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.frame{position:relative;height:min(100dvh,100vw*16/9);width:min(100vw,100dvh*9/16);aspect-ratio:9/16;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 45%,var(--bg2),var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 6% 6%;transition:background .25s}
+.frame::before{content:"";position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(140,200,255,.35),transparent 70%) 50% 48%/90% 55% no-repeat;pointer-events:none}
+.frame.alarm{background:var(--alarm)}
+.frame.alarm::before{background:radial-gradient(closest-side,rgba(255,200,180,.35),transparent 70%) 50% 48%/90% 55% no-repeat}
+.frame.blink{animation:blinkB .5s steps(2) infinite}
+.frame.alarm.blink{animation-name:blinkR}
+.frame.done{animation-duration:.3s}
+@keyframes blinkB{50%{background:#5b7bff}}
+@keyframes blinkR{50%{background:#8a0a05}}
+header{position:relative;text-align:center}
+.pre{font-weight:700;font-size:clamp(11px,2.2vh,16px);letter-spacing:.04em;opacity:.9}
+h1{margin:0;font:400 clamp(40px,8.5vh,78px)/1 "Alfa Slab One",Georgia,serif;color:#e8392b;
+  text-shadow:0 2px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,0 6px 0 #6b0f08,0 10px 18px rgba(0,0,0,.45)}
+.alarm h1{color:#fff;text-shadow:0 6px 0 #5a0703,0 10px 18px rgba(0,0,0,.4)}
+.sub{margin-top:.5em;font-weight:500;font-size:clamp(11px,1.9vh,15px);opacity:.85}
+</style>
+<div class="frame" id="frame">
+<header>
+  <div class="pre">O RELÓGIO DO</div>
+  <h1>Rummikub</h1>
+  <div class="sub">1 minuto por jogada</div>
+</header>
+
+<style>
+.stage{position:relative;width:100%;flex:1;margin:4% 0;display:flex;align-items:center;justify-content:center;gap:3%}
+.tile{appearance:none;border:0;cursor:pointer;width:78%;max-height:100%;aspect-ratio:3/4;border-radius:9%;
+  background:linear-gradient(160deg,#fff8e6,var(--tile) 55%,#e6d3a8);
+  box-shadow:inset 0 -10px 0 var(--tileS),inset 0 3px 0 #fff,0 18px 30px rgba(0,0,10,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);transition:transform .12s;font-family:Rubik,sans-serif}
+.tile:active{transform:translateY(4px) scale(.98)}
+.tile:focus-visible,.pause:focus-visible{outline:4px solid #ffe14d;outline-offset:4px}
+.num{font:900 clamp(90px,29vh,260px)/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.num.c0{color:var(--ink)}.num.c1{color:var(--blue)}.num.c2{color:var(--orange)}.num.c3{color:var(--red)}
+.hint{margin-top:.4em;font-weight:700;font-size:clamp(11px,2vh,16px);color:#6d5a37;text-align:center;padding:0 8%}
+.brand{margin-top:.2em;font:400 clamp(10px,1.6vh,13px)/1 "Alfa Slab One",serif;color:#bda675}
+.pause{appearance:none;cursor:pointer;width:17%;flex:none;aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px rgba(0,0,0,.35);transition:background .15s}
+.pause:active{background:rgba(255,255,255,.3)}
+.pause svg{width:46%;height:46%}
+.pause:disabled{opacity:.35;cursor:default}
+.plabel{position:absolute;right:-2%;width:24%;text-align:center;top:calc(50% + 9%);font-weight:700;font-size:clamp(10px,1.7vh,13px);opacity:.9}
+</style>
+<div class="stage">
+  <button class="tile" id="tile" aria-label="Reiniciar um minuto">
+    <span class="num c0" id="num">60</span>
+    <span class="hint" id="hint">Toque para começar</span>
+    <span class="brand">Rummikub</span>
+  </button>
+  <button class="pause" id="pause" aria-label="Pausar" disabled>
+    <svg id="picon" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+  </button>
+  <span class="plabel" id="plabel">Pausar</span>
+</div>
+
+<style>
+.foot{position:relative;width:100%}
+.bar{height:14px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden}
+.fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#f7e2b0,#fff);transform-origin:left;transition:transform .1s linear}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.dots i{width:12px;height:12px;border-radius:50%}
+.status{text-align:center;margin-top:10px;font-weight:700;font-size:clamp(12px,2vh,16px)}
+.credit{text-align:center;margin-top:8px;font-size:clamp(10px,1.5vh,12px);opacity:.7}
+</style>
+<div class="foot">
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="dots"><i style="background:#16120c;outline:2px solid #fff"></i><i style="background:#e8392b"></i><i style="background:#f07a12"></i><i style="background:#3b5cff"></i></div>
+  <div class="status" id="status">Pronto</div>
+  <div class="credit">produzido por Jonathan Janjacomo</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"></script>
+<script>
+{
+/* Mantém a tela acesa: tenta a Wake Lock API; se o navegador recusar, usa vídeo invisível em loop (NoSleep) */
+let lock=null,keepOn=false,ns=null;
+async function keepAwake(){
+  keepOn=true;
+  try{ if('wakeLock' in navigator){ if(!lock||lock.released) lock=await navigator.wakeLock.request('screen'); return; } }catch(e){}
+  try{
+    if(!ns&&window.NoSleep){ try{delete Navigator.prototype.wakeLock}catch(e){} ns=new NoSleep(); }
+    if(ns&&!ns.isEnabled) await ns.enable();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(keepOn&&document.visibilityState==='visible'&&!ns) keepAwake(); });
+window.__keepAwake=keepAwake;
+}
+</script>
+<script>
+{
+const TOTAL=60000,frame=document.getElementById('frame'),num=document.getElementById('num'),hint=document.getElementById('hint'),
+  fill=document.getElementById('fill'),pauseBtn=document.getElementById('pause'),picon=document.getElementById('picon'),
+  plabel=document.getElementById('plabel'),statusEl=document.getElementById('status'),tile=document.getElementById('tile');
+const PAUSE='<rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/>',
+  PLAY='<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
+let remaining=TOTAL,endAt=0,running=false,started=false,raf=0,lastSec=60,ctx=null,turn=0;
+
+function beep(f,d){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.15,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+
+function render(){
+  const sec=Math.ceil(remaining/1000);
+  num.textContent=sec;
+  fill.style.transform='scaleX('+(remaining/TOTAL)+')';
+  frame.classList.toggle('alarm',started&&remaining<=5000);
+  frame.classList.toggle('blink',started&&remaining<=10000);
+  frame.classList.toggle('done',started&&remaining<=0);
+  if(sec!==lastSec){
+    if(running&&sec<=10&&sec>0)beep(sec<=5?880:660,.15);
+    lastSec=sec;
+  }
+}
+function tick(){
+  remaining=Math.max(0,endAt-performance.now());
+  render();
+  if(remaining<=0){running=false;beep(440,.6);hint.textContent='Tempo esgotado! Toque para a próxima jogada';
+    statusEl.textContent='Tempo!';pauseBtn.disabled=true;return}
+  raf=requestAnimationFrame(tick);
+}
+function setPauseIcon(){picon.innerHTML=running?PAUSE:PLAY;pauseBtn.setAttribute('aria-label',running?'Pausar':'Continuar');plabel.textContent=running?'Pausar':'Continuar'}
+
+tile.addEventListener('click',()=>{
+  cancelAnimationFrame(raf);
+  if(window.__keepAwake)window.__keepAwake();
+  if(ctx&&ctx.state==='suspended')ctx.resume();
+  started=true;running=true;remaining=TOTAL;lastSec=60;endAt=performance.now()+TOTAL;
+  turn++;num.className='num c'+(turn%4);
+  hint.textContent='Toque para reiniciar';statusEl.textContent='Jogada '+turn;
+  pauseBtn.disabled=false;setPauseIcon();tick();
+});
+pauseBtn.addEventListener('click',()=>{
+  if(!started||remaining<=0)return;
+  if(running){running=false;cancelAnimationFrame(raf);statusEl.textContent='Pausado · jogada '+turn}
+  else{running=true;endAt=performance.now()+remaining;statusEl.textContent='Jogada '+turn;tick()}
+  setPauseIcon();
+});
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tile.click()}else if(e.key==='p'||e.key==='P')pauseBtn.click()});
+render();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
