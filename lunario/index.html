@@ -407,7 +407,7 @@
   let filtros;
   try { filtros = JSON.parse(localStorage.getItem('lunario.filtros')); } catch (_) {}
   if (!Array.isArray(filtros)) filtros = CATS.map((c) => c.id).filter((c) => c !== 'lua');
-  let meses = 6;
+  let meses = 3;
   function desenharChips() {
     document.getElementById('chips').innerHTML = CATS.map((c) =>
       `<button class="chip" data-cat="${c.id}" aria-pressed="${filtros.includes(c.id)}">${icone(c.id, '')}${c.curto}</button>`).join('');
@@ -429,7 +429,7 @@
     try { localStorage.setItem('lunario.filtros', JSON.stringify(filtros)); } catch (_) {}
     desenharChips(); desenharLista();
   });
-  document.getElementById('mais').addEventListener('click', () => { meses += 6; desenharLista(); });
+  document.getElementById('mais').addEventListener('click', () => { meses += 3; desenharLista(); });
 
   /* ---------- ficha do evento ---------- */
   const modal = document.getElementById('modal'), ficha = document.getElementById('ficha');
