@@ -1,0 +1,1900 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marcella Barreto//Lunario//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Planetas em destaque · Lunário
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:planetas-2026-01-10-751@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20260110
+DTEND;VALUE=DATE:20260111
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Gêmeos. Com binóculo dá para ver até 4 luas dele (as luas de
+  Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-02-19-772@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20260219
+DTEND;VALUE=DATE:20260220
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns -2° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-04-03-773@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (28°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 13° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-06-15-774@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (25°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 9° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-08-02-775@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 3° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-08-15-841@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o oeste\, a uns 31° do horizonte (um punho fechado com o braço est
+ icado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-10-04-762@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261005
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Baleia. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-10-12-776@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (25°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 10° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2026-11-20-777@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 0° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-01-03-842@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (47°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o leste\, a uns 28° do horizonte (um punho fechado com o braço estica
+ do mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-02-03-778@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 0° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-02-10-752@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Leão. Com binóculo dá para ver até 4 luas dele (as luas de G
+ alileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-02-19-746@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:🪐 Marte em oposição
+DESCRIPTION:Marte fica do lado oposto ao Sol: nasce quando o Sol se põe\, 
+ passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nAo 
+ anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constelaç
+ ão de Leão. Marte aparece alaranjado e bem brilhante.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Marte: nasce a leste ao anoitecer
+ .
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-03-17-779@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (28°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 13° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-05-28-780@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (23°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 6° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-07-15-781@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 6° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-09-24-782@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (26°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 11° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-10-17-763@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Peixes. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2027-11-04-783@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271105
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -1° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-01-17-784@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280117
+DTEND;VALUE=DATE:20280118
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 2° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-02-27-785@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280227
+DTEND;VALUE=DATE:20280228
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 12° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-03-12-753@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280312
+DTEND;VALUE=DATE:20280313
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Leão. Com binóculo dá para ver até 4 luas dele (as luas de G
+ alileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-03-22-843@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280322
+DTEND;VALUE=DATE:20280323
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o noroeste\, a uns 17° do horizonte (um punho fechado com o braço 
+ esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-05-09-786@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280509
+DTEND;VALUE=DATE:20280510
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 3° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-06-26-787@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280626
+DTEND;VALUE=DATE:20280627
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (22°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 8° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-08-10-844@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280810
+DTEND;VALUE=DATE:20280811
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o nordeste\, a uns 25° do horizonte (um punho fechado com o braço est
+ icado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-09-06-788@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20280906
+DTEND;VALUE=DATE:20280907
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 12° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-10-17-789@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20281017
+DTEND;VALUE=DATE:20281018
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -2° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-10-30-764@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20281030
+DTEND;VALUE=DATE:20281031
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Áries. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2028-12-30-790@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20281230
+DTEND;VALUE=DATE:20281231
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 4° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-02-08-791@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20290208
+DTEND;VALUE=DATE:20290209
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (26°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 11° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-03-25-747@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20290325
+DTEND;VALUE=DATE:20290326
+SUMMARY:🪐 Marte em oposição
+DESCRIPTION:Marte fica do lado oposto ao Sol: nasce quando o Sol se põe\, 
+ passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nAo 
+ anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constelaç
+ ão de Virgem. Marte aparece alaranjado e bem brilhante.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Marte: nasce a leste ao anoitecer
+ .
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-04-12-754@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20290412
+DTEND;VALUE=DATE:20290413
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Virgem. Com binóculo dá para ver até 4 luas dele (as luas de 
+ Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-04-21-792@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20290421
+DTEND;VALUE=DATE:20290422
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 0° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-06-08-793@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20290608
+DTEND;VALUE=DATE:20290609
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (24°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 10° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-08-19-794@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20290819
+DTEND;VALUE=DATE:20290820
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 13° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-10-01-795@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20291001
+DTEND;VALUE=DATE:20291002
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -2° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-10-27-845@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20291027
+DTEND;VALUE=DATE:20291028
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (47°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o oeste\, a uns 33° do horizonte (um punho fechado com o braço est
+ icado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-11-13-765@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20291113
+DTEND;VALUE=DATE:20291114
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Áries. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2029-12-13-796@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20291213
+DTEND;VALUE=DATE:20291214
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o sudoeste\, a uns 6° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o sudoeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-01-22-797@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300122
+DTEND;VALUE=DATE:20300123
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (24°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 10° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-03-17-846@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300317
+DTEND;VALUE=DATE:20300318
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (47°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o leste\, a uns 32° do horizonte (um punho fechado com o braço estica
+ do mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-04-04-798@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300404
+DTEND;VALUE=DATE:20300405
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns -2° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-05-13-755@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300513
+DTEND;VALUE=DATE:20300514
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Libra. Com binóculo dá para ver até 4 luas dele (as luas de G
+ alileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-05-20-799@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300520
+DTEND;VALUE=DATE:20300521
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (26°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 11° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-08-02-800@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300802
+DTEND;VALUE=DATE:20300803
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 13° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-09-15-801@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20300915
+DTEND;VALUE=DATE:20300916
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -1° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-11-26-802@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20301126
+DTEND;VALUE=DATE:20301127
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (22°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o sudoeste\, a uns 8° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o sudoeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2030-11-27-766@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20301127
+DTEND;VALUE=DATE:20301128
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Touro. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-01-04-803@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310104
+DTEND;VALUE=DATE:20310105
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (23°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 7° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-03-18-804@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310318
+DTEND;VALUE=DATE:20310319
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns -2° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-05-02-805@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310502
+DTEND;VALUE=DATE:20310503
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 12° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-05-04-748@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310504
+DTEND;VALUE=DATE:20310505
+SUMMARY:🪐 Marte em oposição
+DESCRIPTION:Marte fica do lado oposto ao Sol: nasce quando o Sol se põe\, 
+ passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nAo 
+ anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constelaç
+ ão de Libra. Marte aparece alaranjado e bem brilhante.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Marte: nasce a leste ao anoitecer
+ .
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-06-02-847@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310602
+DTEND;VALUE=DATE:20310603
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (45°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o noroeste\, a uns 26° do horizonte (um punho fechado com o braço 
+ esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-06-15-756@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310615
+DTEND;VALUE=DATE:20310616
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Ofiúco. Com binóculo dá para ver até 4 luas dele (as luas de
+  Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-07-15-806@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310715
+DTEND;VALUE=DATE:20310716
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 12° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-08-29-807@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20310829
+DTEND;VALUE=DATE:20310830
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 0° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-10-21-848@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20311021
+DTEND;VALUE=DATE:20311022
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o leste\, a uns 19° do horizonte (um punho fechado com o braço estica
+ do mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-11-09-808@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20311109
+DTEND;VALUE=DATE:20311110
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (23°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o sudoeste\, a uns 9° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o sudoeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-12-11-767@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20311211
+DTEND;VALUE=DATE:20311212
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Touro. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2031-12-18-809@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20311218
+DTEND;VALUE=DATE:20311219
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 4° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-02-29-810@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20320229
+DTEND;VALUE=DATE:20320301
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns -2° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-04-13-811@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20320413
+DTEND;VALUE=DATE:20320414
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (28°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 13° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-06-25-812@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20320625
+DTEND;VALUE=DATE:20320626
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (25°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 11° do 
+ horizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-07-19-757@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20320719
+DTEND;VALUE=DATE:20320720
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Sagitário. Com binóculo dá para ver até 4 luas dele (as luas
+  de Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-08-11-813@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20320811
+DTEND;VALUE=DATE:20320812
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 2° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-10-22-814@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20321022
+DTEND;VALUE=DATE:20321023
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (24°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 10° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-11-30-815@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20321130
+DTEND;VALUE=DATE:20321201
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 2° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2032-12-24-768@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20321224
+DTEND;VALUE=DATE:20321225
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Gêmeos. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-01-07-849@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330107
+DTEND;VALUE=DATE:20330108
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (47°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o oeste\, a uns 25° do horizonte (um punho fechado com o braço est
+ icado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-02-12-816@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330212
+DTEND;VALUE=DATE:20330213
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns -1° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-03-26-817@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330326
+DTEND;VALUE=DATE:20330327
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (28°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 13° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-05-29-850@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330529
+DTEND;VALUE=DATE:20330530
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o leste\, a uns 32° do horizonte (um punho fechado com o braço estica
+ do mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-06-07-818@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330607
+DTEND;VALUE=DATE:20330608
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (24°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 8° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-06-27-749@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330627
+DTEND;VALUE=DATE:20330628
+SUMMARY:🪐 Marte em oposição
+DESCRIPTION:Marte fica do lado oposto ao Sol: nasce quando o Sol se põe\, 
+ passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nAo 
+ anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constelaç
+ ão de Sagitário. Marte aparece alaranjado e bem brilhante.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Marte: nasce a leste ao anoitecer
+ .
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-07-25-819@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330725
+DTEND;VALUE=DATE:20330726
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 4° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-08-25-758@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20330825
+DTEND;VALUE=DATE:20330826
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Aquário. Com binóculo dá para ver até 4 luas dele (as luas d
+ e Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-10-04-820@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20331004
+DTEND;VALUE=DATE:20331005
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (26°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 11° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2033-11-13-821@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20331113
+DTEND;VALUE=DATE:20331114
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 0° do horizon
+ te (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-01-07-769@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340107
+DTEND;VALUE=DATE:20340108
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Gêmeos. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-01-26-822@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340126
+DTEND;VALUE=DATE:20340127
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 1° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-03-09-823@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340309
+DTEND;VALUE=DATE:20340310
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 13° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-05-20-824@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340520
+DTEND;VALUE=DATE:20340521
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (22°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 5° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-07-07-825@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340707
+DTEND;VALUE=DATE:20340708
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 7° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-08-12-851@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340812
+DTEND;VALUE=DATE:20340813
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o oeste\, a uns 31° do horizonte (um punho fechado com o braço est
+ icado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-09-17-826@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20340917
+DTEND;VALUE=DATE:20340918
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 11° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-10-01-759@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20341001
+DTEND;VALUE=DATE:20341002
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Baleia. Com binóculo dá para ver até 4 luas dele (as luas de 
+ Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2034-10-27-827@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20341027
+DTEND;VALUE=DATE:20341028
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -2° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-01-01-852@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350101
+DTEND;VALUE=DATE:20350102
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (47°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o leste\, a uns 28° do horizonte (um punho fechado com o braço estica
+ do mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-01-10-828@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350110
+DTEND;VALUE=DATE:20350111
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (19°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 3° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-01-22-770@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350122
+DTEND;VALUE=DATE:20350123
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Câncer. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-02-19-829@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350219
+DTEND;VALUE=DATE:20350220
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (26°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 12° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-05-02-830@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350502
+DTEND;VALUE=DATE:20350503
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 1° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-06-19-831@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350619
+DTEND;VALUE=DATE:20350620
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (23°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 9° do hori
+ zonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-08-30-832@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350830
+DTEND;VALUE=DATE:20350831
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 12° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-09-15-750@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20350915
+DTEND;VALUE=DATE:20350916
+SUMMARY:🪐 Marte em oposição
+DESCRIPTION:Marte fica do lado oposto ao Sol: nasce quando o Sol se põe\, 
+ passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nAo 
+ anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constelaç
+ ão de Aquário. Marte aparece alaranjado e bem brilhante.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Marte: nasce a leste ao anoitecer
+ .
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-10-11-833@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20351011
+DTEND;VALUE=DATE:20351012
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -2° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-11-08-760@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20351108
+DTEND;VALUE=DATE:20351109
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Áries. Com binóculo dá para ver até 4 luas dele (as luas de 
+ Galileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2035-12-24-834@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20351224
+DTEND;VALUE=DATE:20351225
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o sudoeste\, a uns 5° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o sudoeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-02-02-835@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360202
+DTEND;VALUE=DATE:20360203
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (25°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 11° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-02-04-771@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360204
+DTEND;VALUE=DATE:20360205
+SUMMARY:🪐 Saturno em oposição
+DESCRIPTION:Saturno fica do lado oposto ao Sol: nasce quando o Sol se põe\
+ , passa a noite inteira no céu e está no seu brilho máximo do ano.\n\nA
+ o anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constela
+ ção de Câncer. Com um telescópio pequeno já se veem os anéis.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Saturno: nasce a leste ao anoitec
+ er.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-03-20-853@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360320
+DTEND;VALUE=DATE:20360321
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nDepois do pôr do sol\, olhe
+  para o noroeste\, a uns 17° do horizonte (um punho fechado com o braço 
+ esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o noroeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-04-13-836@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360413
+DTEND;VALUE=DATE:20360414
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (20°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns -1° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-05-31-837@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360531
+DTEND;VALUE=DATE:20360601
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (25°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns 11° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-08-08-854@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360808
+DTEND;VALUE=DATE:20360809
+SUMMARY:✨ Vênus em destaque
+DESCRIPTION:Vênus fica o mais longe possível do Sol no céu (46°). É a 
+ melhor época para ver a "Estrela d'Alva".\n\nAntes do amanhecer\, olhe pa
+ ra o nordeste\, a uns 25° do horizonte (um punho fechado com o braço est
+ icado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o nordeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-08-11-838@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360811
+DTEND;VALUE=DATE:20360812
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (27°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 13° do hor
+ izonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o oeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-09-24-839@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20360924
+DTEND;VALUE=DATE:20360925
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (18°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nAntes do amanhecer\, olhe para o leste\, a uns -2° do horizo
+ nte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã antes do amanhecer\, olhe para o leste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-12-06-840@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20361206
+DTEND;VALUE=DATE:20361207
+SUMMARY:✨ Mercúrio em destaque
+DESCRIPTION:Mercúrio fica o mais longe possível do Sol no céu (21°). É
+  a melhor época para ver Mercúrio\, que quase sempre se esconde no brilh
+ o do Sol.\n\nDepois do pôr do sol\, olhe para o sudoeste\, a uns 7° do h
+ orizonte (um punho fechado com o braço esticado mede ~10°).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje ao anoitecer\, olhe para o sudoeste.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:planetas-2036-12-12-761@lunario
+DTSTAMP:20261207T144247Z
+DTSTART;VALUE=DATE:20361212
+DTEND;VALUE=DATE:20361213
+SUMMARY:🪐 Júpiter em oposição
+DESCRIPTION:Júpiter fica do lado oposto ao Sol: nasce quando o Sol se põe
+ \, passa a noite inteira no céu e está no seu brilho máximo do ano.\n\n
+ Ao anoitecer\, olhe para o leste: é o "astro" que não pisca\, na constel
+ ação de Touro. Com binóculo dá para ver até 4 luas dele (as luas de G
+ alileu).
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Melhor época do ano para ver Júpiter: nasce a leste ao anoite
+ cer.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

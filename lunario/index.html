@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lunário — Almanaque do céu</title>
+<meta name="description" content="Fases da Lua, eclipses, chuvas de meteoros, planetas e estações, com alertas no celular.">
+<meta name="theme-color" content="#f6d9da">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lunário">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#fbdedd;--ouro:#a07c2a;--ouro-2:#b8944a;--ouro-claro:#e8cf95;--tinta:#6e5420;--suave:#8f7440}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+  body{font-family:"Cormorant Garamond",Georgia,serif;color:var(--tinta);min-height:100vh;
+    background:#f3c9cf;
+    padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 28px);font-size:18px;line-height:1.45;overflow-x:clip}
+  /* céu em movimento: só transform e opacity (leve, feito pela placa de vídeo) */
+  .ceu{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#f3c9cf}
+  .ceu i{position:absolute;inset:-8%;background:url("img/fundo.jpg") center/cover;will-change:transform,opacity}
+  .ceu .c1{animation:deriva 48s ease-in-out infinite alternate}
+  .ceu .c2{transform:scaleX(-1);opacity:0;animation:mistura 36s ease-in-out infinite}
+  .ceu b{position:absolute;width:10px;height:10px;background:#fff8e6;opacity:0;
+    clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:pisca 7s ease-in-out infinite}
+  @keyframes deriva{from{transform:scale(1) translate(0,0) rotate(0)}to{transform:scale(1.1) translate(-2.5%,2%) rotate(1.5deg)}}
+  @keyframes mistura{0%,100%{opacity:0;transform:scaleX(-1) scale(1.08)}50%{opacity:.55;transform:scaleX(-1) scale(1)}}
+  @keyframes pisca{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+  header{text-align:center;color:#fff;text-shadow:0 1px 10px rgba(150,90,110,.45)}
+  header h1{font-family:Cinzel,serif;font-weight:400;letter-spacing:.32em;font-size:30px;padding-left:.32em}
+  header p{font-style:italic;font-size:17px}
+  nav{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;display:flex;justify-content:center;gap:4px;
+    background:rgba(251,222,221,.9);border:1px solid var(--ouro-2);border-radius:999px;padding:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  nav a{flex:1;text-align:center;font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.08em;color:var(--ouro);text-decoration:none;padding:9px 4px;border-radius:999px}
+  nav a:active{background:var(--ouro-claro)}
+  .carta{position:relative;background:rgba(251,222,221,.95);border:1.5px solid var(--ouro-2);border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(160,90,110,.18)}
+  .carta::before{content:"";position:absolute;inset:8px;border:1px solid var(--ouro-2);border-radius:13px;pointer-events:none}
+  .carta > *{position:relative}
+  .numeral{font-family:Cinzel,serif;text-align:center;font-size:17px;letter-spacing:.08em;color:var(--ouro);padding-top:8px}
+  .faixa{border-top:1px solid var(--ouro-2);margin:0 -6px;padding:12px 10px 6px;text-align:center;font-family:Cinzel,serif;letter-spacing:.14em;color:var(--ouro);text-transform:uppercase}
+  h2{font-family:Cinzel,serif;font-weight:400;text-align:center;letter-spacing:.22em;font-size:16px;color:#fff;text-shadow:0 1px 8px rgba(150,90,110,.55);text-transform:uppercase;margin-top:8px}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;cursor:pointer;font-family:Cinzel,serif;letter-spacing:.1em;font-size:14px;text-transform:uppercase;
+    padding:13px 14px;border-radius:12px;border:1.5px solid var(--ouro);background:var(--ouro);color:#fff7ee;min-height:46px}
+  .btn.linha{background:transparent;color:var(--ouro)}
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn:focus-visible,nav a:focus-visible,.chip:focus-visible,.evento:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+  .nota{font-size:15.5px;color:var(--suave);font-style:italic;margin-top:10px;text-align:center}
+  .oculto{display:none!important}
+  .ico{display:block}
+</style>
+</head>
+<body>
+<div class="ceu" aria-hidden="true"><i class="c1"></i><i class="c2"></i>
+  <b style="top:12%;left:8%;animation-delay:0s"></b><b style="top:22%;left:88%;animation-delay:1.8s;width:14px;height:14px"></b>
+  <b style="top:47%;left:4%;animation-delay:3.1s"></b><b style="top:63%;left:92%;animation-delay:4.4s;width:8px;height:8px"></b>
+  <b style="top:80%;left:14%;animation-delay:5.6s;width:12px;height:12px"></b><b style="top:90%;left:70%;animation-delay:2.5s"></b>
+  <b style="top:6%;left:60%;animation-delay:6.2s;width:7px;height:7px"></b><b style="top:35%;left:52%;animation-delay:4.9s;width:6px;height:6px"></b>
+</div>
+<main>
+  <header>
+    <h1>LUNÁRIO</h1>
+    <p>almanaque do céu, visto do hemisfério sul</p>
+  </header>
+
+  <nav aria-label="Seções">
+    <a href="#hoje">Hoje</a><a href="#agenda">Agenda</a><a href="#alertas">Alertas</a><a href="#guia">Guia</a>
+  </nav>
+
+  <!-- HOJE -->
+  <style>
+    .principal .lua{display:block;width:min(74%,290px);margin:4px auto 10px}
+    .principal .faixa{font-size:21px}
+    .dados-hoje{display:flex;justify-content:space-around;text-align:center;padding:4px 6px 10px;gap:8px}
+    .dados-hoje b{display:block;font-family:Cinzel,serif;font-weight:400;font-size:20px;color:var(--ouro)}
+    .dados-hoje span{font-size:15px;color:var(--suave)}
+    .proxima{text-align:center;font-style:italic;padding:0 12px 10px;color:var(--suave)}
+    .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .grade .carta{padding:6px 4px 8px;border-radius:14px}
+    .grade .carta::before{inset:4px;border-radius:10px}
+    .grade .numeral{font-size:13px;padding-top:6px}
+    .grade .lua{display:block;width:70%;margin:2px auto 4px}
+    .grade .nome{text-align:center;font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.04em;color:var(--ouro);line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--ouro-claro);margin:0 4px;padding-top:4px}
+    .grade .quando{text-align:center;font-size:13.5px;color:var(--suave);line-height:1.2}
+    @media (max-width:380px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <section id="hoje" class="carta principal" aria-live="polite">
+    <div class="numeral" id="hoje-numeral">—</div>
+    <div id="hoje-lua"></div>
+    <div class="dados-hoje">
+      <div><b id="hoje-ilum">—</b><span>iluminada</span></div>
+      <div><b id="hoje-idade">—</b><span>dias de lua</span></div>
+    </div>
+    <p class="proxima" id="hoje-proxima"></p>
+    <div class="faixa" id="hoje-nome">—</div>
+  </section>
+  <section class="grade" id="proximas" aria-label="Próximas fases da Lua"></section>
+
+  <h2>Próximo destaque</h2>
+  <div id="destaque"></div>
+
+  <!-- AGENDA -->
+  <style>
+    .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--ouro-2);background:rgba(251,222,221,.75);color:var(--ouro);
+      border-radius:999px;padding:5px 12px 5px 6px;font-family:Cinzel,serif;font-size:12px;letter-spacing:.05em;cursor:pointer;min-height:40px}
+    .chip svg{width:28px;height:28px}
+    .chip[aria-pressed=true]{background:var(--ouro);color:#fff7ee;border-color:var(--ouro)}
+    .chip[aria-pressed=true] svg *{stroke:#fff7ee}
+    .mes-titulo{font-family:Cinzel,serif;font-weight:400;letter-spacing:.16em;color:#fff;text-shadow:0 1px 8px rgba(150,90,110,.55);font-size:14px;text-transform:uppercase;margin:14px 4px 8px}
+    .evento{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+      background:rgba(251,222,221,.95);border:1.5px solid var(--ouro-2);border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:0 4px 14px rgba(160,90,110,.12)}
+    .evento .ico{width:52px;height:52px;flex:none;border:1px solid var(--ouro-2);border-radius:50%;padding:3px;background:#fdebea}
+    .evento .t{font-family:Cinzel,serif;font-size:14.5px;letter-spacing:.03em;color:var(--ouro);line-height:1.25}
+    .evento .q{font-size:15.5px;color:var(--suave);font-style:italic}
+    .evento .r{font-size:15.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .selo{display:inline-block;font-family:Cinzel,serif;font-size:10px;letter-spacing:.06em;border:1px solid var(--ouro-2);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px;color:var(--ouro)}
+    .vazio{text-align:center;color:#fff;font-style:italic;text-shadow:0 1px 8px rgba(150,90,110,.55);padding:10px}
+  </style>
+  <h2 id="agenda">Agenda do céu</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar tipos de evento"></div>
+  <section id="lista"><p class="vazio">Carregando o céu…</p></section>
+  <button class="btn linha oculto" id="mais" style="background:rgba(251,222,221,.9)">Mostrar mais meses</button>
+  <p class="nota" style="color:#fff;text-shadow:0 1px 6px rgba(150,90,110,.6)">Horários de Brasília. Posições no céu calculadas para o Sudeste do Brasil.</p>
+
+  <!-- ALERTAS -->
+  <style>
+    .opcao{padding:18px 18px 20px}
+    .opcao h3{font-family:Cinzel,serif;font-weight:400;letter-spacing:.12em;color:var(--ouro);font-size:17px;text-align:center;margin:6px 0 4px}
+    .opcao .sub{text-align:center;font-style:italic;color:var(--suave);font-size:16px;margin-bottom:12px}
+    .opcao ol{padding-left:22px;margin:8px 0}
+    .estado{text-align:center;margin:6px 0 12px;font-size:17px}
+    .botoes{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .tipos{display:flex;flex-direction:column;gap:2px}
+    .tipo{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--ouro-claro);cursor:pointer}
+    .tipo:last-child{border-bottom:0}
+    .tipo svg{width:40px;height:40px;flex:none}
+    .tipo .n{font-family:Cinzel,serif;font-size:14px;color:var(--ouro);letter-spacing:.03em;line-height:1.2}
+    .tipo .f{font-size:15px;color:var(--suave);font-style:italic}
+    .tipo input{appearance:none;-webkit-appearance:none;margin-left:auto;flex:none;width:46px;height:28px;border-radius:999px;border:1.5px solid var(--ouro);background:#fdebea;position:relative;cursor:pointer;transition:background .2s}
+    .tipo input::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--ouro);transition:transform .2s}
+    .tipo input:checked{background:var(--ouro)}
+    .tipo input:checked::after{background:#fff7ee;transform:translateX(18px)}
+    .tipo input:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+    .salvo{text-align:center;font-size:15.5px;color:var(--ouro);min-height:1.4em;margin-top:6px;font-style:italic}
+    .cal-links{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .cal-links a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ouro);border:1.5px solid var(--ouro-2);border-radius:12px;padding:6px 12px;font-family:Cinzel,serif;font-size:13px;letter-spacing:.04em;min-height:46px}
+    .cal-links a svg{width:32px;height:32px;flex:none}
+    .cal-links a span{margin-left:auto;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--suave);letter-spacing:0}
+  </style>
+  <h2 id="alertas">Alertas no celular</h2>
+  <section class="carta opcao">
+    <div class="numeral">✦</div>
+    <h3>O que você quer receber?</h3>
+    <p class="sub">escolha os tipos de evento; dá para mudar quando quiser</p>
+    <div class="tipos" id="tipos"></div>
+    <p class="salvo" id="salvo" aria-live="polite"></p>
+  </section>
+
+  <section class="carta opcao">
+    <div class="numeral">I</div>
+    <h3>Notificação do app</h3>
+    <p class="sub">um aviso às 7h no dia do evento (e na véspera dos eclipses)</p>
+    <p class="estado" id="push-estado">Verificando…</p>
+    <div id="push-instalar" class="oculto">
+      <p>No iPhone, o aviso só funciona com o app instalado:</p>
+      <ol>
+        <li>Abra este site no <b>Safari</b>.</li>
+        <li>Toque em <b>Compartilhar</b> (o quadrado com a seta).</li>
+        <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+        <li>Abra o Lunário pelo ícone novo e volte aqui.</li>
+      </ol>
+    </div>
+    <div class="botoes">
+      <button class="btn oculto" id="btn-instalar">Instalar o app</button>
+      <button class="btn" id="btn-push" disabled>Ativar alertas</button>
+      <button class="btn linha oculto" id="btn-teste">Ver como fica o aviso</button>
+    </div>
+  </section>
+
+  <section class="carta opcao">
+    <div class="numeral">II</div>
+    <h3>Calendário do celular</h3>
+    <p class="sub">os eventos entram na sua agenda, com alerta às 8h, até 2036</p>
+    <p style="font-size:16.5px;text-align:center">Toque em cada tipo que escolheu acima para assinar:</p>
+    <div class="cal-links" id="cal-links"></div>
+    <p class="nota">No iPhone, ao assinar, deixe <b>“Remover Alertas”</b> desligado, senão os avisos não tocam. Para tirar um tipo depois: Ajustes › Calendário › Contas. No Android, use o Google Agenda.</p>
+  </section>
+
+  <!-- GUIA -->
+  <style>
+    .guia{display:flex;flex-direction:column;gap:10px}
+    .guia details{padding:12px 16px}
+    .guia summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:Cinzel,serif;color:var(--ouro);font-size:15px;letter-spacing:.05em;min-height:44px}
+    .guia summary::-webkit-details-marker{display:none}
+    .guia summary svg{width:46px;height:46px;flex:none}
+    .guia summary::after{content:"+";margin-left:auto;font-size:22px}
+    .guia details[open] summary::after{content:"–"}
+    .guia p{font-size:17px;margin-top:8px}
+  </style>
+  <h2 id="guia">Guia do céu</h2>
+  <section class="guia" id="guia-lista"></section>
+
+  <style>
+    footer{text-align:center;color:#fff;text-shadow:0 1px 8px rgba(150,90,110,.55);font-style:italic;font-size:16px}
+    footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  </style>
+  <footer>produzido por Marcella Barreto · <a href="https://instagram.com/utchi.b" target="_blank" rel="noopener">@utchi.b</a></footer>
+</main>
+
+<!-- FICHA DO EVENTO -->
+<style>
+  .fundo-modal{position:fixed;inset:0;z-index:20;background:rgba(120,70,90,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    display:flex;align-items:flex-end;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+  .ficha{width:100%;max-width:520px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 18px 20px;animation:sobe .25s ease-out}
+  @keyframes sobe{from{transform:translateY(30px);opacity:0}}
+  .ficha .fechar{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--ouro);cursor:pointer;z-index:2}
+  .ficha .grande{display:block;width:120px;height:120px;margin:4px auto 6px}
+  .ficha::before{display:none}
+  .ficha{outline:1px solid var(--ouro-2);outline-offset:-9px}
+  .ficha h3{font-family:Cinzel,serif;font-weight:400;text-align:center;color:var(--ouro);font-size:21px;letter-spacing:.06em;line-height:1.2;text-wrap:balance}
+  .ficha .q{text-align:center;font-style:italic;color:var(--suave);margin:4px 0 10px}
+  .ficha h4{font-family:Cinzel,serif;font-weight:400;color:var(--ouro);font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;margin:14px 0 4px;border-bottom:1px solid var(--ouro-claro);padding-bottom:3px}
+  .ficha p{font-size:17.5px}
+  .ficha table{width:100%;border-collapse:collapse;font-size:16px}
+  .ficha td{padding:5px 0;border-bottom:1px solid var(--ouro-claro);vertical-align:top}
+  .ficha td:last-child{text-align:right;padding-left:10px}
+  .ficha .botoes{margin-top:16px}
+</style>
+<div class="fundo-modal oculto" id="modal" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
+  <article class="carta ficha" id="ficha"></article>
+</div>
+
+<script src="astronomy.min.js"></script>
+<script src="moon.js"></script>
+<script src="config.js"></script>
+<script>
+{
+  const CFG = window.LUNARIO_CONFIG || {};
+  const SUL = true;
+
+  /* ---------- categorias ---------- */
+  const CATS = [
+    { id:'lua', nome:'Fases da Lua', curto:'Lua', freq:'cerca de 4 por mês',
+      txt:'A Lua não tem luz própria: ela reflete a luz do Sol. Enquanto dá a volta na Terra (29,5 dias de uma Lua Nova a outra), vemos partes diferentes do seu lado iluminado. No hemisfério sul a Lua crescente aparece iluminada do lado esquerdo, o contrário do norte. Por isso o ditado “a Lua mente” (C de crescente quando decresce) não vale aqui.' },
+    { id:'superlua', nome:'Superluas e luas especiais', curto:'Superlua', freq:'3 a 5 por ano',
+      txt:'A órbita da Lua é oval: ela chega a uns 356 mil km da Terra (perigeu) e se afasta até uns 406 mil km (apogeu). Uma Lua Cheia perto do perigeu é a superlua: até 14% maior e 30% mais brilhante que uma microlua. A Lua Azul é a segunda Lua Cheia dentro do mesmo mês.' },
+    { id:'eclipse', nome:'Eclipses', curto:'Eclipse', freq:'4 ou 5 por ano no mundo',
+      txt:'Eclipse é quando Sol, Terra e Lua ficam alinhados. No solar, a Lua passa na frente do Sol (só pode acontecer na Lua Nova). No lunar, a Lua entra na sombra da Terra (só na Lua Cheia) e fica avermelhada pela luz filtrada pela nossa atmosfera, como se fossem todos os pores do sol do planeta ao mesmo tempo. Não acontece todo mês porque a órbita da Lua é inclinada uns 5° em relação à da Terra.' },
+    { id:'meteoros', nome:'Chuvas de meteoros', curto:'Meteoros', freq:'10 por ano',
+      txt:'Cometas deixam um rastro de poeira pelo caminho. Quando a Terra atravessa esse rastro, os grãos (do tamanho de areia) entram na atmosfera a dezenas de km/s e queimam a uns 100 km de altura: são as “estrelas cadentes”. Todos parecem sair de um mesmo ponto do céu, o radiante, que dá nome à chuva. As datas de pico podem variar 1 dia de um ano para outro.' },
+    { id:'alinhamento', nome:'Desfiles de planetas', curto:'Alinhamento', freq:'1 ou 2 por ano',
+      txt:'Os planetas giram em volta do Sol quase no mesmo plano, então no céu eles sempre aparecem ao longo de uma mesma faixa, a eclíptica. Às vezes 4 ou 5 deles ficam visíveis no mesmo período da noite e formam uma fileira curva: é o “alinhamento” ou desfile de planetas. Não é uma linha reta no espaço e não tem nenhum efeito na Terra, mas é lindo de ver.' },
+    { id:'conjuncao', nome:'Encontros no céu', curto:'Encontros', freq:'cerca de 2 por mês',
+      txt:'Conjunção é quando dois astros parecem quase encostados no céu. É só perspectiva: um pode estar centenas de milhões de km atrás do outro. Os encontros da Lua com planetas brilhantes e de dois planetas entre si estão entre as cenas mais bonitas para ver a olho nu e fotografar com o celular.' },
+    { id:'planetas', nome:'Planetas em destaque', curto:'Planetas', freq:'cerca de 10 por ano',
+      txt:'Oposição: a Terra passa entre o Sol e um planeta de fora (Marte, Júpiter, Saturno). Ele fica mais perto, mais brilhante e visível a noite toda. Maior afastamento (elongação): Mercúrio e Vênus, que ficam mais perto do Sol que nós, nunca se afastam muito dele no céu; quando chegam ao ponto mais distante, é a melhor hora de vê-los, ao anoitecer ou antes do amanhecer.' },
+    { id:'estacoes', nome:'Equinócios e solstícios', curto:'Estações', freq:'4 por ano',
+      txt:'As estações existem porque o eixo da Terra é inclinado 23,4°, e não por causa da distância ao Sol (a Terra está mais perto do Sol em janeiro, no nosso verão, e mais longe em julho). Nos solstícios o Sol chega ao ponto mais alto ou mais baixo do ano. Nos equinócios, dia e noite ficam quase iguais no mundo todo.' },
+  ];
+  const CAT = Object.fromEntries(CATS.map((c, i) => [c.id, { ...c, num: i + 1 }]));
+
+  /* ---------- ícones (traço dourado) ---------- */
+  const O = '#a07c2a', C = '#ecd39b', R = '#fdebea';
+  const brilho = (x, y, s) => `<path d="M${x},${y-s}L${x+s*.2},${y-s*.2}L${x+s},${y}L${x+s*.2},${y+s*.2}L${x},${y+s}L${x-s*.2},${y+s*.2}L${x-s},${y}L${x-s*.2},${y-s*.2}Z" fill="${O}"/>`;
+  const raios = (n, r1, r2, alt) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, r = alt && i % 2 ? r2 - (r2 - r1) / 2 : r2;
+    return `<line x1="${32 + r1 * Math.cos(a)}" y1="${32 + r1 * Math.sin(a)}" x2="${32 + r * Math.cos(a)}" y2="${32 + r * Math.sin(a)}"/>`; }).join('');
+  const ICONES = {
+    lua: `<circle cx="32" cy="32" r="17" fill="${R}"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="${C}"/><circle cx="32" cy="32" r="17"/><circle cx="26" cy="27" r="2.5"/><circle cx="24" cy="38" r="1.6"/>${brilho(52,14,3)}${brilho(12,52,2)}`,
+    superlua: `<g stroke-dasharray="1.5 2.5">${raios(16, 19, 26, true)}</g><circle cx="32" cy="32" r="15" fill="${C}"/><circle cx="27" cy="28" r="3"/><circle cx="37" cy="36" r="4"/><circle cx="34" cy="24" r="1.6"/><circle cx="25" cy="38" r="1.8"/>${brilho(54,10,3)}`,
+    eclipse: `${raios(18, 19, 28, true)}<circle cx="32" cy="32" r="16" fill="#7d6024"/><circle cx="32" cy="32" r="17.5" stroke-width=".6"/>${brilho(44.5,20,4)}`,
+    meteoros: `<line x1="52" y1="8" x2="22" y2="38"/><circle cx="21" cy="39" r="3" fill="${C}"/><line x1="58" y1="22" x2="38" y2="42" stroke-dasharray="3 2"/><circle cx="37" cy="43" r="2.2" fill="${C}"/><line x1="36" y1="6" x2="14" y2="28" stroke-dasharray="1 2"/><circle cx="13" cy="29" r="1.6" fill="${C}"/>${brilho(50,52,3.5)}${brilho(12,50,2)}${brilho(28,14,1.8)}`,
+    alinhamento: `<path d="M6 48Q32 8 58 40" stroke-dasharray="1.5 2.5" stroke-width=".9"/><circle cx="11.2" cy="40.7" r="2.4" fill="${C}"/><circle cx="21.6" cy="30.5" r="3.6" fill="${C}"/><circle cx="32" cy="26" r="5" fill="${C}"/><ellipse cx="42.4" cy="27.3" rx="6.5" ry="1.8" transform="rotate(-15 42.4 27.3)"/><circle cx="42.4" cy="27.3" r="3.2" fill="${C}"/><circle cx="52.8" cy="34.3" r="2.2" fill="${C}"/><path d="M6 56H58" stroke-width=".8"/>${brilho(14,14,2.5)}`,
+    conjuncao: `<circle cx="32" cy="32" r="21" stroke-dasharray="1.5 2.5" stroke-width=".9"/><circle cx="27" cy="34" r="8" fill="${C}"/><circle cx="40" cy="28" r="4.5" fill="${C}"/>${brilho(36,18,3)}${brilho(54,52,2)}`,
+    planetas: `<g transform="rotate(-18 32 32)"><ellipse cx="32" cy="32" rx="22" ry="6.5"/><circle cx="32" cy="32" r="12" fill="${C}"/><path d="M10 32A22 6.5 0 0 0 54 32"/><path d="M21 28H43M20.5 35H43.5" stroke-width=".7"/></g>${brilho(52,12,3)}${brilho(12,52,2)}`,
+    estacoes: `<path d="M6 44A26 26 0 0 1 58 44" stroke-dasharray="1.5 2.5" stroke-width=".9"/><g>${[200,225,250,270,290,315,340].map(g=>{const a=g*Math.PI/180;return `<line x1="${32+13*Math.cos(a)}" y1="${44+13*Math.sin(a)}" x2="${32+19*Math.cos(a)}" y2="${44+19*Math.sin(a)}"/>`}).join('')}</g><path d="M22 44A10 10 0 0 1 42 44Z" fill="${C}"/><path d="M4 44H60"/><path d="M12 50H52M20 55H44" stroke-width=".7"/>`,
+  };
+  const icone = (cat, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="${O}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[cat]}</svg>`;
+
+  /* ---------- formatos ---------- */
+  function romano(n) { n = Math.max(1, Math.round(n)); let s = ''; for (const [v, r] of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while (n >= v) { s += r; n -= v; } return s; }
+  const TZ = { timeZone: 'America/Sao_Paulo' };
+  const fDia = new Intl.DateTimeFormat('pt-BR', { ...TZ, weekday: 'short', day: '2-digit', month: '2-digit' });
+  const fCurto = new Intl.DateTimeFormat('pt-BR', { ...TZ, day: '2-digit', month: '2-digit' });
+  const fHora = new Intl.DateTimeFormat('pt-BR', { ...TZ, hour: '2-digit', minute: '2-digit' });
+  const fMes = new Intl.DateTimeFormat('pt-BR', { ...TZ, month: 'long', year: 'numeric' });
+  const hora = (d) => fHora.format(d).replace(':', 'h');
+  const dia = (d) => fDia.format(d).replace('.', '');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function quando(e) {
+    const d = new Date(e.inicio);
+    if (e.fim) return `${fCurto.format(d)} a ${fCurto.format(new Date(e.fim))}`;
+    if (e.noite) return e.noite;
+    return e.hora ? `${dia(d)} · ${hora(d)}` : dia(d);
+  }
+  function falta(ms) { const h = Math.round(ms / 36e5); if (h < 1) return 'em menos de uma hora'; if (h < 24) return `em ${h} h`;
+    const d = Math.floor(h / 24), r = h % 24; return `em ${d} ${d > 1 ? 'dias' : 'dia'}${r ? ` e ${r} h` : ''}`; }
+
+  /* ---------- desenho da lua (dados reais: fração iluminada e se está crescendo) ---------- */
+  let uid = 0;
+  const ESTRELAS = [[0,-60,5],[-52,-30,3],[55,-35,2.2],[-60,15,2],[52,30,3.6],[-38,52,2.6],[30,58,1.8],[-20,-58,1.5],[62,4,1.4],[-50,-52,1.3],[46,-55,2.8],[8,63,3.2],[-62,-6,1.1],[60,48,1.2]];
+  const PONTOS = [[-30,-62],[22,-64],[66,-20],[-66,32],[40,48],[-55,40],[-12,66],[64,24],[-44,-44],[34,-48]];
+  function luaSVG(f, crescendo, enfeites) {
+    const id = 'l' + (uid++), R = 40, rx = Math.abs(1 - 2 * f) * R, fino = f < 0.5;
+    const d = crescendo ? `M0,-${R} A${R},${R} 0 0 1 0,${R} A${rx},${R} 0 0 ${fino ? 0 : 1} 0,-${R}Z`
+                        : `M0,-${R} A${R},${R} 0 0 0 0,${R} A${rx},${R} 0 0 ${fino ? 1 : 0} 0,-${R}Z`;
+    const nova = f < 0.005, cheia = f > 0.995;
+    const cr = [[-14,-12,7],[12,8,9],[-6,18,5],[18,-16,4],[-20,6,4],[4,-24,3.5],[-2,2,3]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+    const b = (x, y, s) => `<path d="M${x},${y-s}L${x+s*.18},${y-s*.18}L${x+s},${y}L${x+s*.18},${y+s*.18}L${x},${y+s}L${x-s*.18},${y+s*.18}L${x-s},${y}L${x-s*.18},${y-s*.18}Z"/>`;
+    const ceu = enfeites ? `<g fill="#a07c2a">${ESTRELAS.map(([x,y,s]) => b(x,y,s)).join('')}${PONTOS.map(([x,y]) => `<circle cx="${x}" cy="${y}" r=".9"/>`).join('')}</g>` : '';
+    const iluminada = cheia ? `<circle r="${R}" fill="url(#${id}g)"/><circle r="${R}" fill="url(#${id}p)"/>` : nova ? '' : `<path d="${d}" fill="url(#${id}g)"/><path d="${d}" fill="url(#${id}p)"/>`;
+    const recorte = cheia ? `<circle r="${R}"/>` : `<path d="${d}"/>`;
+    return `<svg class="lua" viewBox="-70 -70 140 140" role="img" aria-label="Lua ${Math.round(f * 100)}% iluminada">
+      <defs><pattern id="${id}p" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".45" fill="#a07c2a" opacity=".45"/></pattern>
+      <radialGradient id="${id}g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fdf3d8"/><stop offset="1" stop-color="#e2bf74"/></radialGradient>
+      <radialGradient id="${id}n" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#6d4c66"/><stop offset="1" stop-color="#432d47"/></radialGradient>
+      <clipPath id="${id}c">${recorte}</clipPath></defs>${ceu}
+      <g transform="${SUL ? 'scale(-1,1)' : ''}"><circle r="${R}" fill="url(#${id}n)"/>${iluminada}
+      <g fill="none" stroke="#c9a961" stroke-width=".5" opacity=".35">${cr}</g>
+      ${nova ? '' : `<g fill="none" stroke="#a07c2a" stroke-width=".7" clip-path="url(#${id}c)">${cr}</g>`}
+      <circle r="${R}" fill="none" stroke="#a07c2a" stroke-width="1.3"/></g></svg>`;
+  }
+
+  /* ---------- Hoje ---------- */
+  const FASES_MINI = [[0, true], [0.5, true], [1, true], [0.5, false]];
+  function desenharHoje() {
+    const agora = new Date(), info = Lua.moonInfo(agora);
+    let f = info.ilum, crescendo = info.ciclo < 0.5;
+    if (window.Astronomy) { f = Astronomy.Illumination('Moon', agora).phase_fraction; crescendo = Astronomy.MoonPhase(agora) < 180; }
+    document.getElementById('hoje-lua').innerHTML = luaSVG(f, crescendo, true);
+    document.getElementById('hoje-numeral').textContent = romano(info.idade + 1);
+    document.getElementById('hoje-nome').textContent = info.nome;
+    document.getElementById('hoje-ilum').textContent = (f < 0.1 || f > 0.9 ? (f * 100).toFixed(1).replace('.', ',') : Math.round(f * 100)) + '%';
+    document.getElementById('hoje-idade').textContent = info.idade.toFixed(1).replace('.', ',');
+    const prox = Lua.phasesBetween(agora, new Date(+agora + 40 * 864e5)).slice(0, 4), p0 = prox[0];
+    document.getElementById('hoje-proxima').textContent = `${p0.nome} ${falta(p0.date - agora)} — ${dia(p0.date)}, às ${hora(p0.date)}`;
+    document.getElementById('proximas').innerHTML = prox.map((p) => `<article class="carta"><div class="numeral">${romano(p.tipo + 1)}</div>
+      ${luaSVG(...FASES_MINI[p.tipo], false)}<div class="nome">${p.nome}</div><div class="quando">${fCurto.format(p.date)}<br>${hora(p.date)}</div></article>`).join('');
+  }
+  desenharHoje();
+  setInterval(desenharHoje, 5 * 60 * 1000);
+
+  /* ---------- dados dos eventos ---------- */
+  let EVENTOS = [];
+  const anoAtual = new Date().getFullYear();
+  async function carregar() {
+    const anos = [anoAtual, anoAtual + 1, anoAtual + 2];
+    const partes = await Promise.all(anos.map((a) => fetch(`dados/${a}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => [])));
+    EVENTOS = partes.flat().filter((e) => new Date(e.fim || e.inicio) > new Date(Date.now() - 864e5));
+  }
+
+  function itemEvento(e) {
+    const c = CAT[e.cat];
+    const selo = e.cat === 'eclipse' ? `<span class="selo">${e.brasil ? 'visível no Brasil' : 'fora do Brasil'}</span>` : '';
+    return `<button class="evento" data-id="${esc(e.id)}">${icone(e.cat)}<div><div class="t">${esc(e.titulo)}${selo}</div>
+      <div class="q">${esc(quando(e))}</div><div class="r">${esc(e.resumo)}</div></div></button>`;
+  }
+
+  // destaque
+  function desenharDestaque() {
+    const fortes = ['eclipse', 'superlua', 'alinhamento', 'meteoros', 'planetas', 'conjuncao'];
+    const e = EVENTOS.find((x) => fortes.includes(x.cat) && (x.cat !== 'eclipse' || x.brasil) && !(x.cat === 'conjuncao' && x.tipo === 'lua'));
+    document.getElementById('destaque').innerHTML = e ? itemEvento(e) : '';
+  }
+
+  /* ---------- Agenda ---------- */
+  let filtros;
+  try { filtros = JSON.parse(localStorage.getItem('lunario.filtros')); } catch (_) {}
+  if (!Array.isArray(filtros)) filtros = CATS.map((c) => c.id).filter((c) => c !== 'lua');
+  let meses = 6;
+  function desenharChips() {
+    document.getElementById('chips').innerHTML = CATS.map((c) =>
+      `<button class="chip" data-cat="${c.id}" aria-pressed="${filtros.includes(c.id)}">${icone(c.id, '')}${c.curto}</button>`).join('');
+  }
+  function desenharLista() {
+    const limite = new Date(); limite.setMonth(limite.getMonth() + meses);
+    const lista = EVENTOS.filter((e) => filtros.includes(e.cat) && new Date(e.inicio) < limite);
+    const grupos = {};
+    for (const e of lista) { const k = fMes.format(new Date(e.inicio)); (grupos[k] = grupos[k] || []).push(e); }
+    document.getElementById('lista').innerHTML = lista.length
+      ? Object.entries(grupos).map(([m, es]) => `<h3 class="mes-titulo">${m}</h3>${es.map(itemEvento).join('')}`).join('')
+      : '<p class="vazio">Escolha pelo menos um tipo de evento acima.</p>';
+    document.getElementById('mais').classList.toggle('oculto', meses >= 24);
+  }
+  document.getElementById('chips').addEventListener('click', (ev) => {
+    const b = ev.target.closest('.chip'); if (!b) return;
+    const c = b.dataset.cat;
+    filtros = filtros.includes(c) ? filtros.filter((x) => x !== c) : [...filtros, c];
+    try { localStorage.setItem('lunario.filtros', JSON.stringify(filtros)); } catch (_) {}
+    desenharChips(); desenharLista();
+  });
+  document.getElementById('mais').addEventListener('click', () => { meses += 6; desenharLista(); });
+
+  /* ---------- ficha do evento ---------- */
+  const modal = document.getElementById('modal'), ficha = document.getElementById('ficha');
+  function abrir(id) {
+    const e = EVENTOS.find((x) => x.id === id); if (!e) return;
+    const c = CAT[e.cat];
+    const linhas = (e.dados || []).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+    const cidades = (e.cidades || []).length ? `<h4>Nas capitais</h4><table>${e.cidades.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>` : '';
+    ficha.innerHTML = `<button class="fechar" aria-label="Fechar">×</button>
+      <div class="numeral">${romano(c.num)}</div>${icone(e.cat, 'grande')}
+      <h3 id="ficha-titulo">${esc(e.titulo)}</h3><p class="q">${esc(quando(e))}${e.hora && !e.fim ? ' (horário de Brasília)' : ''}</p>
+      <p>${esc(e.resumo)}</p>
+      ${e.onde ? `<h4>Onde e como ver</h4><p>${esc(e.onde)}</p>` : ''}
+      ${linhas ? `<h4>Dados</h4><table>${linhas}</table>` : ''}${cidades}
+      <h4>Como funciona</h4><p>${esc(c.txt)}</p>
+      <div class="botoes"><button class="btn" id="add-ics">Pôr na agenda do celular</button>
+      <a class="btn linha" target="_blank" rel="noopener" href="${googleLink(e)}">Pôr no Google Agenda</a></div>
+      <div class="faixa" style="margin-top:16px">${esc(c.nome)}</div>`;
+    modal.classList.remove('oculto'); document.body.style.overflow = 'hidden';
+    ficha.scrollTop = 0; ficha.querySelector('.fechar').focus();
+    ficha.querySelector('#add-ics').onclick = () => baixarICS(e);
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+  }
+  function fechar() {
+    modal.classList.add('oculto'); document.body.style.overflow = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  }
+  modal.addEventListener('click', (ev) => { if (ev.target === modal || ev.target.closest('.fechar')) fechar(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !modal.classList.contains('oculto')) fechar(); });
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('.evento'); if (b) abrir(b.dataset.id); });
+
+  const ymd = (d) => new Intl.DateTimeFormat('en-CA', { ...TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
+  const maisUmDia = (d) => new Date(+d + 864e5);
+  function googleLink(e) {
+    const ini = new Date(e.inicio), fim = new Date(e.fim || e.inicio);
+    const p = new URLSearchParams({ action: 'TEMPLATE', text: e.titulo, dates: `${ymd(ini)}/${ymd(maisUmDia(fim))}`, details: `${e.resumo}\n\n${e.onde || ''}` });
+    return 'https://calendar.google.com/calendar/render?' + p.toString();
+  }
+  function baixarICS(e) {
+    const x = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const ini = new Date(e.inicio), fim = new Date(e.fim || e.inicio);
+    const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lunario//PT-BR', 'BEGIN:VEVENT', `UID:${e.id}@lunario`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`, `DTSTART;VALUE=DATE:${ymd(ini)}`, `DTEND;VALUE=DATE:${ymd(maisUmDia(fim))}`,
+      `SUMMARY:${x(e.titulo)}`, `DESCRIPTION:${x(e.resumo + '\n\n' + (e.onde || ''))}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${x(e.push[1])}`, 'TRIGGER:PT8H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'evento-lunario.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  /* ---------- Guia ---------- */
+  document.getElementById('guia-lista').innerHTML = CATS.map((c, i) => `<details class="carta"><summary>${icone(c.id, '')}<span>${romano(i + 1)} · ${c.nome}</span></summary><p>${c.txt}</p></details>`).join('');
+
+  /* ---------- Preferências de alerta ---------- */
+  let escolhidos;
+  try { escolhidos = JSON.parse(localStorage.getItem('lunario.alertas')); } catch (_) {}
+  if (!Array.isArray(escolhidos)) escolhidos = ['lua', 'superlua', 'eclipse', 'meteoros', 'alinhamento'];
+  const $salvo = document.getElementById('salvo');
+  let aoMudarAlertas = null; // definido quando o push está ativo
+  document.getElementById('tipos').innerHTML = CATS.map((c) => `<label class="tipo">${icone(c.id, '')}<div><div class="n">${c.nome}</div><div class="f">${c.freq}</div></div>
+    <input type="checkbox" value="${c.id}" ${escolhidos.includes(c.id) ? 'checked' : ''} aria-label="${c.nome}"></label>`).join('');
+  document.getElementById('tipos').addEventListener('change', async () => {
+    escolhidos = [...document.querySelectorAll('#tipos input:checked')].map((i) => i.value);
+    try { localStorage.setItem('lunario.alertas', JSON.stringify(escolhidos)); } catch (_) {}
+    desenharCalendarios();
+    $salvo.textContent = escolhidos.length ? 'Escolha salva neste aparelho.' : 'Nenhum tipo escolhido: você não vai receber avisos.';
+    if (aoMudarAlertas) { await aoMudarAlertas(); $salvo.textContent = '✦ Alertas atualizados ✦'; }
+  });
+
+  // calendários por categoria
+  const base = new URL('calendarios/', location.href).href;
+  const ehWeb = /^https?:$/.test(location.protocol);
+  function desenharCalendarios() {
+    const lista = CATS.filter((c) => escolhidos.includes(c.id));
+    const webcal = (arq) => (ehWeb ? (base + arq).replace(/^https?:/, 'webcal:') : 'calendarios/' + arq);
+    document.getElementById('cal-links').innerHTML = (lista.length ? lista.map((c) => `<a href="${webcal(c.id + '.ics')}">${icone(c.id, '')}${c.nome}<span>assinar</span></a>`).join('')
+      : '<p class="nota">Escolha os tipos de evento no quadro de cima.</p>')
+      + `<a href="${webcal('tudo.ics')}" style="justify-content:center">Assinar tudo de uma vez</a>
+         <a href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal('tudo.ics'))}" target="_blank" rel="noopener" style="justify-content:center">Google Agenda (tudo)</a>`;
+  }
+  desenharCalendarios();
+
+  /* ---------- Push (OneSignal) ---------- */
+  const ua = navigator.userAgent;
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const instalado = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const temPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const $estado = document.getElementById('push-estado'), $btn = document.getElementById('btn-push'), $teste = document.getElementById('btn-teste');
+  const estado = (t) => { $estado.innerHTML = t; };
+  let registro = null;
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { scope: './' }).then((r) => { registro = r; }).catch(() => {});
+
+  let pedidoInstalar = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; document.getElementById('btn-instalar').classList.remove('oculto'); });
+  document.getElementById('btn-instalar').addEventListener('click', async () => {
+    if (!pedidoInstalar) return; pedidoInstalar.prompt(); await pedidoInstalar.userChoice; pedidoInstalar = null;
+    document.getElementById('btn-instalar').classList.add('oculto');
+  });
+  $teste.addEventListener('click', async () => {
+    const reg = registro || await navigator.serviceWorker.ready;
+    const e = EVENTOS.find((x) => escolhidos.includes(x.cat)) || EVENTOS[0];
+    if (e) reg.showNotification(e.push[0], { body: e.push[1], icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' });
+  });
+  function mostrarAtivo(ativo) {
+    if (ativo) { estado('✦ Alertas <b>ativos</b> neste aparelho ✦<br><small>Para mudar os tipos, é só mexer no quadro de cima.</small>');
+      $btn.textContent = 'Desativar alertas'; $btn.classList.add('linha'); $teste.classList.remove('oculto'); }
+    else { estado('Alertas desativados neste aparelho.'); $btn.textContent = 'Ativar alertas'; $btn.classList.remove('linha'); $teste.classList.add('oculto'); }
+    $btn.disabled = false;
+  }
+  if (iOS && !instalado) { estado('Primeiro, instale o app na tela de início.'); document.getElementById('push-instalar').classList.remove('oculto'); }
+  else if (!temPush) estado('Este navegador não aceita notificações. Use a opção II, do calendário.');
+  else if (!CFG.onesignalAppId) estado('Os alertas por notificação ainda estão sendo configurados. Enquanto isso, use a opção II.');
+  else {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    const s = document.createElement('script');
+    s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; s.defer = true;
+    s.onerror = () => estado('Sem conexão para configurar os alertas agora. Tente de novo mais tarde.');
+    document.head.appendChild(s);
+    const caminho = new URL('./', location.href).pathname;
+    OneSignalDeferred.push(async (OneSignal) => {
+      try {
+        await OneSignal.init({ appId: CFG.onesignalAppId, serviceWorkerPath: caminho.replace(/^\//, '') + 'sw.js', serviceWorkerParam: { scope: caminho },
+          notifyButton: { enable: false }, welcomeNotification: { disable: false, title: 'Lunário', message: '✨ Pronto! Você vai receber os avisos do céu que escolheu.' } });
+        const salvarTags = () => OneSignal.User.addTags(Object.fromEntries(CATS.map((c) => [c.id, escolhidos.includes(c.id) ? '1' : '0'])));
+        const ativo = () => OneSignal.User.PushSubscription.optedIn;
+        aoMudarAlertas = async () => { if (ativo()) await salvarTags(); };
+        OneSignal.User.PushSubscription.addEventListener('change', () => mostrarAtivo(ativo()));
+        mostrarAtivo(ativo());
+        if (ativo()) salvarTags();
+        if (Notification.permission === 'denied') estado('As notificações foram bloqueadas. Libere em Ajustes › Notificações › Lunário.');
+        $btn.addEventListener('click', async () => {
+          $btn.disabled = true;
+          if (ativo()) await OneSignal.User.PushSubscription.optOut();
+          else {
+            if (!escolhidos.length) { estado('Escolha pelo menos um tipo de evento no quadro de cima.'); $btn.disabled = false; return; }
+            if (Notification.permission !== 'granted') await OneSignal.Notifications.requestPermission();
+            if (Notification.permission === 'granted') { await OneSignal.User.PushSubscription.optIn(); await salvarTags(); }
+          }
+          mostrarAtivo(ativo());
+        });
+      } catch (err) { estado('Não foi possível ligar os alertas agora. Tente de novo mais tarde.'); console.error(err); }
+    });
+  }
+
+  /* ---------- início ---------- */
+  desenharChips();
+  carregar().then(() => {
+    desenharDestaque(); desenharLista();
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && EVENTOS.some((e) => e.id === h)) abrir(h);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) desenharHoje(); });
+}
+</script>
+</body>
+</html>
