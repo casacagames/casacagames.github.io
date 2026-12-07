@@ -520,7 +520,12 @@
   const $estado = document.getElementById('push-estado'), $btn = document.getElementById('btn-push'), $teste = document.getElementById('btn-teste');
   const estado = (t) => { $estado.innerHTML = t; };
   let registro = null;
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { scope: './' }).then((r) => { registro = r; }).catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then((r) => { registro = r; r.update(); }).catch(() => {});
+    // quando sai uma versão nova, recarrega uma vez sozinho
+    let recarregou = false;
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recarregou) { recarregou = true; location.reload(); } });
+  }
 
   let pedidoInstalar = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; document.getElementById('btn-instalar').classList.remove('oculto'); });
