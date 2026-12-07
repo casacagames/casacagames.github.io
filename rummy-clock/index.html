@@ -37,10 +37,67 @@ body{margin:0;background:#070c33;color:#fff;font:16px/1.4 Rubik,system-ui,sans-s
 @keyframes blinkR{50%{background:#8a0a05}}
 header{position:relative;text-align:center}
 .pre{font-weight:700;font-size:clamp(11px,2.2vh,16px);letter-spacing:.04em;opacity:.9}
-h1{margin:0;font:900 clamp(38px,7.5vh,70px)/1 Rubik,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.35)}
+h1{margin:0;font:900 clamp(30px,5.4vh,52px)/1 Rubik,system-ui,sans-serif;font-size:clamp(26px,min(5dvh,9.5vw),48px);letter-spacing:-.02em;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.35)}
 .sub{margin-top:.5em;font-weight:500;font-size:clamp(11px,1.9vh,15px);opacity:.85}
 </style>
 <div class="frame" id="frame">
+<style>
+.info{position:absolute;top:1.6%;right:3.5%;z-index:3;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.1);color:#fff;font:700 20px/1 Georgia,serif;font-style:italic;cursor:pointer;display:grid;place-items:center}
+.info:focus-visible,.close:focus-visible{outline:3px solid #ffe14d;outline-offset:3px}
+.sheet{position:absolute;inset:0;z-index:5;background:#0b1660;display:flex;flex-direction:column}
+.sheet[hidden]{display:none}
+.sheet .top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.15)}
+.sheet .top b{font-size:18px}
+.close{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.tabs{display:flex;gap:6px;padding:12px 14px 0;flex-wrap:wrap}
+.tabs button{flex:1;min-height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;font:600 14px Rubik,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#f3e6c8;color:#16120c}
+.body{flex:1;overflow-y:auto;padding:6px 20px 24px;font-size:15px;line-height:1.55;-webkit-user-select:text;user-select:text}
+.body h3{font-size:16px;margin:18px 0 4px;color:#ffd98a}
+.body ol{padding-left:1.2em;margin:4px 0}
+.body a{color:#ffd98a}
+.body .muted{opacity:.7;font-size:13px}
+</style>
+<button class="info" id="infoBtn" aria-label="Informações, termos e como instalar">i</button>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="top"><b id="sheetT">Rummy Clock</b><button class="close" id="closeBtn" aria-label="Fechar">✕</button></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="inst" aria-selected="true">Instalar</button>
+    <button role="tab" data-t="termos" aria-selected="false">Termos de uso</button>
+    <button role="tab" data-t="priv" aria-selected="false">Privacidade</button>
+  </div>
+  <div class="body">
+    <section data-p="inst">
+      <h3>Android (Chrome)</h3>
+      <ol><li>Abra casacagames.github.io/rummy-clock no Chrome.</li><li>Toque no menu ⋮ no canto de cima.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>
+      <h3>iPhone e iPad (Safari)</h3>
+      <ol><li>Abra o endereço no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e depois <b>Adicionar</b>.</li></ol>
+      <h3>Computador (Chrome ou Edge)</h3>
+      <ol><li>Clique no ícone de instalar no fim da barra de endereço.</li></ol>
+      <p>Instalado, o relógio abre em tela cheia, com ícone próprio, e funciona sem internet depois da primeira abertura. Deixe o volume ligado para ouvir os bipes.</p>
+    </section>
+    <section data-p="termos" hidden>
+      <h3>Uso</h3>
+      <p>O Rummy Clock é um relógio gratuito para marcar 1 minuto por jogada em jogos de mesa. Você pode usá-lo à vontade, em casa, na escola ou em eventos.</p>
+      <h3>Sem garantias</h3>
+      <p>O app é oferecido como está. A Casaca Games faz o possível para que ele funcione bem, mas não garante que o tempo, os sons ou o bloqueio de tela funcionem em todos os aparelhos e navegadores.</p>
+      <h3>Marcas</h3>
+      <p>O Rummy Clock é um produto independente e não tem ligação, patrocínio ou aprovação de nenhum fabricante ou marca de jogos de mesa. Os nomes de jogos citados por usuários pertencem aos seus donos.</p>
+      <h3>Mudanças</h3>
+      <p>Estes termos podem ser atualizados. A versão em vigor é sempre a desta página.</p>
+    </section>
+    <section data-p="priv" hidden>
+      <h3>Dados pessoais</h3>
+      <p>O Rummy Clock não pede cadastro e não coleta nome, e-mail, localização ou qualquer dado pessoal. Não há anúncios nem rastreamento.</p>
+      <h3>O que fica no aparelho</h3>
+      <p>Para abrir sem internet, o navegador guarda uma cópia dos arquivos do app no seu aparelho. Nada sobre as partidas é salvo ou enviado.</p>
+      <h3>Serviços de terceiros</h3>
+      <p>As fontes de letra vêm do Google Fonts e um pequeno código que mantém a tela acesa vem do cdnjs (Cloudflare). Ao carregar esses arquivos, esses serviços recebem dados técnicos normais da internet, como o endereço IP.</p>
+      <p><a href="privacidade.html">Política de privacidade completa</a></p>
+    </section>
+    <p class="muted">Contato: casaca.games@gmail.com · Instagram e TikTok: @casaca.games</p>
+  </div>
+</div>
 <header>
   <h1>Rummy Clock</h1>
   <div class="sub">1 minuto por jogada</div>
@@ -54,7 +111,8 @@ h1{margin:0;font:900 clamp(38px,7.5vh,70px)/1 Rubik,system-ui,sans-serif;letter-
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);transition:transform .12s;font-family:Rubik,sans-serif}
 .tile:active{transform:translateY(4px) scale(.98)}
 .tile:focus-visible,.pause:focus-visible{outline:4px solid #ffe14d;outline-offset:4px}
-.num{font:900 clamp(90px,29vh,260px)/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tile{container-type:inline-size}
+.num{font:900 clamp(70px,24vh,220px)/1 Rubik,sans-serif;font-size:46cqw;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .num.c0{color:var(--ink)}.num.c1{color:var(--blue)}.num.c2{color:var(--orange)}.num.c3{color:var(--red)}
 .hint{margin-top:.4em;font-weight:700;font-size:clamp(11px,2vh,16px);color:#6d5a37;text-align:center;padding:0 8%}
 .brand{margin-top:.2em;font:700 clamp(10px,1.6vh,13px)/1 Rubik,sans-serif;color:#bda675}
@@ -90,7 +148,7 @@ h1{margin:0;font:900 clamp(38px,7.5vh,70px)/1 Rubik,system-ui,sans-serif;letter-
   <div class="bar"><div class="fill" id="fill"></div></div>
   <div class="dots"><i style="background:#16120c;outline:2px solid #fff"></i><i style="background:#e8392b"></i><i style="background:#f07a12"></i><i style="background:#3b5cff"></i></div>
   <div class="status" id="status">Pronto</div>
-  <div class="credit">produzido por Jonathan Janjacomo</div>
+  <div class="credit">produzido por Casaca Games</div>
 </div>
 </div>
 
@@ -160,7 +218,14 @@ pauseBtn.addEventListener('click',()=>{
   else{running=true;endAt=performance.now()+remaining;statusEl.textContent='Jogada '+turn;tick()}
   setPauseIcon();
 });
-document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tile.click()}else if(e.key==='p'||e.key==='P')pauseBtn.click()});
+document.addEventListener('keydown',e=>{if(!document.getElementById('sheet').hidden){if(e.key==='Escape')document.getElementById('closeBtn').click();return}if(e.code==='Space'){e.preventDefault();tile.click()}else if(e.key==='p'||e.key==='P')pauseBtn.click()});
+const sheet=document.getElementById('sheet'),infoBtn=document.getElementById('infoBtn');
+infoBtn.addEventListener('click',()=>{sheet.hidden=false;document.getElementById('closeBtn').focus()});
+document.getElementById('closeBtn').addEventListener('click',()=>{sheet.hidden=true;infoBtn.focus()});
+for(const b of sheet.querySelectorAll('[role=tab]'))b.addEventListener('click',()=>{
+  for(const x of sheet.querySelectorAll('[role=tab]'))x.setAttribute('aria-selected',x===b);
+  for(const p of sheet.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==b.dataset.t;
+});
 render();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
