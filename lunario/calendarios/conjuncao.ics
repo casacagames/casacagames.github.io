@@ -9,74 +9,78 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:conjuncao-2026-02-18-890@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260218
 DTEND;VALUE=DATE:20260219
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,1° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: M
  ercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-03-17-891@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260317
 DTEND;VALUE=DATE:20260318
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,8° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-03-17-973@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260317
 DTEND;VALUE=DATE:20260318
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,4° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o leste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-04-19-887@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260419
 DTEND;VALUE=DATE:20260420
-SUMMARY:✨ Marte e Saturno juntinhos
+SUMMARY:Encontro de Marte e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,2° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 7° de altura.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Marte e Saturno juntinhos — Amanhã antes do amanhecer\, 
+ olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-04-20-863@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260420
 DTEND;VALUE=DATE:20260421
-SUMMARY:✨ Mercúrio e Saturno juntinhos
+SUMMARY:Encontro de Mercúrio e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,5° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -84,48 +88,51 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,5° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Mercúrio e Saturno juntinhos — Amanhã antes do amanhece
+ r\, olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-04-20-857@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260420
 DTEND;VALUE=DATE:20260421
-SUMMARY:✨ Mercúrio e Marte juntinhos
+SUMMARY:Encontro de Mercúrio e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,7° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 8° de altura.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Mercúrio e Marte juntinhos — Amanhã antes do amanhecer\
+ , olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-05-18-926@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260518
 DTEND;VALUE=DATE:20260519
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o noroeste: Vênus é o ponto brilhante per
  to da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-06-09-873@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260609
 DTEND;VALUE=DATE:20260610
-SUMMARY:✨ Vênus e Júpiter juntinhos
+SUMMARY:Encontro de Vênus e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,6° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 20° de 
@@ -133,272 +140,289 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,6° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o noroeste.
+DESCRIPTION:✨ Vênus e Júpiter juntinhos — Hoje ao anoitecer\, olhe pa
+ ra o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-06-16-892@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260616
 DTEND;VALUE=DATE:20260617
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,5° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o noroeste: Mercúrio é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-06-17-1011@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260617
 DTEND;VALUE=DATE:20260618
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,5° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o noroeste: Júpiter é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-06-17-927@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260617
 DTEND;VALUE=DATE:20260618
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,3° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o noroeste: V
  ênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-07-17-928@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260717
 DTEND;VALUE=DATE:20260718
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,8° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o noroeste: Vênus é o ponto brilhante per
  to da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-08-11-893@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260811
 DTEND;VALUE=DATE:20260812
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,0° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-08-16-929@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260816
 DTEND;VALUE=DATE:20260817
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,8° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-09-06-974@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260906
 DTEND;VALUE=DATE:20260907
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 3\,0° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o nordeste: Marte é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-09-08-1012@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260908
 DTEND;VALUE=DATE:20260909
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 0\,8° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o leste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-09-14-930@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260914
 DTEND;VALUE=DATE:20260915
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,5° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: Vên
  us é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-10-05-975@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261005
 DTEND;VALUE=DATE:20261006
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,1° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o nordeste: Marte é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-10-06-1013@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261006
 DTEND;VALUE=DATE:20261007
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,2° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nor
  deste: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-10-12-931@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261013
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,8° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-10-12-894@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261013
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,0° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-11-02-976@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,0° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o nordeste: Marte é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-11-02-1014@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,5° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nor
  deste: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-11-07-932@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,0° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-11-15-883@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
-SUMMARY:✨ Marte e Júpiter juntinhos
+SUMMARY:Encontro de Marte e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,2° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 44° de alt
@@ -406,208 +430,221 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,2° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o nordeste.
+DESCRIPTION:✨ Marte e Júpiter juntinhos — Amanhã antes do amanhecer\,
+  olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-11-30-1015@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,1° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o nordeste: Júpiter é o ponto bri
  lhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-11-30-977@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 3\,0° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o nordeste: Marte é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2026-12-27-1016@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,4° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o norte: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-01-23-1017@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,4° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o noroeste: Júpiter é o ponto bri
  lhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-02-08-895@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,3° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: M
  ercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-02-20-1018@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,1° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o nordeste: Júpiter é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-03-04-933@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,0° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-03-06-896@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,1° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-03-19-1019@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 0\,9° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o nordeste: Júpiter é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-04-04-934@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-04-15-1020@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 0\,9° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o norte: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-04-15-978@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 3\,0° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o nordeste: Marte é o ponto brilhante perto
   da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-05-07-879@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
-SUMMARY:✨ Vênus e Saturno juntinhos
+SUMMARY:Encontro de Vênus e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,6° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 11° de altura
@@ -615,128 +652,136 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,6° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Vênus e Saturno juntinhos — Amanhã antes do amanhecer\,
+  olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-05-12-1021@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270513
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,2° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o norte: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-05-13-979@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270513
 DTEND;VALUE=DATE:20270514
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 3\,0° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o norte: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-06-06-897@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,7° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o noroeste: Mercúrio é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-06-09-1022@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,7° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o noroeste: Júpiter é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-07-06-1023@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270707
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,2° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o noroeste: Júpiter é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-08-03-1024@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270803
 DTEND;VALUE=DATE:20270804
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,7° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-10-01-898@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271001
 DTEND;VALUE=DATE:20271002
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,6° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-11-24-868@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271124
 DTEND;VALUE=DATE:20271125
-SUMMARY:✨ Vênus e Marte juntinhos
+SUMMARY:Encontro de Vênus e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nDepois do pôr do sol\, olhe pa
@@ -744,80 +789,85 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Vênus e Marte juntinhos — Hoje ao anoitecer\, olhe para 
+ o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-11-30-980@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,5° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-11-30-935@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-12-29-981@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271229
 DTEND;VALUE=DATE:20271230
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,5° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: Marte
   é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2027-12-30-936@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271230
 DTEND;VALUE=DATE:20271231
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-01-08-858@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280108
 DTEND;VALUE=DATE:20280109
-SUMMARY:✨ Mercúrio e Marte juntinhos
+SUMMARY:Encontro de Mercúrio e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,7° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 1° de altu
@@ -825,160 +875,170 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,7° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Mercúrio e Marte juntinhos — Hoje ao anoitecer\, olhe pa
+ ra o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-02-22-899@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280222
 DTEND;VALUE=DATE:20280223
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,2° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o le
  ste: Mercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-03-30-937@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280330
 DTEND;VALUE=DATE:20280331
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o noroeste: Vênus é o ponto brilhante per
  to da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-04-25-900@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280425
 DTEND;VALUE=DATE:20280426
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,9° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-04-27-938@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280427
 DTEND;VALUE=DATE:20280428
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,7° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o noroeste: Vênus é o ponto brilhante per
  to da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-07-19-982@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280719
 DTEND;VALUE=DATE:20280720
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,7° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o nordeste: Marte é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-08-17-983@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280817
 DTEND;VALUE=DATE:20280818
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,4° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nordes
  te: Marte é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-09-15-984@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280915
 DTEND;VALUE=DATE:20280916
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,4° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o nordeste: Marte é o ponto brilhante
   perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-09-15-939@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280915
 DTEND;VALUE=DATE:20280916
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,0° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o nordeste: Vênus é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-09-20-901@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280920
 DTEND;VALUE=DATE:20280921
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,1° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-10-22-860@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281022
 DTEND;VALUE=DATE:20281023
-SUMMARY:✨ Mercúrio e Júpiter juntinhos
+SUMMARY:Encontro de Mercúrio e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,0° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns -3° de altura
@@ -986,112 +1046,119 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,0° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Mercúrio e Júpiter juntinhos — Amanhã antes do amanhec
+ er\, olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2028-11-09-874@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281109
 DTEND;VALUE=DATE:20281110
-SUMMARY:✨ Vênus e Júpiter juntinhos
+SUMMARY:Encontro de Vênus e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,6° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 9° de altura.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Vênus e Júpiter juntinhos — Amanhã antes do amanhecer\
+ , olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-01-13-940@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290113
 DTEND;VALUE=DATE:20290114
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,8° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o sudeste: Vênus é o ponto brilhant
  e perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o sudeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o sudeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-02-11-902@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290211
 DTEND;VALUE=DATE:20290212
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,0° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-04-15-903@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290415
 DTEND;VALUE=DATE:20290416
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,8° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-05-24-864@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290524
 DTEND;VALUE=DATE:20290525
-SUMMARY:✨ Mercúrio e Saturno juntinhos
+SUMMARY:Encontro de Mercúrio e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,2° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 2° de altura.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Mercúrio e Saturno juntinhos — Amanhã antes do amanhece
+ r\, olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-06-13-941@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290613
 DTEND;VALUE=DATE:20290614
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,2° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o noroeste: Vênus é o ponto brilhante per
  to da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-07-19-884@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290719
 DTEND;VALUE=DATE:20290720
-SUMMARY:✨ Marte e Júpiter juntinhos
+SUMMARY:Encontro de Marte e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,6° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 67° de 
@@ -1099,16 +1166,17 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,6° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o noroeste.
+DESCRIPTION:✨ Marte e Júpiter juntinhos — Hoje ao anoitecer\, olhe par
+ a o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-09-07-875@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290907
 DTEND;VALUE=DATE:20290908
-SUMMARY:✨ Vênus e Júpiter juntinhos
+SUMMARY:Encontro de Vênus e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,7° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 27° de alt
@@ -1116,80 +1184,85 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,7° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Vênus e Júpiter juntinhos — Hoje ao anoitecer\, olhe pa
+ ra o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-09-12-985@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290912
 DTEND;VALUE=DATE:20290913
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,0° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-10-10-942@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291010
 DTEND;VALUE=DATE:20291011
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-10-11-986@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291011
 DTEND;VALUE=DATE:20291012
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,1° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: Marte
   é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-11-09-987@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291109
 DTEND;VALUE=DATE:20291110
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,1° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2029-11-29-869@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291129
 DTEND;VALUE=DATE:20291130
-SUMMARY:✨ Vênus e Marte juntinhos
+SUMMARY:Encontro de Vênus e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,9° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 26° de alt
@@ -1197,64 +1270,68 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,9° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Vênus e Marte juntinhos — Hoje ao anoitecer\, olhe para 
+ o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-01-31-904@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300131
 DTEND;VALUE=DATE:20300201
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,3° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-02-28-943@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300228
 DTEND;VALUE=DATE:20300301
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,4° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-04-04-905@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300404
 DTEND;VALUE=DATE:20300405
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 0\,9° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-06-08-865@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300608
 DTEND;VALUE=DATE:20300609
-SUMMARY:✨ Mercúrio e Saturno juntinhos
+SUMMARY:Encontro de Mercúrio e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -1262,16 +1339,17 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Mercúrio e Saturno juntinhos — Amanhã antes do amanhece
+ r\, olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-06-24-880@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300624
 DTEND;VALUE=DATE:20300625
-SUMMARY:✨ Vênus e Saturno juntinhos
+SUMMARY:Encontro de Vênus e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -1279,64 +1357,68 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o nordeste.
+DESCRIPTION:✨ Vênus e Saturno juntinhos — Amanhã antes do amanhecer\,
+  olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-06-28-944@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300628
 DTEND;VALUE=DATE:20300629
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,3° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o nordeste: Vênus é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-07-25-1053@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300725
 DTEND;VALUE=DATE:20300726
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,7° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-07-28-945@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300728
 DTEND;VALUE=DATE:20300729
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,2° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o nordeste: Vênus é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-08-05-870@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300805
 DTEND;VALUE=DATE:20300806
-SUMMARY:✨ Vênus e Marte juntinhos
+SUMMARY:Encontro de Vênus e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,7° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 3° de altu
@@ -1344,512 +1426,544 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,7° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o nordeste.
+DESCRIPTION:✨ Vênus e Marte juntinhos — Amanhã antes do amanhecer\, o
+ lhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-08-21-1054@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300821
 DTEND;VALUE=DATE:20300822
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,4° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-09-03-1025@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300903
 DTEND;VALUE=DATE:20300904
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,5° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-09-18-1055@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300918
 DTEND;VALUE=DATE:20300919
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o norte: Saturno é o ponto brilhant
  e perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o norte.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-09-30-1026@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300930
 DTEND;VALUE=DATE:20301001
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,9° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-10-15-1056@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301015
 DTEND;VALUE=DATE:20301016
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,0° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o noroeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-10-28-1027@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301028
 DTEND;VALUE=DATE:20301029
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,2° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-11-11-1057@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301111
 DTEND;VALUE=DATE:20301112
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o noroeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-12-08-1058@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301208
 DTEND;VALUE=DATE:20301209
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,3° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o nordeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-12-23-1028@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301223
 DTEND;VALUE=DATE:20301224
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,0° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o les
  te: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2030-12-23-906@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301223
 DTEND;VALUE=DATE:20301224
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,2° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-01-04-1059@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310104
 DTEND;VALUE=DATE:20310105
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,4° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o nordeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-01-20-1029@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310120
 DTEND;VALUE=DATE:20310121
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 0\,6° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o leste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-02-01-1060@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310201
 DTEND;VALUE=DATE:20310202
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o norte: Saturno é o ponto brilhante pert
  o da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o norte.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-02-16-1030@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310216
 DTEND;VALUE=DATE:20310217
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,3° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o leste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-02-28-1061@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310228
 DTEND;VALUE=DATE:20310301
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,7° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-03-13-988@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310313
 DTEND;VALUE=DATE:20310314
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,7° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o oeste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-03-16-1031@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310316
 DTEND;VALUE=DATE:20310317
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,8° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o leste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-03-24-907@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310324
 DTEND;VALUE=DATE:20310325
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,1° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: M
  ercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-03-26-946@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310326
 DTEND;VALUE=DATE:20310327
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-03-27-1062@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310327
 DTEND;VALUE=DATE:20310328
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,2° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-04-09-989@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310409
 DTEND;VALUE=DATE:20310410
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,1° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o oeste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-04-12-1032@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310412
 DTEND;VALUE=DATE:20310413
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,1° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o oeste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-04-24-1063@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310424
 DTEND;VALUE=DATE:20310425
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 0\,7° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-05-06-990@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310506
 DTEND;VALUE=DATE:20310507
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,8° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o leste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-05-09-1033@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310509
 DTEND;VALUE=DATE:20310510
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,1° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o oeste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-06-02-991@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310602
 DTEND;VALUE=DATE:20310603
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,3° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o leste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-06-06-1034@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310606
 DTEND;VALUE=DATE:20310607
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,9° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o oeste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-06-30-992@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310630
 DTEND;VALUE=DATE:20310701
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,4° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o leste: Marte
   é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-07-03-1035@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310703
 DTEND;VALUE=DATE:20310704
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,7° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o leste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-07-16-1064@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310716
 DTEND;VALUE=DATE:20310717
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:A Lua passa na frente de Saturno?
 DESCRIPTION:A Lua chega a 0\,4° de Saturno. Em alguns lugares do mundo ela
   esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nord
  este: Saturno é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-07-21-947@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310721
 DTEND;VALUE=DATE:20310722
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,5° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-07-25-855@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310725
 DTEND;VALUE=DATE:20310726
-SUMMARY:✨ Mercúrio e Vênus juntinhos
+SUMMARY:Encontro de Mercúrio e Vênus
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,6° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 9° de altu
@@ -1857,288 +1971,306 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,6° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Mercúrio e Vênus juntinhos — Hoje ao anoitecer\, olhe p
+ ara o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-07-28-993@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310728
 DTEND;VALUE=DATE:20310729
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,1° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o noroeste: Marte é o ponto brilhante perto
   da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-07-30-1036@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310730
 DTEND;VALUE=DATE:20310731
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,7° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o leste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-08-12-1065@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310812
 DTEND;VALUE=DATE:20310813
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 0\,8° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-08-25-994@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310825
 DTEND;VALUE=DATE:20310826
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,7° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-08-26-1037@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310826
 DTEND;VALUE=DATE:20310827
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,0° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o sul: Júpiter é o ponto brilhante pert
  o da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o sul.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o sul.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-09-09-1066@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310909
 DTEND;VALUE=DATE:20310910
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-09-13-948@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310913
 DTEND;VALUE=DATE:20310914
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,4° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o leste
  : Vênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-09-23-1038@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310923
 DTEND;VALUE=DATE:20310924
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 2\,5° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-10-06-1067@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311006
 DTEND;VALUE=DATE:20311007
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,3° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o norte: Saturno é o ponto brilhant
  e perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o norte.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-10-17-908@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311017
 DTEND;VALUE=DATE:20311018
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,2° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: M
  ercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-10-20-1039@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311020
 DTEND;VALUE=DATE:20311021
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 3\,0° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-11-02-1068@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311102
 DTEND;VALUE=DATE:20311103
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,3° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o noroeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-11-29-1069@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311129
 DTEND;VALUE=DATE:20311130
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,2° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o noroeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-12-12-909@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311212
 DTEND;VALUE=DATE:20311213
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,6° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2031-12-27-1070@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311227
 DTEND;VALUE=DATE:20311228
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,0° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o nordeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-01-10-949@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320110
 DTEND;VALUE=DATE:20320111
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,8° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-01-23-1071@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320123
 DTEND;VALUE=DATE:20320124
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o norte: Saturno é o ponto brilhante pert
  o da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o norte.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-02-06-876@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320206
 DTEND;VALUE=DATE:20320207
-SUMMARY:✨ Vênus e Júpiter juntinhos
+SUMMARY:Encontro de Vênus e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -2146,256 +2278,272 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Vênus e Júpiter juntinhos — Amanhã antes do amanhecer\
+ , olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-02-19-1072@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320219
 DTEND;VALUE=DATE:20320220
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,4° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o norte: Saturno é o ponto brilhante pert
  o da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-03-14-995@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320314
 DTEND;VALUE=DATE:20320315
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,2° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-03-17-1073@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320317
 DTEND;VALUE=DATE:20320318
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,8° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-04-11-996@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320411
 DTEND;VALUE=DATE:20320412
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,1° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-04-14-1074@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320414
 DTEND;VALUE=DATE:20320415
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,2° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-05-08-910@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320508
 DTEND;VALUE=DATE:20320509
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,7° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-05-11-1075@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320511
 DTEND;VALUE=DATE:20320512
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,5° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-07-06-1076@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320706
 DTEND;VALUE=DATE:20320707
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,9° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-07-09-911@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320709
 DTEND;VALUE=DATE:20320710
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,4° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-08-04-912@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320804
 DTEND;VALUE=DATE:20320805
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,8° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-09-07-950@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320907
 DTEND;VALUE=DATE:20320908
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,5° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-10-06-913@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321006
 DTEND;VALUE=DATE:20321007
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,8° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-10-07-951@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321007
 DTEND;VALUE=DATE:20321008
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,2° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-11-28-997@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321128
 DTEND;VALUE=DATE:20321129
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,3° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o leste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-12-01-914@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321201
 DTEND;VALUE=DATE:20321202
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,6° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o le
  ste: Mercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-12-08-877@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321208
 DTEND;VALUE=DATE:20321209
-SUMMARY:✨ Vênus e Júpiter juntinhos
+SUMMARY:Encontro de Vênus e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,8° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o oeste\, a uns 29° de alt
@@ -2403,144 +2551,153 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,8° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Vênus e Júpiter juntinhos — Hoje ao anoitecer\, olhe pa
+ ra o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2032-12-27-998@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321227
 DTEND;VALUE=DATE:20321228
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,4° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o leste:
   Marte é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-01-25-999@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330125
 DTEND;VALUE=DATE:20330126
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,4° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o leste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-02-02-952@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330202
 DTEND;VALUE=DATE:20330203
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,3° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: Vên
  us é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-04-26-953@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330426
 DTEND;VALUE=DATE:20330427
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,5° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o leste
  : Vênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-05-24-954@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330524
 DTEND;VALUE=DATE:20330525
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-06-23-955@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330623
 DTEND;VALUE=DATE:20330624
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,1° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o norde
  ste: Vênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-07-22-956@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330722
 DTEND;VALUE=DATE:20330723
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,7° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o nordeste: Vênus é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-07-24-915@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330724
 DTEND;VALUE=DATE:20330725
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,6° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o nordeste: Mercúrio é o ponto b
  rilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-07-26-866@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330726
 DTEND;VALUE=DATE:20330727
-SUMMARY:✨ Mercúrio e Saturno juntinhos
+SUMMARY:Encontro de Mercúrio e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,5° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 4° de altu
@@ -2548,16 +2705,17 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,5° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o nordeste.
+DESCRIPTION:✨ Mercúrio e Saturno juntinhos — Amanhã antes do amanhece
+ r\, olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-08-13-881@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330813
 DTEND;VALUE=DATE:20330814
-SUMMARY:✨ Vênus e Saturno juntinhos
+SUMMARY:Encontro de Vênus e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -2565,48 +2723,51 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Vênus e Saturno juntinhos — Amanhã antes do amanhecer\,
+  olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-10-21-957@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331021
 DTEND;VALUE=DATE:20331022
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,7° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-11-20-916@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331120
 DTEND;VALUE=DATE:20331121
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,6° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o le
  ste: Mercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-12-01-885@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331201
 DTEND;VALUE=DATE:20331202
-SUMMARY:✨ Marte e Júpiter juntinhos
+SUMMARY:Encontro de Marte e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,2° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nDepois do pôr do sol\, olhe pa
@@ -2614,112 +2775,119 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,2° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Marte e Júpiter juntinhos — Hoje ao anoitecer\, olhe par
+ a o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2033-12-27-1000@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331227
 DTEND;VALUE=DATE:20331228
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,3° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-01-25-1001@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340125
 DTEND;VALUE=DATE:20340126
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,3° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: Marte
   é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-02-22-1002@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340222
 DTEND;VALUE=DATE:20340223
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,6° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o noroeste: Marte é o ponto brilhante perto
   da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-03-21-958@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340321
 DTEND;VALUE=DATE:20340322
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 0\,7° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-04-02-861@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340402
 DTEND;VALUE=DATE:20340403
-SUMMARY:✨ Mercúrio e Júpiter juntinhos
+SUMMARY:Encontro de Mercúrio e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,3° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 3° de altura.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Mercúrio e Júpiter juntinhos — Amanhã antes do amanhec
+ er\, olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-04-16-1040@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340416
 DTEND;VALUE=DATE:20340417
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,4° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o leste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-05-12-871@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340512
 DTEND;VALUE=DATE:20340513
-SUMMARY:✨ Vênus e Marte juntinhos
+SUMMARY:Encontro de Vênus e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,4° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nDepois do pôr do sol\, olhe pa
@@ -2727,48 +2895,51 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,4° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Vênus e Marte juntinhos — Hoje ao anoitecer\, olhe para 
+ o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-05-14-1041@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340514
 DTEND;VALUE=DATE:20340515
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 0\,8° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAntes do amanhecer\, olhe para o leste: Júpiter é o ponto brilha
  nte perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-06-11-1042@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340611
 DTEND;VALUE=DATE:20340612
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,3° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nor
  deste: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-06-26-888@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340626
 DTEND;VALUE=DATE:20340627
-SUMMARY:✨ Marte e Saturno juntinhos
+SUMMARY:Encontro de Marte e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,1° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 3° de a
@@ -2776,352 +2947,374 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,1° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o noroeste.
+DESCRIPTION:✨ Marte e Saturno juntinhos — Hoje ao anoitecer\, olhe para
+  o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-07-08-1043@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340708
 DTEND;VALUE=DATE:20340709
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,1° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nor
  te: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-07-19-959@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340719
 DTEND;VALUE=DATE:20340720
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,2° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-08-04-1044@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340804
 DTEND;VALUE=DATE:20340805
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,3° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nor
  oeste: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-09-01-1045@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340901
 DTEND;VALUE=DATE:20340902
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,1° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nor
  oeste: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-09-28-1046@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340928
 DTEND;VALUE=DATE:20340929
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,2° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o oes
  te: Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Amanhã antes do amanhecer a Lua fica p
+ ertinho de Júpiter. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-10-10-1003@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341010
 DTEND;VALUE=DATE:20341011
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,5° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o leste:
   Marte é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-10-25-1047@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341025
 DTEND;VALUE=DATE:20341026
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,5° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o leste: J
  úpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-11-08-1004@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341108
 DTEND;VALUE=DATE:20341109
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 1\,3° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o leste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-11-21-1048@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341121
 DTEND;VALUE=DATE:20341122
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,4° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o nordeste:
   Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-12-06-960@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341206
 DTEND;VALUE=DATE:20341207
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,1° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-12-07-1005@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341207
 DTEND;VALUE=DATE:20341208
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,9° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAntes do amanhecer\, olhe para o leste: Marte é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Amanhã antes do amanhecer a Lua fica pert
+ inho de Marte. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2034-12-19-1049@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341219
 DTEND;VALUE=DATE:20341220
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:A Lua passa na frente de Júpiter?
 DESCRIPTION:A Lua chega a 0\,1° de Júpiter. Em alguns lugares do mundo el
  a esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o noroeste:
   Júpiter é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-01-05-961@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350105
 DTEND;VALUE=DATE:20350106
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,5° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-01-15-1050@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350115
 DTEND;VALUE=DATE:20350116
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 0\,7° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-02-04-962@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350204
 DTEND;VALUE=DATE:20350205
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,8° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-02-06-917@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350206
 DTEND;VALUE=DATE:20350207
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,2° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-02-12-1051@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350212
 DTEND;VALUE=DATE:20350213
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,3° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-03-06-963@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350306
 DTEND;VALUE=DATE:20350307
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,9° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-03-11-1052@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350311
 DTEND;VALUE=DATE:20350312
-SUMMARY:🌙 Lua e Júpiter
+SUMMARY:Lua e Júpiter juntos
 DESCRIPTION:A Lua passa a 1\,9° de Júpiter. Fica bonito a olho nu e em fo
  tos.\n\nAo anoitecer\, olhe para o oeste: Júpiter é o ponto brilhante pe
  rto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Júpiter. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Júpiter — Hoje ao anoitecer a Lua fica pertinho d
+ e Júpiter. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-04-05-964@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350405
 DTEND;VALUE=DATE:20350406
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,2° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-05-05-965@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350505
 DTEND;VALUE=DATE:20350506
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,4° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-05-17-878@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350517
 DTEND;VALUE=DATE:20350518
-SUMMARY:✨ Vênus e Júpiter juntinhos
+SUMMARY:Encontro de Vênus e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,5° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -3129,272 +3322,289 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,5° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Vênus e Júpiter juntinhos — Amanhã antes do amanhecer\
+ , olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-06-04-918@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350604
 DTEND;VALUE=DATE:20350605
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,1° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-08-04-919@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350804
 DTEND;VALUE=DATE:20350805
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,9° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-08-31-1077@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350831
 DTEND;VALUE=DATE:20350901
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,7° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o leste: Saturno é o ponto brilhant
  e perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-09-27-1078@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350927
 DTEND;VALUE=DATE:20350928
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,4° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-10-14-1006@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351014
 DTEND;VALUE=DATE:20351015
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,4° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o leste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-10-25-1079@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351025
 DTEND;VALUE=DATE:20351026
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-11-11-1007@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351111
 DTEND;VALUE=DATE:20351112
-SUMMARY:🌙 Lua e Marte
+SUMMARY:A Lua passa na frente de Marte?
 DESCRIPTION:A Lua chega a 0\,1° de Marte. Em alguns lugares do mundo ela e
  sconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o nordeste: Ma
  rte é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-11-21-1080@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351121
 DTEND;VALUE=DATE:20351122
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,9° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-12-09-1008@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351209
 DTEND;VALUE=DATE:20351210
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,5° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o norte: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-12-18-1081@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351218
 DTEND;VALUE=DATE:20351219
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,7° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o norte: Saturno é o ponto brilhant
  e perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o norte.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2035-12-31-920@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351231
 DTEND;VALUE=DATE:20360101
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,7° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAo anoitecer\, olhe para o oeste: Mercúrio é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-01-01-966@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360101
 DTEND;VALUE=DATE:20360102
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 2\,7° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-01-14-1082@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360114
 DTEND;VALUE=DATE:20360115
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,8° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o noroeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-01-26-921@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360126
 DTEND;VALUE=DATE:20360127
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,5° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-02-01-967@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360201
 DTEND;VALUE=DATE:20360202
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,6° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAo anoitecer\, olhe para o oeste: Vênus é o ponto brilhante perto 
  da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o oeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Hoje ao anoitecer a Lua fica pertinho de 
+ Vênus. Olhe para o oeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-02-11-1083@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360211
 DTEND;VALUE=DATE:20360212
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,0° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o nordeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-02-17-886@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360217
 DTEND;VALUE=DATE:20360218
-SUMMARY:✨ Marte e Júpiter juntinhos
+SUMMARY:Encontro de Marte e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,9° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nDepois do pôr do sol\, olhe para o noroeste\, a uns 36° de 
@@ -3402,112 +3612,119 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,9° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o noroeste.
+DESCRIPTION:✨ Marte e Júpiter juntinhos — Hoje ao anoitecer\, olhe par
+ a o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-02-25-922@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360225
 DTEND;VALUE=DATE:20360226
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,5° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-03-09-1084@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360309
 DTEND;VALUE=DATE:20360310
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,2° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o nordeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-04-05-1085@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360405
 DTEND;VALUE=DATE:20360406
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 2\,2° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o nordeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-05-03-1086@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360503
 DTEND;VALUE=DATE:20360504
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,9° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o norte: Saturno é o ponto brilhante pert
  o da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o norte.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o norte.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-05-23-923@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360523
 DTEND;VALUE=DATE:20360524
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 1\,4° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-05-30-1087@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360530
 DTEND;VALUE=DATE:20360531
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,5° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-06-12-856@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360612
 DTEND;VALUE=DATE:20360613
-SUMMARY:✨ Mercúrio e Vênus juntinhos
+SUMMARY:Encontro de Mercúrio e Vênus
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,2° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nAntes do amanhecer\, olhe para 
@@ -3515,16 +3732,17 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,2° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Mercúrio e Vênus juntinhos — Amanhã antes do amanhecer
+ \, olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-06-16-862@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360616
 DTEND;VALUE=DATE:20360617
-SUMMARY:✨ Mercúrio e Júpiter juntinhos
+SUMMARY:Encontro de Mercúrio e Júpiter
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,8° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o nordeste\, a uns 4° de altu
@@ -3532,64 +3750,68 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,8° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o nordeste.
+DESCRIPTION:✨ Mercúrio e Júpiter juntinhos — Amanhã antes do amanhec
+ er\, olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-06-21-968@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360621
 DTEND;VALUE=DATE:20360622
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,7° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o nordeste: Vênus é o ponto brilhan
  te perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-06-26-1009@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360626
 DTEND;VALUE=DATE:20360627
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 2\,4° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o noroeste: Marte é o ponto brilhante perto
   da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o noroeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o noroeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-06-26-1088@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360626
 DTEND;VALUE=DATE:20360627
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 1\,1° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o noroeste: Saturno é o ponto brilhante p
  erto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o noroeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o noroeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-19-889@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360719
 DTEND;VALUE=DATE:20360720
-SUMMARY:✨ Marte e Saturno juntinhos
+SUMMARY:Encontro de Marte e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,1° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nDepois do pôr do sol\, olhe pa
@@ -3597,32 +3819,34 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,1° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Marte e Saturno juntinhos — Hoje ao anoitecer\, olhe para
+  o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-20-969@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360720
 DTEND;VALUE=DATE:20360721
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,5° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o norde
  ste: Vênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-22-867@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360722
 DTEND;VALUE=DATE:20360723
-SUMMARY:✨ Mercúrio e Saturno juntinhos
+SUMMARY:Encontro de Mercúrio e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nDepois do pôr do sol\, olhe pa
@@ -3630,16 +3854,17 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,3° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Mercúrio e Saturno juntinhos — Hoje ao anoitecer\, olhe 
+ para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-23-859@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360723
 DTEND;VALUE=DATE:20360724
-SUMMARY:✨ Mercúrio e Marte juntinhos
+SUMMARY:Encontro de Mercúrio e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,0° de dis
  tância (cabem juntos num binóculo!). Estão longe um do outro de verdade
  \; é só o alinhamento visto da Terra.\n\nDepois do pôr do sol\, olhe pa
@@ -3647,128 +3872,136 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,0° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ao anoitecer\, olhe para o oeste.
+DESCRIPTION:✨ Mercúrio e Marte juntinhos — Hoje ao anoitecer\, olhe pa
+ ra o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-24-1089@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360724
 DTEND;VALUE=DATE:20360725
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 0\,8° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAo anoitecer\, olhe para o oeste: Saturno é o ponto brilhante pert
  o da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Saturno — Hoje ao anoitecer a Lua fica pertinho de
+  Saturno. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-24-1010@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360724
 DTEND;VALUE=DATE:20360725
-SUMMARY:🌙 Lua e Marte
+SUMMARY:Lua e Marte juntos
 DESCRIPTION:A Lua passa a 0\,7° de Marte. Fica bonito a olho nu e em fotos
  .\n\nAo anoitecer\, olhe para o oeste: Marte é o ponto brilhante perto da
   Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Marte. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Marte — Hoje ao anoitecer a Lua fica pertinho de M
+ arte. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-07-24-924@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360724
 DTEND;VALUE=DATE:20360725
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:A Lua passa na frente de Mercúrio?
 DESCRIPTION:A Lua chega a 0\,4° de Mercúrio. Em alguns lugares do mundo e
  la esconde o planeta (ocultação).\n\nAo anoitecer\, olhe para o oeste: M
  ercúrio é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o oeste.
+DESCRIPTION:🌙 Lua e Mercúrio — Hoje ao anoitecer a Lua fica pertinho 
+ de Mercúrio. Olhe para o oeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-08-18-970@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360818
 DTEND;VALUE=DATE:20360819
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,4° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o norde
  ste: Vênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-09-16-971@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360916
 DTEND;VALUE=DATE:20360917
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:A Lua passa na frente de Vênus?
 DESCRIPTION:A Lua chega a 0\,2° de Vênus. Em alguns lugares do mundo ela 
  esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o norde
  ste: Vênus é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-09-17-1090@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360917
 DTEND;VALUE=DATE:20360918
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:A Lua passa na frente de Saturno?
 DESCRIPTION:A Lua chega a 0\,2° de Saturno. Em alguns lugares do mundo ela
   esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o lest
  e: Saturno é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-09-18-925@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360918
 DTEND;VALUE=DATE:20360919
-SUMMARY:🌙 Lua e Mercúrio
+SUMMARY:Lua e Mercúrio juntos
 DESCRIPTION:A Lua passa a 2\,5° de Mercúrio. Fica bonito a olho nu e em f
  otos.\n\nAntes do amanhecer\, olhe para o leste: Mercúrio é o ponto bril
  hante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Mercúrio. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Mercúrio — Amanhã antes do amanhecer a Lua fica 
+ pertinho de Mercúrio. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-09-30-882@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360930
 DTEND;VALUE=DATE:20361001
-SUMMARY:✨ Vênus e Saturno juntinhos
+SUMMARY:Encontro de Vênus e Saturno
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,8° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 14° de altura
@@ -3776,88 +4009,94 @@ DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 0\,8° de dis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
+DESCRIPTION:✨ Vênus e Saturno juntinhos — Amanhã antes do amanhecer\,
+  olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-10-15-1091@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361015
 DTEND;VALUE=DATE:20361016
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:A Lua passa na frente de Saturno?
 DESCRIPTION:A Lua chega a 0\,1° de Saturno. Em alguns lugares do mundo ela
   esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nord
  este: Saturno é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-10-16-972@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361016
 DTEND;VALUE=DATE:20361017
-SUMMARY:🌙 Lua e Vênus
+SUMMARY:Lua e Vênus juntos
 DESCRIPTION:A Lua passa a 1\,6° de Vênus. Fica bonito a olho nu e em foto
  s.\n\nAntes do amanhecer\, olhe para o leste: Vênus é o ponto brilhante 
  perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Vênus. Olhe para o leste.
+DESCRIPTION:🌙 Lua e Vênus — Amanhã antes do amanhecer a Lua fica per
+ tinho de Vênus. Olhe para o leste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-11-11-1092@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361111
 DTEND;VALUE=DATE:20361112
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:A Lua passa na frente de Saturno?
 DESCRIPTION:A Lua chega a 0\,4° de Saturno. Em alguns lugares do mundo ela
   esconde o planeta (ocultação).\n\nAntes do amanhecer\, olhe para o nord
  este: Saturno é o ponto brilhante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-12-07-872@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361207
 DTEND;VALUE=DATE:20361208
-SUMMARY:✨ Vênus e Marte juntinhos
+SUMMARY:Encontro de Vênus e Marte
 DESCRIPTION:Os dois planetas aparecem colados no céu\, a só 1\,2° de dis
  tância. Estão longe um do outro de verdade\; é só o alinhamento visto 
  da Terra.\n\nAntes do amanhecer\, olhe para o leste\, a uns 7° de altura.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Antes do amanhecer\, olhe para o leste.
-TRIGGER:PT8H
+DESCRIPTION:✨ Vênus e Marte juntinhos — Amanhã antes do amanhecer\, o
+ lhe para o leste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:conjuncao-2036-12-09-1093@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361209
 DTEND;VALUE=DATE:20361210
-SUMMARY:🌙 Lua e Saturno
+SUMMARY:Lua e Saturno juntos
 DESCRIPTION:A Lua passa a 0\,7° de Saturno. Fica bonito a olho nu e em fot
  os.\n\nAntes do amanhecer\, olhe para o nordeste: Saturno é o ponto brilh
  ante perto da Lua.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoje a Lua passa pertinho de Saturno. Olhe para o nordeste.
-TRIGGER:PT8H
+DESCRIPTION:🌙 Lua e Saturno — Amanhã antes do amanhecer a Lua fica pe
+ rtinho de Saturno. Olhe para o nordeste.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

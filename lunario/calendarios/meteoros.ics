@@ -9,10 +9,10 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:meteoros-2026-01-03-636@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260103
 DTEND;VALUE=DATE:20260104
-SUMMARY:☄️ Quadrântidas hoje à noite
+SUMMARY:Chuva de meteoros Quadrântidas
 DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
  rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
  ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
@@ -21,33 +21,35 @@ DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2026-04-22-637@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20260422
-DTEND;VALUE=DATE:20260423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/nordest
- e. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
- rem ao escuro por 20 minutos. Não precisa de telescópio.
+UID:meteoros-2026-04-21-637@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
+  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
+ lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2026-05-05-638@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260505
 DTEND;VALUE=DATE:20260506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
+SUMMARY:Chuva de meteoros Eta Aquáridas
 DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
  anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
@@ -56,16 +58,17 @@ DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2026-07-29-639@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20260729
-DTEND;VALUE=DATE:20260730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
+UID:meteoros-2026-07-30-639@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
 DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
  olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
@@ -74,16 +77,17 @@ DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2026-07-30-640@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260730
 DTEND;VALUE=DATE:20260731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
  palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
  os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
@@ -92,16 +96,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2026-08-12-641@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260812
 DTEND;VALUE=DATE:20260813
-SUMMARY:☄️ Perseidas hoje à noite
+SUMMARY:Chuva de meteoros Perseidas
 DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
  m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
  diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
@@ -110,17 +115,17 @@ DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2026-10-21-642@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261021
 DTEND;VALUE=DATE:20261022
-SUMMARY:☄️ Oriônidas hoje à noite
+SUMMARY:Chuva de meteoros Oriônidas
 DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
   olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
@@ -129,16 +134,17 @@ DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2026-11-12-643@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20261112
-DTEND;VALUE=DATE:20261113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
+UID:meteoros-2026-11-11-643@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Chuva de meteoros Táuridas do Norte
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
  atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e com bólidos. 
  A noite toda. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
@@ -146,17 +152,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2026-11-17-644@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20261117
-DTEND;VALUE=DATE:20261118
-SUMMARY:☄️ Leônidas hoje à noite
+UID:meteoros-2026-11-16-644@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:Chuva de meteoros Leônidas
 DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua atrapalha
   um pouco.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando para o no
  rdeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se aco
@@ -164,34 +170,36 @@ DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua atrapalha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2026-12-14-645@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua atrapalh
- a um pouco.\n\nA mais intensa do ano. No Brasil vê-se uma parte dela: da 
- meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\, deite
-  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
- precisa de telescópio.
+UID:meteoros-2026-12-13-645@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
+  parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
+ a cidade\, deite de costas e deixe os olhos se acostumarem ao escuro por 2
+ 0 minutos. Não precisa de telescópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2027-01-03-646@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
-SUMMARY:☄️ Quadrântidas hoje à noite
+SUMMARY:Chuva de meteoros Quadrântidas
 DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
  m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
  radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
@@ -200,17 +208,17 @@ DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2027-04-22-647@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20270422
-DTEND;VALUE=DATE:20270423
-SUMMARY:☄️ Líridas hoje à noite
+UID:meteoros-2027-04-21-647@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Chuva de meteoros Líridas
 DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
  ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
@@ -218,16 +226,17 @@ DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2027-05-05-648@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
+SUMMARY:Chuva de meteoros Eta Aquáridas
 DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nUma das melhores do ano para o Brasil! De 3h
   até o amanhecer\, olhando para o leste. Fuja das luzes da cidade\, deite
@@ -236,17 +245,17 @@ DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2027-07-29-649@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20270729
-DTEND;VALUE=DATE:20270730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
+UID:meteoros-2027-07-30-649@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
 DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nÓtima no hemisfério sul. A noite toda\, me
  lhor por volta das 2h\, olhando para o alto\, a leste. Fuja das luzes da c
@@ -255,17 +264,17 @@ DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2027-07-30-650@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270730
 DTEND;VALUE=DATE:20270731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
  atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e muito brilhant
  es (bólidos). Boa depois das 22h. Fuja das luzes da cidade\, deite de cos
@@ -274,17 +283,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2027-08-12-651@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270812
 DTEND;VALUE=DATE:20270813
-SUMMARY:☄️ Perseidas hoje à noite
+SUMMARY:Chuva de meteoros Perseidas
 DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
  rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
   sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
@@ -293,16 +302,17 @@ DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2027-10-21-652@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271021
 DTEND;VALUE=DATE:20271022
-SUMMARY:☄️ Oriônidas hoje à noite
+SUMMARY:Chuva de meteoros Oriônidas
 DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua atrapalha
   um pouco.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\, olhan
  do para o leste/nordeste. Fuja das luzes da cidade\, deite de costas e dei
@@ -311,16 +321,17 @@ DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua atrapalha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2027-11-12-653@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20271112
-DTEND;VALUE=DATE:20271113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
+UID:meteoros-2027-11-11-653@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:Chuva de meteoros Táuridas do Norte
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
  palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
  da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
@@ -328,16 +339,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2027-11-17-654@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20271117
-DTEND;VALUE=DATE:20271118
-SUMMARY:☄️ Leônidas hoje à noite
+UID:meteoros-2027-11-16-654@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:Chuva de meteoros Leônidas
 DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
  a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
@@ -345,16 +357,17 @@ DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2027-12-14-655@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20271214
-DTEND;VALUE=DATE:20271215
-SUMMARY:☄️ Gemínidas hoje à noite
+UID:meteoros-2027-12-13-655@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Chuva de meteoros Gemínidas
 DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
  rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
  a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
@@ -363,16 +376,17 @@ DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2028-01-03-656@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280103
 DTEND;VALUE=DATE:20280104
-SUMMARY:☄️ Quadrântidas hoje à noite
+SUMMARY:Chuva de meteoros Quadrântidas
 DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua atrapalh
  a um pouco.\n\nForte no hemisfério norte\; do Brasil\, o radiante fica mu
  ito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja das luz
@@ -381,16 +395,17 @@ DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua atrapalh
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2028-04-22-657@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20280422
-DTEND;VALUE=DATE:20280423
-SUMMARY:☄️ Líridas hoje à noite
+UID:meteoros-2028-04-21-657@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20280421
+DTEND;VALUE=DATE:20280422
+SUMMARY:Chuva de meteoros Líridas
 DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
   o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
@@ -398,17 +413,17 @@ DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2028-05-05-658@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280505
 DTEND;VALUE=DATE:20280506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
+SUMMARY:Chuva de meteoros Eta Aquáridas
 DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
  anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
@@ -417,16 +432,17 @@ DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2028-07-29-659@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20280729
-DTEND;VALUE=DATE:20280730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
+UID:meteoros-2028-07-30-659@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20280730
+DTEND;VALUE=DATE:20280731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
 DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
  olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
@@ -435,16 +451,17 @@ DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2028-07-30-660@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280730
 DTEND;VALUE=DATE:20280731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
  palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
  os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
@@ -453,16 +470,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2028-08-12-661@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280812
 DTEND;VALUE=DATE:20280813
-SUMMARY:☄️ Perseidas hoje à noite
+SUMMARY:Chuva de meteoros Perseidas
 DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua atrapalh
  a um pouco.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal sobe 
  no horizonte norte: veja só antes do amanhecer\, com poucos meteoros. Fuj
@@ -471,16 +489,17 @@ DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua atrapalh
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2028-10-21-662@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281021
 DTEND;VALUE=DATE:20281022
-SUMMARY:☄️ Oriônidas hoje à noite
+SUMMARY:Chuva de meteoros Oriônidas
 DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nBoa no Brasil. Depois da meia-noite até o a
  manhecer\, olhando para o leste/nordeste. Fuja das luzes da cidade\, deite
@@ -489,17 +508,17 @@ DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2028-11-12-663@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20281112
-DTEND;VALUE=DATE:20281113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
+UID:meteoros-2028-11-11-663@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20281111
+DTEND;VALUE=DATE:20281112
+SUMMARY:Chuva de meteoros Táuridas do Norte
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
  atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e com bólidos. 
  A noite toda. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
@@ -507,17 +526,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2028-11-17-664@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20281117
-DTEND;VALUE=DATE:20281118
-SUMMARY:☄️ Leônidas hoje à noite
+UID:meteoros-2028-11-16-664@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20281116
+DTEND;VALUE=DATE:20281117
+SUMMARY:Chuva de meteoros Leônidas
 DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nOs meteoros mais rápidos. Depois das 2h\, o
  lhando para o nordeste. Fuja das luzes da cidade\, deite de costas e deixe
@@ -526,17 +545,17 @@ DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2028-12-14-665@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20281214
-DTEND;VALUE=DATE:20281215
-SUMMARY:☄️ Gemínidas hoje à noite
+UID:meteoros-2028-12-13-665@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20281213
+DTEND;VALUE=DATE:20281214
+SUMMARY:Chuva de meteoros Gemínidas
 DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
  m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
   parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
@@ -545,17 +564,17 @@ DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:meteoros-2029-01-03-666@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290103
 DTEND;VALUE=DATE:20290104
-SUMMARY:☄️ Quadrântidas hoje à noite
+SUMMARY:Chuva de meteoros Quadrântidas
 DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
  rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
  ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
@@ -564,737 +583,17 @@ DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2029-04-22-667@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20290422
-DTEND;VALUE=DATE:20290423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
- ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
- ostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-05-05-668@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20290505
-DTEND;VALUE=DATE:20290506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
-DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nUma das melhores do ano para o Brasil! De 3h até o amanhece
- r\, olhando para o leste. Fuja das luzes da cidade\, deite de costas e dei
- xe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de teles
- cópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-07-29-669@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20290729
-DTEND;VALUE=DATE:20290730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
- olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
- ite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. N
- ão precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-07-30-670@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20290730
-DTEND;VALUE=DATE:20290731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
- palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
- os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
- e os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
- ópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-08-12-671@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20290812
-DTEND;VALUE=DATE:20290813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
- diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
- os meteoros. Fuja das luzes da cidade\, deite de costas e deixe os olhos s
- e acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-10-21-672@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20291021
-DTEND;VALUE=DATE:20291022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
-  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-11-12-673@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20291112
-DTEND;VALUE=DATE:20291113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
- um pouco.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite toda. Fu
- ja das luzes da cidade\, deite de costas e deixe os olhos se acostumarem a
- o escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-11-17-674@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20291117
-DTEND;VALUE=DATE:20291118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
- a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
- se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2029-12-14-675@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20291214
-DTEND;VALUE=DATE:20291215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
- a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
-  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
-  Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-01-03-676@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20300103
-DTEND;VALUE=DATE:20300104
-SUMMARY:☄️ Quadrântidas hoje à noite
-DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
- radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
- er. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
- arem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-04-22-677@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20300422
-DTEND;VALUE=DATE:20300423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
- ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
- ostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-05-05-678@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20300505
-DTEND;VALUE=DATE:20300506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
-DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nUma das melhores do ano para o Brasil! De 3h
-  até o amanhecer\, olhando para o leste. Fuja das luzes da cidade\, deite
-  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
- precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-07-29-679@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20300729
-DTEND;VALUE=DATE:20300730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nÓtima no hemisfério sul. A noite toda\, me
- lhor por volta das 2h\, olhando para o alto\, a leste. Fuja das luzes da c
- idade\, deite de costas e deixe os olhos se acostumarem ao escuro por 20 m
- inutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-07-30-680@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20300730
-DTEND;VALUE=DATE:20300731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
- atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e muito brilhant
- es (bólidos). Boa depois das 22h. Fuja das luzes da cidade\, deite de cos
- tas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa
-  de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-08-12-681@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20300812
-DTEND;VALUE=DATE:20300813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
-  sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
- s. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
- rem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-10-21-682@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20301021
-DTEND;VALUE=DATE:20301022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nBoa no Brasil. Depois da meia-noite até o a
- manhecer\, olhando para o leste/nordeste. Fuja das luzes da cidade\, deite
-  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
- precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-11-12-683@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20301112
-DTEND;VALUE=DATE:20301113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
- palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
- da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
- arem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-11-17-684@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20301117
-DTEND;VALUE=DATE:20301118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando para o no
- rdeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se aco
- stumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2030-12-14-685@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20301214
-DTEND;VALUE=DATE:20301215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
- a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
-  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
-  Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-01-03-686@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20310103
-DTEND;VALUE=DATE:20310104
-SUMMARY:☄️ Quadrântidas hoje à noite
-DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
- ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
- as luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao es
- curo por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-04-22-687@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20310422
-DTEND;VALUE=DATE:20310423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
-  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
- lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-05-05-688@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20310505
-DTEND;VALUE=DATE:20310506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
-DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
- anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-07-29-689@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20310729
-DTEND;VALUE=DATE:20310730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
- olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
- ite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. N
- ão precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-07-30-690@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20310730
-DTEND;VALUE=DATE:20310731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
- palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
- os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
- e os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
- ópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-08-12-691@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20310812
-DTEND;VALUE=DATE:20310813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
- diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
- os meteoros. Fuja das luzes da cidade\, deite de costas e deixe os olhos s
- e acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-10-21-692@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20311021
-DTEND;VALUE=DATE:20311022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\, olhan
- do para o leste/nordeste. Fuja das luzes da cidade\, deite de costas e dei
- xe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de teles
- cópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-11-12-693@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20311112
-DTEND;VALUE=DATE:20311113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
- atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e com bólidos. 
- A noite toda. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
- se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-11-17-694@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20311117
-DTEND;VALUE=DATE:20311118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nOs meteoros mais rápidos. Depois das 2h\, o
- lhando para o nordeste. Fuja das luzes da cidade\, deite de costas e deixe
-  os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
- ópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2031-12-14-695@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20311214
-DTEND;VALUE=DATE:20311215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
-  parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
- a cidade\, deite de costas e deixe os olhos se acostumarem ao escuro por 2
- 0 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-01-03-696@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20320103
-DTEND;VALUE=DATE:20320104
-SUMMARY:☄️ Quadrântidas hoje à noite
-DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
- ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
- as luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao es
- curo por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-04-22-697@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20320422
-DTEND;VALUE=DATE:20320423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
- ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
- ostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-05-05-698@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20320505
-DTEND;VALUE=DATE:20320506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
-DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nUma das melhores do ano para o Brasil! De 3h
-  até o amanhecer\, olhando para o leste. Fuja das luzes da cidade\, deite
-  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
- precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-07-29-699@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20320729
-DTEND;VALUE=DATE:20320730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nÓtima no hemisfério sul. A noite toda\, melhor por volta d
- as 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, deite de
-  costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não pre
- cisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-07-30-700@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20320730
-DTEND;VALUE=DATE:20320731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
- um pouco.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólidos). B
- oa depois das 22h. Fuja das luzes da cidade\, deite de costas e deixe os o
- lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-08-12-701@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20320812
-DTEND;VALUE=DATE:20320813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua atrapalh
- a um pouco.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal sobe 
- no horizonte norte: veja só antes do amanhecer\, com poucos meteoros. Fuj
- a das luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao
-  escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-10-21-702@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20321021
-DTEND;VALUE=DATE:20321022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
-  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-11-12-703@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20321112
-DTEND;VALUE=DATE:20321113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
- palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
- da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
- arem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-11-17-704@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20321117
-DTEND;VALUE=DATE:20321118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
- a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
- se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2032-12-14-705@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20321214
-DTEND;VALUE=DATE:20321215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
- a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
-  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
-  Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2033-01-03-706@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20330103
-DTEND;VALUE=DATE:20330104
-SUMMARY:☄️ Quadrântidas hoje à noite
-DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
- radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
- er. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
- arem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2033-04-22-707@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20330422
-DTEND;VALUE=DATE:20330423
-SUMMARY:☄️ Líridas hoje à noite
+UID:meteoros-2029-04-21-667@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20290421
+DTEND;VALUE=DATE:20290422
+SUMMARY:Chuva de meteoros Líridas
 DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua atrapalha
   um pouco.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/nordest
  e. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
@@ -1302,16 +601,17 @@ DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua atrapalha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-05-05-708@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20330505
-DTEND;VALUE=DATE:20330506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
+UID:meteoros-2029-05-05-668@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20290505
+DTEND;VALUE=DATE:20290506
+SUMMARY:Chuva de meteoros Eta Aquáridas
 DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua atrapalha
   um pouco.\n\nUma das melhores do ano para o Brasil! De 3h até o amanhece
  r\, olhando para o leste. Fuja das luzes da cidade\, deite de costas e dei
@@ -1320,91 +620,93 @@ DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua atrapalha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-07-29-709@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20330729
-DTEND;VALUE=DATE:20330730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nÓtima no hemisfério sul. A noite toda\, me
- lhor por volta das 2h\, olhando para o alto\, a leste. Fuja das luzes da c
- idade\, deite de costas e deixe os olhos se acostumarem ao escuro por 20 m
- inutos. Não precisa de telescópio.
+UID:meteoros-2029-07-30-669@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20290730
+DTEND;VALUE=DATE:20290731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
+ olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
+ ite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. N
+ ão precisa de telescópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-07-30-710@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20330730
-DTEND;VALUE=DATE:20330731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
- atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e muito brilhant
- es (bólidos). Boa depois das 22h. Fuja das luzes da cidade\, deite de cos
- tas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa
-  de telescópio.
+UID:meteoros-2029-07-30-670@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20290730
+DTEND;VALUE=DATE:20290731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
+ os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
+ e os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
+ ópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-08-12-711@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20330812
-DTEND;VALUE=DATE:20330813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
-  sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
- s. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
- rem ao escuro por 20 minutos. Não precisa de telescópio.
+UID:meteoros-2029-08-12-671@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20290812
+DTEND;VALUE=DATE:20290813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
+ diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
+ os meteoros. Fuja das luzes da cidade\, deite de costas e deixe os olhos s
+ e acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-10-21-712@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20331021
-DTEND;VALUE=DATE:20331022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nBoa no Brasil. Depois da meia-noite até o a
- manhecer\, olhando para o leste/nordeste. Fuja das luzes da cidade\, deite
-  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
- precisa de telescópio.
+UID:meteoros-2029-10-21-672@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20291021
+DTEND;VALUE=DATE:20291022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
+  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-11-12-713@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20331112
-DTEND;VALUE=DATE:20331113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
+UID:meteoros-2029-11-11-673@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20291111
+DTEND;VALUE=DATE:20291112
+SUMMARY:Chuva de meteoros Táuridas do Norte
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
  um pouco.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite toda. Fu
  ja das luzes da cidade\, deite de costas e deixe os olhos se acostumarem a
@@ -1412,35 +714,35 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-11-17-714@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20331117
-DTEND;VALUE=DATE:20331118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nOs meteoros mais rápidos. Depois das 2h\, o
- lhando para o nordeste. Fuja das luzes da cidade\, deite de costas e deixe
-  os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
- ópio.
+UID:meteoros-2029-11-16-674@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20291116
+DTEND;VALUE=DATE:20291117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
+ a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
+ se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2033-12-14-715@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20331214
-DTEND;VALUE=DATE:20331215
-SUMMARY:☄️ Gemínidas hoje à noite
+UID:meteoros-2029-12-13-675@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20291213
+DTEND;VALUE=DATE:20291214
+SUMMARY:Chuva de meteoros Gemínidas
 DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua atrapalh
  a um pouco.\n\nA mais intensa do ano. No Brasil vê-se uma parte dela: da 
  meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\, deite
@@ -1449,197 +751,17 @@ DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua atrapalh
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua atrapalha um pouco.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2034-01-03-716@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20340103
-DTEND;VALUE=DATE:20340104
-SUMMARY:☄️ Quadrântidas hoje à noite
-DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
- ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
- as luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao es
- curo por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-04-22-717@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20340422
-DTEND;VALUE=DATE:20340423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
-  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
- lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-05-05-718@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20340505
-DTEND;VALUE=DATE:20340506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
-DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
- anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-07-29-719@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20340729
-DTEND;VALUE=DATE:20340730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
- olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
- ite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. N
- ão precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-07-30-720@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20340730
-DTEND;VALUE=DATE:20340731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
- palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
- os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
- e os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
- ópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-08-12-721@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20340812
-DTEND;VALUE=DATE:20340813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
- diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
- os meteoros. Fuja das luzes da cidade\, deite de costas e deixe os olhos s
- e acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-10-21-722@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20341021
-DTEND;VALUE=DATE:20341022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
-  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-11-12-723@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20341112
-DTEND;VALUE=DATE:20341113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
- atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e com bólidos. 
- A noite toda. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
- se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-11-17-724@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20341117
-DTEND;VALUE=DATE:20341118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando para o no
- rdeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se aco
- stumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2034-12-14-725@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20341214
-DTEND;VALUE=DATE:20341215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
-  parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
- a cidade\, deite de costas e deixe os olhos se acostumarem ao escuro por 2
- 0 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2035-01-03-726@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20350103
-DTEND;VALUE=DATE:20350104
-SUMMARY:☄️ Quadrântidas hoje à noite
+UID:meteoros-2030-01-03-676@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20300103
+DTEND;VALUE=DATE:20300104
+SUMMARY:Chuva de meteoros Quadrântidas
 DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
  m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
  radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
@@ -1648,17 +770,17 @@ DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2035-04-22-727@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20350422
-DTEND;VALUE=DATE:20350423
-SUMMARY:☄️ Líridas hoje à noite
+UID:meteoros-2030-04-21-677@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20300421
+DTEND;VALUE=DATE:20300422
+SUMMARY:Chuva de meteoros Líridas
 DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
  apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
  ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
@@ -1666,16 +788,17 @@ DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2035-05-05-728@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20350505
-DTEND;VALUE=DATE:20350506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
+UID:meteoros-2030-05-05-678@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20300505
+DTEND;VALUE=DATE:20300506
+SUMMARY:Chuva de meteoros Eta Aquáridas
 DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nUma das melhores do ano para o Brasil! De 3h
   até o amanhecer\, olhando para o leste. Fuja das luzes da cidade\, deite
@@ -1684,17 +807,17 @@ DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2035-07-29-729@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20350729
-DTEND;VALUE=DATE:20350730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
+UID:meteoros-2030-07-30-679@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20300730
+DTEND;VALUE=DATE:20300731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
 DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nÓtima no hemisfério sul. A noite toda\, me
  lhor por volta das 2h\, olhando para o alto\, a leste. Fuja das luzes da c
@@ -1703,17 +826,17 @@ DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2035-07-30-730@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20350730
-DTEND;VALUE=DATE:20350731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
+UID:meteoros-2030-07-30-680@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20300730
+DTEND;VALUE=DATE:20300731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
  atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e muito brilhant
  es (bólidos). Boa depois das 22h. Fuja das luzes da cidade\, deite de cos
@@ -1722,17 +845,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2035-08-12-731@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20350812
-DTEND;VALUE=DATE:20350813
-SUMMARY:☄️ Perseidas hoje à noite
+UID:meteoros-2030-08-12-681@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20300812
+DTEND;VALUE=DATE:20300813
+SUMMARY:Chuva de meteoros Perseidas
 DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
  rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
   sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
@@ -1741,194 +864,17 @@ DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2035-10-21-732@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20351021
-DTEND;VALUE=DATE:20351022
-SUMMARY:☄️ Oriônidas hoje à noite
-DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
-  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2035-11-12-733@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20351112
-DTEND;VALUE=DATE:20351113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
- palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
- da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
- arem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2035-11-17-734@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20351117
-DTEND;VALUE=DATE:20351118
-SUMMARY:☄️ Leônidas hoje à noite
-DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
- a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
- se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2035-12-14-735@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20351214
-DTEND;VALUE=DATE:20351215
-SUMMARY:☄️ Gemínidas hoje à noite
-DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
- a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
-  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
-  Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-01-03-736@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20360103
-DTEND;VALUE=DATE:20360104
-SUMMARY:☄️ Quadrântidas hoje à noite
-DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
- m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
- radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
- er. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
- arem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-04-22-737@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20360422
-DTEND;VALUE=DATE:20360423
-SUMMARY:☄️ Líridas hoje à noite
-DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
-  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
-  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
- lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-05-05-738@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20360505
-DTEND;VALUE=DATE:20360506
-SUMMARY:☄️ Eta Aquáridas hoje à noite
-DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
- apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
- anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
-  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
-  telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-07-29-739@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20360729
-DTEND;VALUE=DATE:20360730
-SUMMARY:☄️ Delta Aquáridas do Sul hoje à noite
-DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua atrapalha
-  um pouco.\n\nÓtima no hemisfério sul. A noite toda\, melhor por volta d
- as 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, deite de
-  costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não pre
- cisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-07-30-740@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20360730
-DTEND;VALUE=DATE:20360731
-SUMMARY:☄️ Alfa Capricornídeas hoje à noite
-DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
- um pouco.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólidos). B
- oa depois das 22h. Fuja das luzes da cidade\, deite de costas e deixe os o
- lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua atrapalha um pouco.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-08-12-741@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20360812
-DTEND;VALUE=DATE:20360813
-SUMMARY:☄️ Perseidas hoje à noite
-DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
- rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
-  sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
- s. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
- rem ao escuro por 20 minutos. Não precisa de telescópio.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua forte atrapalha bastante.
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:meteoros-2036-10-21-742@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20361021
-DTEND;VALUE=DATE:20361022
-SUMMARY:☄️ Oriônidas hoje à noite
+UID:meteoros-2030-10-21-682@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20301021
+DTEND;VALUE=DATE:20301022
+SUMMARY:Chuva de meteoros Oriônidas
 DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nBoa no Brasil. Depois da meia-noite até o a
  manhecer\, olhando para o leste/nordeste. Fuja das luzes da cidade\, deite
@@ -1937,17 +883,204 @@ DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2036-11-12-743@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20361112
-DTEND;VALUE=DATE:20361113
-SUMMARY:☄️ Táuridas do Norte hoje à noite
+UID:meteoros-2030-11-11-683@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20301111
+DTEND;VALUE=DATE:20301112
+SUMMARY:Chuva de meteoros Táuridas do Norte
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
+ da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2030-11-16-684@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20301116
+DTEND;VALUE=DATE:20301117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando para o no
+ rdeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se aco
+ stumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2030-12-13-685@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20301213
+DTEND;VALUE=DATE:20301214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
+ a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
+  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
+  Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-01-03-686@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20310103
+DTEND;VALUE=DATE:20310104
+SUMMARY:Chuva de meteoros Quadrântidas
+DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
+ ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
+ as luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao es
+ curo por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-04-21-687@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20310421
+DTEND;VALUE=DATE:20310422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
+  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
+ lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-05-05-688@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20310505
+DTEND;VALUE=DATE:20310506
+SUMMARY:Chuva de meteoros Eta Aquáridas
+DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
+ anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-07-30-689@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20310730
+DTEND;VALUE=DATE:20310731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
+ olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
+ ite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. N
+ ão precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-07-30-690@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20310730
+DTEND;VALUE=DATE:20310731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
+ os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
+ e os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
+ ópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-08-12-691@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20310812
+DTEND;VALUE=DATE:20310813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
+ diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
+ os meteoros. Fuja das luzes da cidade\, deite de costas e deixe os olhos s
+ e acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-10-21-692@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20311021
+DTEND;VALUE=DATE:20311022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\, olhan
+ do para o leste/nordeste. Fuja das luzes da cidade\, deite de costas e dei
+ xe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de teles
+ cópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2031-11-11-693@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20311111
+DTEND;VALUE=DATE:20311112
+SUMMARY:Chuva de meteoros Táuridas do Norte
 DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
  atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e com bólidos. 
  A noite toda. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
@@ -1955,17 +1088,17 @@ DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2036-11-17-744@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20361117
-DTEND;VALUE=DATE:20361118
-SUMMARY:☄️ Leônidas hoje à noite
+UID:meteoros-2031-11-16-694@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20311116
+DTEND;VALUE=DATE:20311117
+SUMMARY:Chuva de meteoros Leônidas
 DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
   atrapalhar: ótima noite.\n\nOs meteoros mais rápidos. Depois das 2h\, o
  lhando para o nordeste. Fuja das luzes da cidade\, deite de costas e deixe
@@ -1974,17 +1107,17 @@ DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:meteoros-2036-12-14-745@lunario
-DTSTAMP:20261207T144247Z
-DTSTART;VALUE=DATE:20361214
-DTEND;VALUE=DATE:20361215
-SUMMARY:☄️ Gemínidas hoje à noite
+UID:meteoros-2031-12-13-695@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20311213
+DTEND;VALUE=DATE:20311214
+SUMMARY:Chuva de meteoros Gemínidas
 DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
  m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
   parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
@@ -1993,8 +1126,943 @@ DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Pico da chuva de meteoros. Lua quase sem atrapalhar: ótima noi
- te.
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-01-03-696@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20320103
+DTEND;VALUE=DATE:20320104
+SUMMARY:Chuva de meteoros Quadrântidas
+DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
+ ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
+ as luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao es
+ curo por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-04-21-697@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20320421
+DTEND;VALUE=DATE:20320422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
+ ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
+ ostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-05-05-698@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20320505
+DTEND;VALUE=DATE:20320506
+SUMMARY:Chuva de meteoros Eta Aquáridas
+DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nUma das melhores do ano para o Brasil! De 3h
+  até o amanhecer\, olhando para o leste. Fuja das luzes da cidade\, deite
+  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
+ precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-07-30-699@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20320730
+DTEND;VALUE=DATE:20320731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nÓtima no hemisfério sul. A noite toda\, melhor por volta d
+ as 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, deite de
+  costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não pre
+ cisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-07-30-700@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20320730
+DTEND;VALUE=DATE:20320731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
+ um pouco.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólidos). B
+ oa depois das 22h. Fuja das luzes da cidade\, deite de costas e deixe os o
+ lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-08-12-701@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20320812
+DTEND;VALUE=DATE:20320813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua atrapalh
+ a um pouco.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal sobe 
+ no horizonte norte: veja só antes do amanhecer\, com poucos meteoros. Fuj
+ a das luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao
+  escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-10-21-702@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20321021
+DTEND;VALUE=DATE:20321022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
+  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-11-11-703@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20321111
+DTEND;VALUE=DATE:20321112
+SUMMARY:Chuva de meteoros Táuridas do Norte
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
+ da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-11-16-704@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20321116
+DTEND;VALUE=DATE:20321117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
+ a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
+ se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2032-12-13-705@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20321213
+DTEND;VALUE=DATE:20321214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
+ a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
+  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
+  Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-01-03-706@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20330103
+DTEND;VALUE=DATE:20330104
+SUMMARY:Chuva de meteoros Quadrântidas
+DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
+ radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
+ er. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-04-21-707@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20330421
+DTEND;VALUE=DATE:20330422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/nordest
+ e. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
+ rem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-05-05-708@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20330505
+DTEND;VALUE=DATE:20330506
+SUMMARY:Chuva de meteoros Eta Aquáridas
+DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nUma das melhores do ano para o Brasil! De 3h até o amanhece
+ r\, olhando para o leste. Fuja das luzes da cidade\, deite de costas e dei
+ xe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de teles
+ cópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-07-30-709@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20330730
+DTEND;VALUE=DATE:20330731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nÓtima no hemisfério sul. A noite toda\, me
+ lhor por volta das 2h\, olhando para o alto\, a leste. Fuja das luzes da c
+ idade\, deite de costas e deixe os olhos se acostumarem ao escuro por 20 m
+ inutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-07-30-710@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20330730
+DTEND;VALUE=DATE:20330731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
+ atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e muito brilhant
+ es (bólidos). Boa depois das 22h. Fuja das luzes da cidade\, deite de cos
+ tas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa
+  de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-08-12-711@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20330812
+DTEND;VALUE=DATE:20330813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
+  sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
+ s. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
+ rem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-10-21-712@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20331021
+DTEND;VALUE=DATE:20331022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nBoa no Brasil. Depois da meia-noite até o a
+ manhecer\, olhando para o leste/nordeste. Fuja das luzes da cidade\, deite
+  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
+ precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-11-11-713@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20331111
+DTEND;VALUE=DATE:20331112
+SUMMARY:Chuva de meteoros Táuridas do Norte
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
+ da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-11-16-714@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20331116
+DTEND;VALUE=DATE:20331117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nOs meteoros mais rápidos. Depois das 2h\, o
+ lhando para o nordeste. Fuja das luzes da cidade\, deite de costas e deixe
+  os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
+ ópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2033-12-13-715@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20331213
+DTEND;VALUE=DATE:20331214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua atrapalh
+ a um pouco.\n\nA mais intensa do ano. No Brasil vê-se uma parte dela: da 
+ meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\, deite
+  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
+ precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-01-03-716@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20340103
+DTEND;VALUE=DATE:20340104
+SUMMARY:Chuva de meteoros Quadrântidas
+DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nForte no hemisfério norte\; do Brasil\, o radiante f
+ ica muito baixo e se veem poucos meteoros\, só antes do amanhecer. Fuja d
+ as luzes da cidade\, deite de costas e deixe os olhos se acostumarem ao es
+ curo por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-04-21-717@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20340421
+DTEND;VALUE=DATE:20340422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
+  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
+ lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-05-05-718@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20340505
+DTEND;VALUE=DATE:20340506
+SUMMARY:Chuva de meteoros Eta Aquáridas
+DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
+ anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-07-30-719@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20340730
+DTEND;VALUE=DATE:20340731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nÓtima no hemisfério sul. A noite toda\, melhor por v
+ olta das 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, de
+ ite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. N
+ ão precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-07-30-720@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20340730
+DTEND;VALUE=DATE:20340731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólid
+ os). Boa depois das 22h. Fuja das luzes da cidade\, deite de costas e deix
+ e os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
+ ópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-08-12-721@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20340812
+DTEND;VALUE=DATE:20340813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nA mais famosa do mundo\, mas no Brasil o ra
+ diante mal sobe no horizonte norte: veja só antes do amanhecer\, com pouc
+ os meteoros. Fuja das luzes da cidade\, deite de costas e deixe os olhos s
+ e acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-10-21-722@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20341021
+DTEND;VALUE=DATE:20341022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
+  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-11-11-723@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20341111
+DTEND;VALUE=DATE:20341112
+SUMMARY:Chuva de meteoros Táuridas do Norte
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
+ atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e com bólidos. 
+ A noite toda. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
+ se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-11-16-724@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20341116
+DTEND;VALUE=DATE:20341117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando para o no
+ rdeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se aco
+ stumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2034-12-13-725@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20341213
+DTEND;VALUE=DATE:20341214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
+  parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
+ a cidade\, deite de costas e deixe os olhos se acostumarem ao escuro por 2
+ 0 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-01-03-726@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20350103
+DTEND;VALUE=DATE:20350104
+SUMMARY:Chuva de meteoros Quadrântidas
+DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
+ radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
+ er. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-04-21-727@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20350421
+DTEND;VALUE=DATE:20350422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nMelhor entre 3h e o amanhecer\, olhando para o norte/n
+ ordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos se ac
+ ostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-05-05-728@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20350505
+DTEND;VALUE=DATE:20350506
+SUMMARY:Chuva de meteoros Eta Aquáridas
+DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nUma das melhores do ano para o Brasil! De 3h
+  até o amanhecer\, olhando para o leste. Fuja das luzes da cidade\, deite
+  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
+ precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-07-30-729@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20350730
+DTEND;VALUE=DATE:20350731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nÓtima no hemisfério sul. A noite toda\, me
+ lhor por volta das 2h\, olhando para o alto\, a leste. Fuja das luzes da c
+ idade\, deite de costas e deixe os olhos se acostumarem ao escuro por 20 m
+ inutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-07-30-730@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20350730
+DTEND;VALUE=DATE:20350731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua quase sem 
+ atrapalhar: ótima noite.\n\nPoucos meteoros\, mas lentos e muito brilhant
+ es (bólidos). Boa depois das 22h. Fuja das luzes da cidade\, deite de cos
+ tas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa
+  de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-08-12-731@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20350812
+DTEND;VALUE=DATE:20350813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
+  sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
+ s. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
+ rem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-10-21-732@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20351021
+DTEND;VALUE=DATE:20351022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nBoa no Brasil. Depois da meia-noite até o amanhecer\,
+  olhando para o leste/nordeste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-11-11-733@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20351111
+DTEND;VALUE=DATE:20351112
+SUMMARY:Chuva de meteoros Táuridas do Norte
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua forte atra
+ palha bastante.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite to
+ da. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-11-16-734@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20351116
+DTEND;VALUE=DATE:20351117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nOs meteoros mais rápidos. Depois das 2h\, olhando par
+ a o nordeste. Fuja das luzes da cidade\, deite de costas e deixe os olhos 
+ se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2035-12-13-735@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20351213
+DTEND;VALUE=DATE:20351214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nA mais intensa do ano. No Brasil vê-se uma parte del
+ a: da meia-noite às 3h\, olhando para o norte. Fuja das luzes da cidade\,
+  deite de costas e deixe os olhos se acostumarem ao escuro por 20 minutos.
+  Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-01-03-736@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20360103
+DTEND;VALUE=DATE:20360104
+SUMMARY:Chuva de meteoros Quadrântidas
+DESCRIPTION:Pico com até 110 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nForte no hemisfério norte\; do Brasil\, o 
+ radiante fica muito baixo e se veem poucos meteoros\, só antes do amanhec
+ er. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostum
+ arem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Quadrântidas hoje à noite — Pico da chuva de meteoro
+ s. Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-04-21-737@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20360421
+DTEND;VALUE=DATE:20360422
+SUMMARY:Chuva de meteoros Líridas
+DESCRIPTION:Pico com até 18 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nMelhor entre 3h e o amanhecer\, olhando para
+  o norte/nordeste. Fuja das luzes da cidade\, deite de costas e deixe os o
+ lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Líridas hoje à noite — Pico da chuva de meteoros. Lu
+ a quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-05-05-738@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20360505
+DTEND;VALUE=DATE:20360506
+SUMMARY:Chuva de meteoros Eta Aquáridas
+DESCRIPTION:Pico com até 50 meteoros por hora em céu ideal. Lua forte atr
+ apalha bastante.\n\nUma das melhores do ano para o Brasil! De 3h até o am
+ anhecer\, olhando para o leste. Fuja das luzes da cidade\, deite de costas
+  e deixe os olhos se acostumarem ao escuro por 20 minutos. Não precisa de
+  telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Eta Aquáridas hoje à noite — Pico da chuva de meteor
+ os. Lua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-07-30-739@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20360730
+DTEND;VALUE=DATE:20360731
+SUMMARY:Chuva de meteoros Delta Aquáridas do Sul
+DESCRIPTION:Pico com até 25 meteoros por hora em céu ideal. Lua atrapalha
+  um pouco.\n\nÓtima no hemisfério sul. A noite toda\, melhor por volta d
+ as 2h\, olhando para o alto\, a leste. Fuja das luzes da cidade\, deite de
+  costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não pre
+ cisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Delta Aquáridas do Sul hoje à noite — Pico da chuva 
+ de meteoros. Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-07-30-740@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20360730
+DTEND;VALUE=DATE:20360731
+SUMMARY:Chuva de meteoros Alfa Capricornídeas
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
+ um pouco.\n\nPoucos meteoros\, mas lentos e muito brilhantes (bólidos). B
+ oa depois das 22h. Fuja das luzes da cidade\, deite de costas e deixe os o
+ lhos se acostumarem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Alfa Capricornídeas hoje à noite — Pico da chuva de 
+ meteoros. Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-08-12-741@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20360812
+DTEND;VALUE=DATE:20360813
+SUMMARY:Chuva de meteoros Perseidas
+DESCRIPTION:Pico com até 100 meteoros por hora em céu ideal. Lua forte at
+ rapalha bastante.\n\nA mais famosa do mundo\, mas no Brasil o radiante mal
+  sobe no horizonte norte: veja só antes do amanhecer\, com poucos meteoro
+ s. Fuja das luzes da cidade\, deite de costas e deixe os olhos se acostuma
+ rem ao escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Perseidas hoje à noite — Pico da chuva de meteoros. L
+ ua forte atrapalha bastante.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-10-21-742@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20361021
+DTEND;VALUE=DATE:20361022
+SUMMARY:Chuva de meteoros Oriônidas
+DESCRIPTION:Pico com até 20 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nBoa no Brasil. Depois da meia-noite até o a
+ manhecer\, olhando para o leste/nordeste. Fuja das luzes da cidade\, deite
+  de costas e deixe os olhos se acostumarem ao escuro por 20 minutos. Não 
+ precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Oriônidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-11-11-743@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20361111
+DTEND;VALUE=DATE:20361112
+SUMMARY:Chuva de meteoros Táuridas do Norte
+DESCRIPTION:Pico com até 5 meteoros por hora em céu ideal. Lua atrapalha 
+ um pouco.\n\nPoucos meteoros\, mas lentos e com bólidos. A noite toda. Fu
+ ja das luzes da cidade\, deite de costas e deixe os olhos se acostumarem a
+ o escuro por 20 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Táuridas do Norte hoje à noite — Pico da chuva de me
+ teoros. Lua atrapalha um pouco.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-11-16-744@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20361116
+DTEND;VALUE=DATE:20361117
+SUMMARY:Chuva de meteoros Leônidas
+DESCRIPTION:Pico com até 15 meteoros por hora em céu ideal. Lua quase sem
+  atrapalhar: ótima noite.\n\nOs meteoros mais rápidos. Depois das 2h\, o
+ lhando para o nordeste. Fuja das luzes da cidade\, deite de costas e deixe
+  os olhos se acostumarem ao escuro por 20 minutos. Não precisa de telesc
+ ópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Leônidas hoje à noite — Pico da chuva de meteoros. L
+ ua quase sem atrapalhar: ótima noite.
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:meteoros-2036-12-13-745@lunario
+DTSTAMP:20261207T170024Z
+DTSTART;VALUE=DATE:20361213
+DTEND;VALUE=DATE:20361214
+SUMMARY:Chuva de meteoros Gemínidas
+DESCRIPTION:Pico com até 150 meteoros por hora em céu ideal. Lua quase se
+ m atrapalhar: ótima noite.\n\nA mais intensa do ano. No Brasil vê-se uma
+  parte dela: da meia-noite às 3h\, olhando para o norte. Fuja das luzes d
+ a cidade\, deite de costas e deixe os olhos se acostumarem ao escuro por 2
+ 0 minutos. Não precisa de telescópio.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:☄️ Gemínidas hoje à noite — Pico da chuva de meteoros. 
+ Lua quase sem atrapalhar: ótima noite.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

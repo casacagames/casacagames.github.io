@@ -9,10 +9,10 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:alinhamento-2026-11-15-1094@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261201
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
  a madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 16
   dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu: 
@@ -21,17 +21,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter antes do am
- anhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Marte\, Júpiter.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2028-01-11-1095@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280111
 DTEND;VALUE=DATE:20280114
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu do
   anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 3 d
  ias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo céu:
@@ -40,17 +40,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu do
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Saturno ao anoitecer
- .
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2028-06-15-1096@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280615
 DTEND;VALUE=DATE:20280710
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu da
   madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 25 
  dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu: o
@@ -59,17 +59,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu da
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Saturno antes do ama
- nhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Marte\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2028-10-14-1097@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281014
 DTEND;VALUE=DATE:20281031
-SUMMARY:🪐 Desfile de 5 planetas
+SUMMARY:Desfile de 5 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte\, Júpiter e Saturno aparecem juntos
   no céu da madrugada\, enfileirados ao longo da mesma linha (a eclíptica
  ). Dura 17 dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo p
@@ -78,17 +78,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte\, Júpiter e Saturno aparecem juntos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter\, Saturno a
- ntes do amanhecer.
+DESCRIPTION:🪐 Desfile de 5 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Marte\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2029-04-13-1098@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290413
 DTEND;VALUE=DATE:20290418
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Marte\, Júpiter e Saturno aparecem juntos no céu 
  do anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 5
   dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo cé
@@ -97,17 +97,17 @@ DESCRIPTION:Mercúrio\, Marte\, Júpiter e Saturno aparecem juntos no céu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Marte\, Júpiter\, Saturno ao anoitec
- er.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Marte\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2029-07-27-1099@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290727
 DTEND;VALUE=DATE:20290907
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
  o anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 42
   dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo cé
@@ -116,17 +116,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter ao anoitece
- r.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Júpiter.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2029-12-02-1100@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291202
 DTEND;VALUE=DATE:20291223
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu do
   anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 21 
  dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo céu
@@ -135,17 +135,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu do
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Saturno ao anoitecer
- .
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2031-06-24-1101@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310624
 DTEND;VALUE=DATE:20310802
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
  o anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 39
   dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo cé
@@ -154,17 +154,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter ao anoitece
- r.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Júpiter.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2033-03-29-1102@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330329
 DTEND;VALUE=DATE:20330421
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
  a madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 23
   dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu: 
@@ -173,17 +173,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter antes do am
- anhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Marte\, Júpiter.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2033-07-21-1103@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330721
 DTEND;VALUE=DATE:20330803
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Júpiter e Saturno aparecem juntos no céu
   da madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 
  13 dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu
@@ -192,17 +192,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Júpiter e Saturno aparecem juntos no céu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Júpiter\, Saturno antes do 
- amanhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2034-01-21-1104@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340121
 DTEND;VALUE=DATE:20340201
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Marte\, Júpiter e Saturno aparecem juntos no céu 
  do anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 1
  1 dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo c
@@ -211,17 +211,17 @@ DESCRIPTION:Mercúrio\, Marte\, Júpiter e Saturno aparecem juntos no céu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Marte\, Júpiter\, Saturno ao anoitec
- er.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Marte\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2034-05-08-1105@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340508
 DTEND;VALUE=DATE:20340602
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu do
   anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 25 
  dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo céu
@@ -230,17 +230,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu do
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Saturno ao anoitecer
- .
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2034-10-31-1106@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341031
 DTEND;VALUE=DATE:20341103
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu da
   madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 3 d
  ias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu: os
@@ -249,17 +249,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Saturno aparecem juntos no céu da
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Saturno antes do ama
- nhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Marte\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2035-06-07-1107@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350607
 DTEND;VALUE=DATE:20350616
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
  a madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 9 
  dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu: o
@@ -268,17 +268,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter antes do am
- anhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Marte\, Júpiter.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2035-12-14-1108@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351214
 DTEND;VALUE=DATE:20360101
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
  o anoitecer\, enfileirados ao longo da mesma linha (a eclíptica). Dura 18
   dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subindo pelo cé
@@ -287,17 +287,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte e Júpiter aparecem juntos no céu d
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter ao anoitece
- r.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Júpiter.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2036-02-05-1109@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360205
 DTEND;VALUE=DATE:20360504
-SUMMARY:🪐 Desfile de 5 planetas
+SUMMARY:Desfile de 5 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Marte\, Júpiter e Saturno aparecem juntos
   no céu do anoitecer\, enfileirados ao longo da mesma linha (a eclíptica
  ). Dura 89 dias.\n\nDepois do pôr do sol\, comece pelo oeste e vá subind
@@ -306,17 +306,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Marte\, Júpiter e Saturno aparecem juntos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Marte\, Júpiter\, Saturno a
- o anoitecer.
+DESCRIPTION:🪐 Desfile de 5 planetas — A partir de hoje ao anoitecer: M
+ ercúrio\, Vênus\, Marte\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2036-09-21-1110@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360921
 DTEND;VALUE=DATE:20360929
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Mercúrio\, Vênus\, Júpiter e Saturno aparecem juntos no céu
   da madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 
  8 dias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu:
@@ -325,17 +325,17 @@ DESCRIPTION:Mercúrio\, Vênus\, Júpiter e Saturno aparecem juntos no céu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Mercúrio\, Vênus\, Júpiter\, Saturno antes do 
- amanhecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Mercúrio\, Vênus\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alinhamento-2036-11-08-1111@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361108
 DTEND;VALUE=DATE:20361213
-SUMMARY:🪐 Desfile de 4 planetas
+SUMMARY:Desfile de 4 planetas
 DESCRIPTION:Vênus\, Marte\, Júpiter e Saturno aparecem juntos no céu da 
  madrugada\, enfileirados ao longo da mesma linha (a eclíptica). Dura 35 d
  ias.\n\nAntes do amanhecer\, comece pelo leste e vá subindo pelo céu: os
@@ -343,8 +343,8 @@ DESCRIPTION:Vênus\, Marte\, Júpiter e Saturno aparecem juntos no céu da
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa hoje: Vênus\, Marte\, Júpiter\, Saturno antes do aman
- hecer.
+DESCRIPTION:🪐 Desfile de 4 planetas — A partir de amanhã antes do ama
+ nhecer: Vênus\, Marte\, Júpiter\, Saturno.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

@@ -9,59 +9,61 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:superlua-2026-05-31-544@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260531
 DTEND;VALUE=DATE:20260601
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.126 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 05h45 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.126 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.12
+ 6 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2026-05-31-582@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260531
 DTEND;VALUE=DATE:20260601
-SUMMARY:🌕 Lua Azul hoje
+SUMMARY:Lua Azul
 DESCRIPTION:A segunda Lua Cheia dentro do mesmo mês. Não fica azul: o nom
  e vem da raridade (acontece a cada 2 ou 3 anos).\n\nHorário: 05h45 (Bras
  ília).\n\nNasce a leste ao anoitecer.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:É a segunda Lua Cheia do mês\, coisa que só acontece a cada 
- 2 ou 3 anos.
+DESCRIPTION:🌕 Lua Azul hoje — É a segunda Lua Cheia do mês\, coisa q
+ ue só acontece a cada 2 ou 3 anos.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2026-06-29-545@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 405.245 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 20h57 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 405.245 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 405.24
+ 5 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2026-12-23-546@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.729 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 22h28 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -69,17 +71,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.729 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.729 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.729 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2027-01-22-547@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 357.635 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 09h17 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -87,49 +89,51 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 357.635 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 357.635 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 357.635 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2027-07-18-548@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 405.968 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 12h45 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 405.968 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 405.96
+ 8 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2027-08-17-549@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 405.069 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 04h29 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 405.069 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 405.06
+ 9 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2028-02-10-550@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280210
 DTEND;VALUE=DATE:20280211
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.711 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 12h04 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -137,17 +141,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.711 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.711 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.711 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2028-03-10-551@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280310
 DTEND;VALUE=DATE:20280311
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.061 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 22h06 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -155,66 +159,68 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.061 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.061 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.061 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2028-09-03-552@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280903
 DTEND;VALUE=DATE:20280904
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.148 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 20h48 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.148 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.14
+ 8 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2028-10-03-553@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281003
 DTEND;VALUE=DATE:20281004
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 405.146 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 13h25 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 405.146 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 405.14
+ 6 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2028-12-31-583@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
-SUMMARY:🌕 Lua Azul hoje
+SUMMARY:Lua Azul
 DESCRIPTION:A segunda Lua Cheia dentro do mesmo mês. Não fica azul: o nom
  e vem da raridade (acontece a cada 2 ou 3 anos).\n\nHorário: 13h48 (Bras
  ília).\n\nNasce a leste ao anoitecer.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:É a segunda Lua Cheia do mês\, coisa que só acontece a cada 
- 2 ou 3 anos.
+DESCRIPTION:🌕 Lua Azul hoje — É a segunda Lua Cheia do mês\, coisa q
+ ue só acontece a cada 2 ou 3 anos.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2029-02-28-554@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290228
 DTEND;VALUE=DATE:20290301
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 359.648 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 14h10 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -222,17 +228,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 359.648 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 359.648 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 359.648 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2029-03-29-555@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290329
 DTEND;VALUE=DATE:20290330
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.670 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 23h26 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -240,17 +246,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.670 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.670 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.670 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2029-04-28-556@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290428
 DTEND;VALUE=DATE:20290429
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.370 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 07h37 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -258,33 +264,34 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.370 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.370 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.370 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2029-10-22-557@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291022
 DTEND;VALUE=DATE:20291023
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.265 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 06h28 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.265 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.26
+ 5 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2030-04-18-558@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300418
 DTEND;VALUE=DATE:20300419
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 359.648 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 00h20 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -292,17 +299,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 359.648 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 359.648 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 359.648 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2030-05-17-559@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300517
 DTEND;VALUE=DATE:20300518
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 357.019 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 08h19 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -310,17 +317,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 357.019 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 357.019 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 357.019 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2030-06-15-560@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300615
 DTEND;VALUE=DATE:20300616
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.772 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 15h41 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -328,33 +335,34 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.772 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.772 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.772 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2030-12-09-561@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301209
 DTEND;VALUE=DATE:20301210
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.288 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 19h41 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.288 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.28
+ 8 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2031-06-05-562@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310605
 DTEND;VALUE=DATE:20310606
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 359.666 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 08h58 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -362,17 +370,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 359.666 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 359.666 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 359.666 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2031-07-04-563@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310704
 DTEND;VALUE=DATE:20310705
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 357.009 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 16h01 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -380,17 +388,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 357.009 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 357.009 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 357.009 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2031-08-02-564@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310802
 DTEND;VALUE=DATE:20310803
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.643 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 22h46 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -398,50 +406,51 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.643 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.643 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.643 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2031-09-30-584@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310930
 DTEND;VALUE=DATE:20311001
-SUMMARY:🌕 Lua Azul hoje
+SUMMARY:Lua Azul
 DESCRIPTION:A segunda Lua Cheia dentro do mesmo mês. Não fica azul: o nom
  e vem da raridade (acontece a cada 2 ou 3 anos).\n\nHorário: 15h58 (Bras
  ília).\n\nNasce a leste ao anoitecer.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:É a segunda Lua Cheia do mês\, coisa que só acontece a cada 
- 2 ou 3 anos.
+DESCRIPTION:🌕 Lua Azul hoje — É a segunda Lua Cheia do mês\, coisa q
+ ue só acontece a cada 2 ou 3 anos.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2032-01-27-565@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320127
 DTEND;VALUE=DATE:20320128
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.514 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 09h53 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.514 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.51
+ 4 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2032-07-22-566@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320722
 DTEND;VALUE=DATE:20320723
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 359.501 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 15h51 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -449,17 +458,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 359.501 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 359.501 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 359.501 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2032-08-20-567@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320820
 DTEND;VALUE=DATE:20320821
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.877 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 22h47 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -467,17 +476,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.877 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.877 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.877 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2032-09-19-568@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320919
 DTEND;VALUE=DATE:20320920
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.642 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 06h30 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -485,33 +494,34 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.642 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.642 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.642 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2033-03-15-569@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330315
 DTEND;VALUE=DATE:20330316
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.349 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 22h37 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.349 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.34
+ 9 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2033-09-08-570@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330908
 DTEND;VALUE=DATE:20330909
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 359.460 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 23h20 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -519,17 +529,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 359.460 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 359.460 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 359.460 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2033-10-08-571@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331008
 DTEND;VALUE=DATE:20331009
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.818 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 07h58 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -537,17 +547,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.818 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.818 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.818 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2033-11-06-572@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331106
 DTEND;VALUE=DATE:20331107
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.791 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 17h32 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -555,50 +565,51 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.791 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.791 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.791 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2034-05-03-573@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340503
 DTEND;VALUE=DATE:20340504
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.317 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 09h16 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.317 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.31
+ 7 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2034-07-31-585@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340731
 DTEND;VALUE=DATE:20340801
-SUMMARY:🌕 Lua Azul hoje
+SUMMARY:Lua Azul
 DESCRIPTION:A segunda Lua Cheia dentro do mesmo mês. Não fica azul: o nom
  e vem da raridade (acontece a cada 2 ou 3 anos).\n\nHorário: 02h54 (Bras
  ília).\n\nNasce a leste ao anoitecer.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:É a segunda Lua Cheia do mês\, coisa que só acontece a cada 
- 2 ou 3 anos.
+DESCRIPTION:🌕 Lua Azul hoje — É a segunda Lua Cheia do mês\, coisa q
+ ue só acontece a cada 2 ou 3 anos.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2034-10-27-574@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341027
 DTEND;VALUE=DATE:20341028
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.870 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 09h42 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -606,17 +617,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.870 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.870 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.870 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2034-11-25-575@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341125
 DTEND;VALUE=DATE:20341126
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.436 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 19h32 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -624,17 +635,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.436 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.436 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.436 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2034-12-25-576@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341225
 DTEND;VALUE=DATE:20341226
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.930 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 05h54 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -642,33 +653,34 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.930 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.930 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.930 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2035-06-20-577@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350620
 DTEND;VALUE=DATE:20350621
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.360 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 16h38 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.360 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.36
+ 0 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2035-12-14-578@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351214
 DTEND;VALUE=DATE:20351215
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 358.351 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 21h33 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -676,17 +688,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 358.351 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 358.351 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 358.351 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2036-01-13-579@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360113
 DTEND;VALUE=DATE:20360114
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua (a maior do ano)
 DESCRIPTION:Lua Cheia bem perto da Terra: 356.521 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 08h16 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -694,17 +706,17 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 356.521 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 356.521 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 356.521 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2036-02-11-580@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360211
 DTEND;VALUE=DATE:20360212
-SUMMARY:🌕 Superlua hoje
+SUMMARY:Superlua
 DESCRIPTION:Lua Cheia bem perto da Terra: 359.670 km. Parece até 7% maior 
  e 15% mais brilhante que uma cheia comum.\n\nHorário: 19h09 (Brasília).\
  n\nOlhe para o leste logo depois do pôr do sol\, quando ela nasce. Perto 
@@ -712,24 +724,25 @@ DESCRIPTION:Lua Cheia bem perto da Terra: 359.670 km. Parece até 7% maior
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia a 359.670 km da Terra. Olhe para o leste ao anoitecer
- .
+DESCRIPTION:🌕 Superlua hoje — Lua Cheia a 359.670 km da Terra. Olhe pa
+ ra o leste ao anoitecer.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:superlua-2036-08-06-581@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360806
 DTEND;VALUE=DATE:20360807
-SUMMARY:🌕 Microlua hoje
+SUMMARY:Microlua
 DESCRIPTION:Lua Cheia no ponto mais distante: 406.203 km. Fica um pouco men
  or e menos brilhante.\n\nHorário: 23h49 (Brasília).\n\nNasce a leste ao 
  anoitecer\, como toda Lua Cheia.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lua Cheia no ponto mais distante: 406.203 km.
+DESCRIPTION:🌕 Microlua hoje — Lua Cheia no ponto mais distante: 406.20
+ 3 km.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

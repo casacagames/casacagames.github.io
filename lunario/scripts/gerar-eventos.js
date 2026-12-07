@@ -74,6 +74,12 @@ function regiao(lat, lon) {
   return 'oceano Pacífico';
 }
 
+
+// Em qual dia mandar o aviso (às 7h) para um evento visto ao anoitecer ou antes do amanhecer
+const horaLocal = (t) => L(t).getUTCHours();
+function avisoTarde(t) { return horaLocal(t) < 6 ? somaDia(diaBR(t), -1) : diaBR(t); } // anoitecer mais próximo
+function avisoManha(t) { return somaDia(horaLocal(t) < 12 ? diaBR(t) : somaDia(diaBR(t), 1), -1); } // véspera da madrugada mais próxima
+
 const eventos = [];
 let n = 0;
 function add(ev) { ev.id = `${ev.cat}-${diaBR(new Date(ev.inicio))}-${n++}`; eventos.push(ev); }
@@ -161,8 +167,8 @@ while (le.peak.date < FIM) {
       [le.kind === 'total' ? 'Totalidade' : 'Duração', `${Math.round(dur)} min`],
     ],
     onde: vis.length ? 'Procure a Lua Cheia no céu na hora do máximo. Pode ver a olho nu, sem nenhuma proteção.' : 'Pode ser acompanhado por transmissões ao vivo de observatórios.',
-    alerta: [somaDia(diaBR(t), -1), diaBR(t)],
-    push: [`🌘 Eclipse lunar ${tipo}`, `Máximo às ${horaBR(t)}. ${vis.length ? 'Visível do Brasil.' : 'Não visível do Brasil.'}`],
+    alerta: horaLocal(t) < 9 ? [somaDia(diaBR(t), -1)] : [somaDia(diaBR(t), -1), diaBR(t)],
+    push: [`🌘 Eclipse lunar ${tipo}`, `${horaLocal(t) < 5 ? `Na madrugada de ${dataExt(t)}` : horaLocal(t) < 9 ? `Na manhã de ${dataExt(t)}` : `Em ${dataExt(t)}`}, máximo às ${horaBR(t)}. ${vis.length ? 'Visível do Brasil.' : 'Não visível do Brasil.'}`],
   });
   le = A.NextLunarEclipse(le.peak);
 }
@@ -188,24 +194,24 @@ while (ge.peak.date < FIM) {
     dados: [['Máximo (global)', horaBR(t)], ['Região principal', onde]],
     cidades: locais.map((l) => [l.n, `${Math.round(l.ob * 100)}% coberto às ${l.hora}`]),
     onde: locais.length ? 'NUNCA olhe para o Sol sem proteção: use óculos próprios para eclipse (filtro ISO 12312-2) ou projete a imagem num papel com um furinho (câmara escura). Óculos escuros e radiografia não protegem.' : 'Acompanhe por transmissões ao vivo.',
-    alerta: [somaDia(diaBR(t), -1), diaBR(t)],
+    alerta: horaLocal(t) < 9 ? [somaDia(diaBR(t), -1)] : [somaDia(diaBR(t), -1), diaBR(t)],
     push: [`🌑 Eclipse solar ${tipo}`, locais.length ? `Visível no Brasil. Use proteção! Máximo por volta de ${melhor.hora}.` : `Melhor visto em: ${onde}. Não visível do Brasil.`],
   });
   ge = A.NextGlobalSolarEclipse(ge.peak);
 }
 
-/* ---------- 4. Chuvas de meteoros (datas de pico médias, podem variar ±1 dia) ---------- */
+/* ---------- 4. Chuvas de meteoros (noite de pico para as Américas, segundo a American Meteor Society; pode variar ±1 dia) ---------- */
 const CHUVAS = [
   ['Quadrântidas', 1, 3, 110, 'Boieiro', 49, '2003 EH1 (asteroide)', 41, 'Forte no hemisfério norte; do Brasil, o radiante fica muito baixo e se veem poucos meteoros, só antes do amanhecer.'],
-  ['Líridas', 4, 22, 18, 'Lira', 34, 'cometa Thatcher (C/1861 G1)', 49, 'Melhor entre 3h e o amanhecer, olhando para o norte/nordeste.'],
+  ['Líridas', 4, 21, 18, 'Lira', 34, 'cometa Thatcher (C/1861 G1)', 49, 'Melhor entre 3h e o amanhecer, olhando para o norte/nordeste.'],
   ['Eta Aquáridas', 5, 5, 50, 'Aquário', -1, 'cometa Halley', 66, 'Uma das melhores do ano para o Brasil! De 3h até o amanhecer, olhando para o leste.'],
-  ['Delta Aquáridas do Sul', 7, 29, 25, 'Aquário', -16, 'cometa 96P/Machholz', 41, 'Ótima no hemisfério sul. A noite toda, melhor por volta das 2h, olhando para o alto, a leste.'],
+  ['Delta Aquáridas do Sul', 7, 30, 25, 'Aquário', -16, 'cometa 96P/Machholz', 41, 'Ótima no hemisfério sul. A noite toda, melhor por volta das 2h, olhando para o alto, a leste.'],
   ['Alfa Capricornídeas', 7, 30, 5, 'Capricórnio', -10, 'cometa 169P/NEAT', 23, 'Poucos meteoros, mas lentos e muito brilhantes (bólidos). Boa depois das 22h.'],
   ['Perseidas', 8, 12, 100, 'Perseu', 58, 'cometa Swift-Tuttle', 59, 'A mais famosa do mundo, mas no Brasil o radiante mal sobe no horizonte norte: veja só antes do amanhecer, com poucos meteoros.'],
   ['Oriônidas', 10, 21, 20, 'Órion', 16, 'cometa Halley', 66, 'Boa no Brasil. Depois da meia-noite até o amanhecer, olhando para o leste/nordeste.'],
-  ['Táuridas do Norte', 11, 12, 5, 'Touro', 22, 'cometa Encke', 29, 'Poucos meteoros, mas lentos e com bólidos. A noite toda.'],
-  ['Leônidas', 11, 17, 15, 'Leão', 22, 'cometa Tempel-Tuttle', 71, 'Os meteoros mais rápidos. Depois das 2h, olhando para o nordeste.'],
-  ['Gemínidas', 12, 14, 150, 'Gêmeos', 32, '3200 Faetonte (asteroide)', 35, 'A mais intensa do ano. No Brasil vê-se uma parte dela: da meia-noite às 3h, olhando para o norte.'],
+  ['Táuridas do Norte', 11, 11, 5, 'Touro', 22, 'cometa Encke', 29, 'Poucos meteoros, mas lentos e com bólidos. A noite toda.'],
+  ['Leônidas', 11, 16, 15, 'Leão', 22, 'cometa Tempel-Tuttle', 71, 'Os meteoros mais rápidos. Depois das 2h, olhando para o nordeste.'],
+  ['Gemínidas', 12, 13, 150, 'Gêmeos', 32, '3200 Faetonte (asteroide)', 35, 'A mais intensa do ano. No Brasil vê-se uma parte dela: da meia-noite às 3h, olhando para o norte.'],
 ];
 for (let ano = 2026; ano <= 2036; ano++) {
   for (const [nome, mes, dia, thz, radiante, dec, origem, vel, dica] of CHUVAS) {
@@ -263,7 +269,7 @@ for (const b of ['Mercury', 'Venus']) {
       resumo: `${PLANETAS[b]} fica o mais longe possível do Sol no céu (${e.elongation.toFixed(0)}°). É a melhor época para ver ${b === 'Venus' ? 'a "Estrela d\'Alva"' : 'Mercúrio, que quase sempre se esconde no brilho do Sol'}.`,
       dados: [['Afastamento do Sol', `${e.elongation.toFixed(1).replace('.', ',')}°`], ['Quando ver', tarde ? 'logo depois do pôr do sol' : 'antes do nascer do sol'], ['Altura (Sudeste)', `${pos.alt}° às ${pos.hora}`]],
       onde: `${tarde ? 'Depois do pôr do sol' : 'Antes do amanhecer'}, olhe para o ${pos.dir}, a uns ${pos.alt}° do horizonte (um punho fechado com o braço esticado mede ~10°).`,
-      alerta: [diaBR(d)], push: [`✨ ${PLANETAS[b]} em destaque`, `${tarde ? 'Hoje ao anoitecer' : 'Amanhã antes do amanhecer'}, olhe para o ${pos.dir}.`],
+      alerta: [tarde ? avisoTarde(d) : avisoManha(d)], push: [`✨ ${PLANETAS[b]} em destaque`, `${tarde ? 'Hoje e nos próximos dias, ao anoitecer' : 'Amanhã e nos próximos dias, antes do amanhecer'}, olhe para o ${pos.dir}.`],
     });
     t = new Date(d.getTime() + 20 * 864e5);
   }
@@ -297,7 +303,7 @@ for (let i = 0; i < nomes.length; i++) for (let j = i + 1; j < nomes.length; j++
       resumo: `Os dois planetas aparecem colados no céu, a só ${graus}° de distância${m.v < 0.6 ? ' (cabem juntos num binóculo!)' : ''}. Estão longe um do outro de verdade; é só o alinhamento visto da Terra.`,
       dados: [['Separação', `${graus}°`], ['Constelação', constelacao(a, m.t)], ['Quando ver', tarde ? 'depois do pôr do sol' : 'antes do nascer do sol']],
       onde: `${tarde ? 'Depois do pôr do sol' : 'Antes do amanhecer'}, olhe para o ${pos.dir}, a uns ${pos.alt}° de altura.`,
-      alerta: [diaBR(m.t)], push: [`✨ ${PLANETAS[a]} e ${PLANETAS[b]} juntinhos`, `${tarde ? 'Ao anoitecer' : 'Antes do amanhecer'}, olhe para o ${pos.dir}.`],
+      alerta: [tarde ? avisoTarde(m.t) : avisoManha(m.t)], push: [`✨ ${PLANETAS[a]} e ${PLANETAS[b]} juntinhos`, `${tarde ? 'Hoje ao anoitecer' : 'Amanhã antes do amanhecer'}, olhe para o ${pos.dir}.`],
     });
   }
 }
@@ -313,7 +319,7 @@ for (const b of nomes) {
       resumo: ocult ? `A Lua chega a ${graus}° de ${PLANETAS[b]}. Em alguns lugares do mundo ela esconde o planeta (ocultação).` : `A Lua passa a ${graus}° de ${PLANETAS[b]}. Fica bonito a olho nu e em fotos.`,
       dados: [['Separação', `${graus}°`], ['Lua', `${Math.round(ilumLua(m.t) * 100)}% iluminada`], ['Hora mais próxima', horaBR(m.t)]],
       onde: `${el.visibility === 'evening' ? 'Ao anoitecer' : 'Antes do amanhecer'}, olhe para o ${pos.dir}: ${PLANETAS[b]} é o ponto brilhante perto da Lua.`,
-      alerta: [diaBR(m.t)], push: [`🌙 Lua e ${PLANETAS[b]}`, `Hoje a Lua passa pertinho de ${PLANETAS[b]}. Olhe para o ${pos.dir}.`],
+      alerta: [el.visibility === 'evening' ? avisoTarde(m.t) : avisoManha(m.t)], push: [`🌙 Lua e ${PLANETAS[b]}`, `${el.visibility === 'evening' ? 'Hoje ao anoitecer' : 'Amanhã antes do amanhecer'} a Lua fica pertinho de ${PLANETAS[b]}. Olhe para o ${pos.dir}.`],
     });
   }
 }
@@ -329,7 +335,7 @@ for (const b of nomes) {
         resumo: `${nomesP.slice(0, -1).join(', ')} e ${nomesP.at(-1)} aparecem juntos no céu ${atual.vis === 'evening' ? 'do anoitecer' : 'da madrugada'}, enfileirados ao longo da mesma linha (a eclíptica). Dura ${atual.dias} dias.`,
         dados: [['Período', `${dataExt(atual.ini)} a ${dataExt(atual.fimD)}`], ['Planetas', nomesP.join(', ')], ['Quando ver', atual.vis === 'evening' ? 'depois do pôr do sol' : 'antes do nascer do sol']],
         onde: `${atual.vis === 'evening' ? 'Depois do pôr do sol, comece pelo oeste' : 'Antes do amanhecer, comece pelo leste'} e vá subindo pelo céu: os planetas formam uma linha curva. ${atual.max.includes('Mercury') ? 'Mercúrio fica bem baixo, perto do horizonte.' : ''}`,
-        alerta: [diaBR(atual.ini)], push: [`🪐 Desfile de ${atual.max.length} planetas`, `Começa hoje: ${nomesP.join(', ')} ${atual.vis === 'evening' ? 'ao anoitecer' : 'antes do amanhecer'}.`],
+        alerta: [diaBR(atual.ini)], push: [`🪐 Desfile de ${atual.max.length} planetas`, `A partir de ${atual.vis === 'evening' ? 'hoje ao anoitecer' : 'amanhã antes do amanhecer'}: ${nomesP.join(', ')}.`],
       });
     }
     atual = null;
@@ -383,9 +389,13 @@ function ics(lista, nome) {
     const dfim = somaDia(e.fim ? diaBR(new Date(e.fim)) : diaBR(new Date(e.inicio)), 1).replace(/-/g, '');
     const desc = [e.resumo, e.hora ? `Horário: ${horaBR(new Date(e.inicio))} (Brasília).` : '', e.onde || ''].filter(Boolean).join('\n\n');
     l.push('BEGIN:VEVENT', `UID:${e.id}@lunario`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d0}`, `DTEND;VALUE=DATE:${dfim}`,
-      `SUMMARY:${esc(e.push[0])}`, `DESCRIPTION:${esc(desc)}`, 'TRANSP:TRANSPARENT',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.push[1])}`, 'TRIGGER:PT8H', 'END:VALARM');
-    if (e.cat === 'eclipse') l.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc('Amanhã: ' + e.titulo)}`, 'TRIGGER:-PT4H', 'END:VALARM');
+      `SUMMARY:${esc(e.titulo)}`, `DESCRIPTION:${esc(desc)}`, 'TRANSP:TRANSPARENT');
+    // um alarme às 8h em cada dia de aviso (o mesmo dia em que chega o push)
+    const ini = new Date(diaBR(new Date(e.inicio)) + 'T12:00:00Z');
+    for (const a of e.alerta) {
+      const h = 8 + Math.round((new Date(a + 'T12:00:00Z') - ini) / 864e5) * 24;
+      l.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.push[0] + ' — ' + e.push[1])}`, `TRIGGER:${h < 0 ? '-' : ''}PT${Math.abs(h)}H`, 'END:VALARM');
+    }
     l.push('END:VEVENT');
   }
   l.push('END:VCALENDAR');

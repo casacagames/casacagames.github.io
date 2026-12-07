@@ -197,7 +197,7 @@
   <section class="carta opcao">
     <div class="numeral">I</div>
     <h3>Notificação do app</h3>
-    <p class="sub">um aviso às 7h no dia do evento (e na véspera dos eclipses)</p>
+    <p class="sub">um aviso às 7h, no dia certo para ver cada evento (e na véspera dos eclipses)</p>
     <p class="estado" id="push-estado">Verificando…</p>
     <div class="botoes">
       <button class="btn" id="btn-push" disabled>Ativar alertas</button>
@@ -358,7 +358,12 @@
     document.getElementById('hoje-nome').textContent = info.nome;
     document.getElementById('hoje-ilum').textContent = (f < 0.1 || f > 0.9 ? (f * 100).toFixed(1).replace('.', ',') : Math.round(f * 100)) + '%';
     document.getElementById('hoje-idade').textContent = info.idade.toFixed(1).replace('.', ',');
-    const prox = Lua.phasesBetween(agora, new Date(+agora + 40 * 864e5)).slice(0, 4), p0 = prox[0];
+    let prox = Lua.phasesBetween(agora, new Date(+agora + 40 * 864e5)).slice(0, 4);
+    if (window.Astronomy) {
+      prox = []; let q = Astronomy.SearchMoonQuarter(agora);
+      for (let i = 0; i < 4; i++) { prox.push({ tipo: q.quarter, nome: Lua.NOMES[q.quarter], date: q.time.date }); q = Astronomy.NextMoonQuarter(q); }
+    }
+    const p0 = prox[0];
     document.getElementById('hoje-proxima').textContent = `${p0.nome} ${falta(p0.date - agora)} — ${dia(p0.date)}, às ${hora(p0.date)}`;
     document.getElementById('proximas').innerHTML = prox.map((p) => `<article class="carta"><div class="numeral">${romano(p.tipo + 1)}</div>
       ${luaSVG(...FASES_MINI[p.tipo], false)}<div class="nome">${p.nome}</div><div class="quando">${fCurto.format(p.date)}<br>${hora(p.date)}</div></article>`).join('');
@@ -447,6 +452,7 @@
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !modal.classList.contains('oculto')) fechar(); });
   document.addEventListener('click', (ev) => { const b = ev.target.closest('.evento'); if (b) abrir(b.dataset.id); });
 
+  const hojeBR = () => new Intl.DateTimeFormat('en-CA', { ...TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const ymd = (d) => new Intl.DateTimeFormat('en-CA', { ...TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
   const maisUmDia = (d) => new Date(+d + 864e5);
   function googleLink(e) {
@@ -518,8 +524,8 @@
   });
   $teste.addEventListener('click', async () => {
     const reg = registro || await navigator.serviceWorker.ready;
-    const e = EVENTOS.find((x) => escolhidos.includes(x.cat)) || EVENTOS[0];
-    if (e) reg.showNotification(e.push[0], { body: e.push[1], icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' });
+    const e = EVENTOS.find((x) => escolhidos.includes(x.cat) && x.alerta.some((a) => a >= hojeBR())) || EVENTOS[0];
+    if (e) reg.showNotification(`Exemplo · ${e.titulo}`, { body: `Assim chega o aviso, às 7h de ${fCurto.format(new Date(e.alerta[0] + 'T12:00:00Z'))}: “${e.push[0]} — ${e.push[1]}”`, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'lunario-exemplo' });
   });
   function mostrarAtivo(ativo) {
     if (ativo) { estado('✦ Alertas <b>ativos</b> neste aparelho ✦<br><small>Para mudar os tipos, é só mexer no quadro de cima.</small>');

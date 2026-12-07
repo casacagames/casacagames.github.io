@@ -9,10 +9,10 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:estacoes-2026-03-20-1112@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260320
 DTEND;VALUE=DATE:20260321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 11h45 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -20,32 +20,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 11h45.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 11h45.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2026-06-21-1113@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260621
 DTEND;VALUE=DATE:20260622
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 05h25 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 05h25.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 05h25.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2026-09-22-1114@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260922
 DTEND;VALUE=DATE:20260923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 21h05 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -53,16 +55,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 21h05.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 21h05.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2026-12-21-1115@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 17h50 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -70,16 +73,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 17h50.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 17h50.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2027-03-20-1116@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 17h24 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -87,32 +91,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 17h24.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 17h24.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2027-06-21-1117@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 11h10 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 11h10.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 11h10.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2027-09-23-1118@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270923
 DTEND;VALUE=DATE:20270924
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 03h01 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -120,16 +126,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 03h01.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 03h01.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2027-12-21-1119@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20271221
 DTEND;VALUE=DATE:20271222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 23h42 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -137,16 +144,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 23h42.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 23h42.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2028-03-19-1120@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280319
 DTEND;VALUE=DATE:20280320
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 23h17 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -154,32 +162,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 23h17.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 23h17.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2028-06-20-1121@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280620
 DTEND;VALUE=DATE:20280621
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 17h01 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 17h01.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 17h01.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2028-09-22-1122@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280922
 DTEND;VALUE=DATE:20280923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 08h45 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -187,16 +197,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 08h45.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 08h45.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2028-12-21-1123@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281221
 DTEND;VALUE=DATE:20281222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 05h20 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -204,16 +215,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 05h20.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 05h20.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2029-03-20-1124@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290320
 DTEND;VALUE=DATE:20290321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 05h01 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -221,32 +233,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 05h01.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 05h01.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2029-06-20-1125@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290620
 DTEND;VALUE=DATE:20290621
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 22h48 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 22h48.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 22h48.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2029-09-22-1126@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290922
 DTEND;VALUE=DATE:20290923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 14h37 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -254,16 +268,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 14h37.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 14h37.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2029-12-21-1127@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291221
 DTEND;VALUE=DATE:20291222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 11h14 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -271,16 +286,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 11h14.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 11h14.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2030-03-20-1128@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300320
 DTEND;VALUE=DATE:20300321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 10h51 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -288,32 +304,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 10h51.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 10h51.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2030-06-21-1129@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300621
 DTEND;VALUE=DATE:20300622
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 04h31 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 04h31.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 04h31.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2030-09-22-1130@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300922
 DTEND;VALUE=DATE:20300923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 20h27 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -321,16 +339,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 20h27.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 20h27.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2030-12-21-1131@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301221
 DTEND;VALUE=DATE:20301222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 17h09 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -338,16 +357,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 17h09.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 17h09.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2031-03-20-1132@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310320
 DTEND;VALUE=DATE:20310321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 16h40 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -355,32 +375,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 16h40.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 16h40.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2031-06-21-1133@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310621
 DTEND;VALUE=DATE:20310622
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 10h17 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 10h17.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 10h17.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2031-09-23-1134@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310923
 DTEND;VALUE=DATE:20310924
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 02h15 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -388,16 +410,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 02h15.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 02h15.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2031-12-21-1135@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311221
 DTEND;VALUE=DATE:20311222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 22h55 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -405,16 +428,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 22h55.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 22h55.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2032-03-19-1136@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320319
 DTEND;VALUE=DATE:20320320
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 22h21 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -422,32 +446,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 22h21.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 22h21.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2032-06-20-1137@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320620
 DTEND;VALUE=DATE:20320621
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 16h08 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 16h08.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 16h08.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2032-09-22-1138@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320922
 DTEND;VALUE=DATE:20320923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 08h10 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -455,16 +481,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 08h10.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 08h10.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2032-12-21-1139@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321221
 DTEND;VALUE=DATE:20321222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 04h56 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -472,16 +499,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 04h56.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 04h56.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2033-03-20-1140@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330320
 DTEND;VALUE=DATE:20330321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 04h22 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -489,32 +517,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 04h22.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 04h22.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2033-06-20-1141@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330620
 DTEND;VALUE=DATE:20330621
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 22h00 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 22h00.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 22h00.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2033-09-22-1142@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330922
 DTEND;VALUE=DATE:20330923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 13h51 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -522,16 +552,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 13h51.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 13h51.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2033-12-21-1143@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331221
 DTEND;VALUE=DATE:20331222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 10h45 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -539,16 +570,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 10h45.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 10h45.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2034-03-20-1144@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340320
 DTEND;VALUE=DATE:20340321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 10h17 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -556,32 +588,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 10h17.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 10h17.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2034-06-21-1145@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340621
 DTEND;VALUE=DATE:20340622
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 03h44 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 03h44.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 03h44.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2034-09-22-1146@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340922
 DTEND;VALUE=DATE:20340923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 19h39 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -589,16 +623,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 19h39.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 19h39.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2034-12-21-1147@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20341221
 DTEND;VALUE=DATE:20341222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 16h34 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -606,16 +641,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 16h34.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 16h34.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2035-03-20-1148@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350320
 DTEND;VALUE=DATE:20350321
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 16h03 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -623,32 +659,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 16h03.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 16h03.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2035-06-21-1149@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350621
 DTEND;VALUE=DATE:20350622
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 09h32 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 09h32.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 09h32.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2035-09-23-1150@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350923
 DTEND;VALUE=DATE:20350924
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 01h38 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -656,16 +694,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 01h38.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 01h38.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2035-12-21-1151@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20351221
 DTEND;VALUE=DATE:20351222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 22h30 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -673,16 +712,17 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 22h30.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 22h30.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2036-03-19-1152@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360319
 DTEND;VALUE=DATE:20360320
-SUMMARY:🍂 Equinócio de outono
+SUMMARY:Equinócio de outono
 DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
  esma duração.\n\nHorário: 22h02 (Brasília).\n\nNesse dia o Sol nasce e
  xatamente no leste e se põe exatamente no oeste: ótimo para descobrir os
@@ -690,32 +730,34 @@ DESCRIPTION:Começa o outono no hemisfério sul. Dia e noite têm quase a m
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o outono no hemisfério sul às 22h02.
+DESCRIPTION:🍂 Equinócio de outono — Começa o outono no hemisfério s
+ ul às 22h02.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2036-06-20-1153@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360620
 DTEND;VALUE=DATE:20360621
-SUMMARY:❄️ Solstício de inverno
+SUMMARY:Solstício de inverno
 DESCRIPTION:Começa o inverno no hemisfério sul. É a noite mais longa do 
  ano.\n\nHorário: 15h31 (Brasília).\n\nAo meio-dia o Sol fica no ponto ma
  is baixo do ano e as sombras ficam compridas.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o inverno no hemisfério sul às 15h31.
+DESCRIPTION:❄️ Solstício de inverno — Começa o inverno no hemisfér
+ io sul às 15h31.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2036-09-22-1154@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360922
 DTEND;VALUE=DATE:20360923
-SUMMARY:🌸 Equinócio de primavera
+SUMMARY:Equinócio de primavera
 DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
  s.\n\nHorário: 07h23 (Brasília).\n\nNesse dia o Sol nasce exatamente no 
  leste e se põe exatamente no oeste: ótimo para descobrir os pontos carde
@@ -723,16 +765,17 @@ DESCRIPTION:Começa a primavera no hemisfério sul. Dia e noite quase iguai
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa a primavera no hemisfério sul às 07h23.
+DESCRIPTION:🌸 Equinócio de primavera — Começa a primavera no hemisf
+ ério sul às 07h23.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:estacoes-2036-12-21-1155@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20361221
 DTEND;VALUE=DATE:20361222
-SUMMARY:☀️ Solstício de verão
+SUMMARY:Solstício de verão
 DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
  .\n\nHorário: 04h12 (Brasília).\n\nAo meio-dia o Sol passa no ponto mais
   alto do ano\; no Trópico de Capricórnio (ex.: perto de São Paulo) ele 
@@ -740,7 +783,8 @@ DESCRIPTION:Começa o verão no hemisfério sul. É o dia mais longo do ano
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Começa o verão no hemisfério sul às 04h12.
+DESCRIPTION:☀️ Solstício de verão — Começa o verão no hemisfério
+  sul às 04h12.
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

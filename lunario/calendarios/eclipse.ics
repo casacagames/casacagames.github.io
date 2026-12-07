@@ -9,31 +9,33 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:eclipse-2026-02-17-611@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260217
 DTEND;VALUE=DATE:20260218
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: Antártida. Não é visível do Brasil.\n\nHorário: 09h
  11 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: Antártida. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar anular — Melhor visto em: Antártida. Não
+  visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Melhor visto em: Antártida. Não
+  visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2026-03-03-586@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260303
 DTEND;VALUE=DATE:20260304
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
   dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 
  08h33 (Brasília).\n\nPode ser acompanhado por transmissões ao vivo de ob
@@ -41,64 +43,57 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 08h33. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Na manhã de 3 de março\, máximo
+  às 08h33. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2026-08-12-612@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260812
 DTEND;VALUE=DATE:20260813
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: Groenlândia e Islândia. Não é visível do Brasil.
  \n\nHorário: 14h45 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: Groenlândia e Islândia. Não visível do Bra
- sil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: Groenlândia e Is
+ lândia. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: Groenlândia e Is
+ lândia. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2026-08-28-587@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
-SUMMARY:🌘 Eclipse lunar parcial
+SUMMARY:Eclipse lunar parcial
 DESCRIPTION:Parte da Lua entra na sombra escura da Terra. Visível em todo 
  o Brasil.\n\nHorário: 01h12 (Brasília).\n\nProcure a Lua Cheia no céu n
  a hora do máximo. Pode ver a olho nu\, sem nenhuma proteção.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 01h12. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar parcial — Na madrugada de 28 de agosto\, m
+ áximo às 01h12. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2027-02-06-613@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: América do Sul. No Brasil aparece como eclipse parcial\
  , com até 85% do Sol coberto (Vitória).\n\nHorário: 12h59 (Brasília).\
@@ -108,21 +103,23 @@ DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Visível no Brasil. Use proteção! Máximo por volta de 13h40.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 13h40.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 13h40.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2027-02-20-588@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Visível em todo o Brasil.\n\nHorário: 20h12 (Brasília).\n\nProcu
  re a Lua Cheia no céu na hora do máximo. Pode ver a olho nu\, sem nenhum
@@ -130,21 +127,23 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 20h12. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 20 de fevereiro\, máximo 
+ às 20h12. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 20 de fevereiro\, máximo 
+ às 20h12. Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2027-07-18-589@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Não dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\
  nHorário: 13h02 (Brasília).\n\nPode ser acompanhado por transmissões ao
@@ -152,42 +151,40 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 13h02. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 18 de julho\, máximo às 1
+ 3h02. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 18 de julho\, máximo às 1
+ 3h02. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2027-08-02-614@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: África. Não é visível do Brasil.\n\nHorário: 07h
  06 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: África. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: África. Não vis
+ ível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2027-08-17-590@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Visível em todo o Brasil.\n\nHorário: 04h13 (Brasília).\n\nProcu
  re a Lua Cheia no céu na hora do máximo. Pode ver a olho nu\, sem nenhum
@@ -195,42 +192,34 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 04h13. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Na madrugada de 17 de agosto\,
+  máximo às 04h13. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2028-01-12-591@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280112
 DTEND;VALUE=DATE:20280113
-SUMMARY:🌘 Eclipse lunar parcial
+SUMMARY:Eclipse lunar parcial
 DESCRIPTION:Parte da Lua entra na sombra escura da Terra. Visível em todo 
  o Brasil.\n\nHorário: 01h13 (Brasília).\n\nProcure a Lua Cheia no céu n
  a hora do máximo. Pode ver a olho nu\, sem nenhuma proteção.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 01h13. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar parcial — Na madrugada de 12 de janeiro\, 
+ máximo às 01h13. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2028-01-26-615@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280126
 DTEND;VALUE=DATE:20280127
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: América do Sul. No Brasil aparece como eclipse anular\,
   com até 85% do Sol coberto (Manaus).\n\nHorário: 12h07 (Brasília).\n\n
@@ -240,42 +229,46 @@ DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Visível no Brasil. Use proteção! Máximo por volta de 11h28.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 11h28.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 11h28.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2028-07-06-592@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280706
 DTEND;VALUE=DATE:20280707
-SUMMARY:🌘 Eclipse lunar parcial
+SUMMARY:Eclipse lunar parcial
 DESCRIPTION:Parte da Lua entra na sombra escura da Terra. Não dá para ver
   do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 15h19 (Brasí
  lia).\n\nPode ser acompanhado por transmissões ao vivo de observatórios.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 15h19. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 6 de julho\, máximo às 15h1
+ 9. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 6 de julho\, máximo às 15h1
+ 9. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2028-07-21-616@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20280721
 DTEND;VALUE=DATE:20280722
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: Austrália e Nova Zelândia. Não é visível do Bras
  il.\n\nHorário: 23h55 (Brasília).\n\nAcompanhe por transmissões ao vivo
@@ -283,22 +276,23 @@ DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: Austrália e Nova Zelândia. Não visível do 
- Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: Austrália e Nova
+  Zelândia. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: Austrália e Nova
+  Zelândia. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2028-12-31-593@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
   dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 
  13h51 (Brasília).\n\nPode ser acompanhado por transmissões ao vivo de ob
@@ -306,63 +300,63 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 13h51. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 31 de dezembro\, máximo às 13
+ h51. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 31 de dezembro\, máximo às 13
+ h51. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2029-01-14-617@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290114
 DTEND;VALUE=DATE:20290115
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 14h12 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2029-06-12-618@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290612
 DTEND;VALUE=DATE:20290613
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 01h04 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2029-06-26-594@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290626
 DTEND;VALUE=DATE:20290627
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
  ível em todo o Brasil.\n\nHorário: 00h22 (Brasília).\n\nProcure a Lua C
  heia no céu na hora do máximo. Pode ver a olho nu\, sem nenhuma proteç
@@ -370,63 +364,63 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 00h22. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Na madrugada de 26 de junho\, máx
+ imo às 00h22. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2029-07-11-619@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20290711
 DTEND;VALUE=DATE:20290712
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 12h36 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2029-12-05-620@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291205
 DTEND;VALUE=DATE:20291206
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 12h02 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2029-12-20-595@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20291220
 DTEND;VALUE=DATE:20291221
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
  ível em todo o Brasil.\n\nHorário: 19h41 (Brasília).\n\nProcure a Lua C
  heia no céu na hora do máximo. Pode ver a olho nu\, sem nenhuma proteç
@@ -434,84 +428,80 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 19h41. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 20 de dezembro\, máximo às 19
+ h41. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 20 de dezembro\, máximo às 19
+ h41. Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2030-06-01-621@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300601
 DTEND;VALUE=DATE:20300602
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: Ásia. Não é visível do Brasil.\n\nHorário: 03h27 (B
  rasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: Ásia. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Melhor visto em: Ásia. Não vis
+ ível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2030-06-15-596@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20300615
 DTEND;VALUE=DATE:20300616
-SUMMARY:🌘 Eclipse lunar parcial
+SUMMARY:Eclipse lunar parcial
 DESCRIPTION:Parte da Lua entra na sombra escura da Terra. Não dá para ver
   do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 15h33 (Brasí
  lia).\n\nPode ser acompanhado por transmissões ao vivo de observatórios.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 15h33. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 15 de junho\, máximo às 15h
+ 33. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 15 de junho\, máximo às 15h
+ 33. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2030-11-25-622@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301125
 DTEND;VALUE=DATE:20301126
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: oceano Índico. Não é visível do Brasil.\n\nHorár
  io: 03h50 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: oceano Índico. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: oceano Índico. N
+ ão visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2030-12-09-597@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20301209
 DTEND;VALUE=DATE:20301210
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Visível em todo o Brasil.\n\nHorário: 19h27 (Brasília).\n\nProcu
  re a Lua Cheia no céu na hora do máximo. Pode ver a olho nu\, sem nenhum
@@ -519,21 +509,23 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 19h27. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 9 de dezembro\, máximo às
+  19h27. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 9 de dezembro\, máximo às
+  19h27. Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2031-05-07-598@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310507
 DTEND;VALUE=DATE:20310508
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Visível em todo o Brasil.\n\nHorário: 00h50 (Brasília).\n\nProcu
  re a Lua Cheia no céu na hora do máximo. Pode ver a olho nu\, sem nenhum
@@ -541,42 +533,34 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 00h50. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Na madrugada de 7 de maio\, m
+ áximo às 00h50. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2031-05-21-623@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310521
 DTEND;VALUE=DATE:20310522
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: Ásia. Não é visível do Brasil.\n\nHorário: 04h14 (B
  rasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: Ásia. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Melhor visto em: Ásia. Não vis
+ ível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2031-06-05-599@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20310605
 DTEND;VALUE=DATE:20310606
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Não dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\
  nHorário: 08h44 (Brasília).\n\nPode ser acompanhado por transmissões ao
@@ -584,21 +568,17 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 08h44. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Na manhã de 5 de junho\, máx
+ imo às 08h44. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2031-10-30-600@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311030
 DTEND;VALUE=DATE:20311031
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Visível em todo o Brasil.\n\nHorário: 04h45 (Brasília).\n\nProcu
  re a Lua Cheia no céu na hora do máximo. Pode ver a olho nu\, sem nenhum
@@ -606,42 +586,40 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 04h45. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Na madrugada de 30 de outubro\
+ , máximo às 04h45. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2031-11-14-624@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20311114
 DTEND;VALUE=DATE:20311115
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: oceano Pacífico. Não é visível do Brasil.\n\nHor
  ário: 18h06 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: oceano Pacífico. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: oceano Pacífico.
+  Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: oceano Pacífico.
+  Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2032-04-25-601@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320425
 DTEND;VALUE=DATE:20320426
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
   dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 
  12h13 (Brasília).\n\nPode ser acompanhado por transmissões ao vivo de ob
@@ -649,21 +627,23 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 12h13. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 25 de abril\, máximo às 12h13
+ . Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 25 de abril\, máximo às 12h13
+ . Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2032-05-09-625@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20320509
 DTEND;VALUE=DATE:20320510
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: oceano Atlântico. No Brasil aparece como eclipse parcia
  l\, com até 14% do Sol coberto (Porto Alegre).\n\nHorário: 10h25 (Brasí
@@ -673,21 +653,23 @@ DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Visível no Brasil. Use proteção! Máximo por volta de 09h12.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 09h12.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 09h12.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2032-10-18-602@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321018
 DTEND;VALUE=DATE:20321019
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
   dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 
  16h02 (Brasília).\n\nPode ser acompanhado por transmissões ao vivo de ob
@@ -695,63 +677,63 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 16h02. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 18 de outubro\, máximo às 16h
+ 02. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 18 de outubro\, máximo às 16h
+ 02. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2032-11-03-626@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20321103
 DTEND;VALUE=DATE:20321104
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 02h32 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2033-03-30-627@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330330
 DTEND;VALUE=DATE:20330331
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: América do Norte. Não é visível do Brasil.\n\nHor
  ário: 15h01 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: América do Norte. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: América do Norte
+ . Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: América do Norte
+ . Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2033-04-14-603@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330414
 DTEND;VALUE=DATE:20330415
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
   dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 
  16h12 (Brasília).\n\nPode ser acompanhado por transmissões ao vivo de ob
@@ -759,21 +741,23 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 16h12. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 14 de abril\, máximo às 16h12
+ . Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 14 de abril\, máximo às 16h12
+ . Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2033-09-23-628@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20330923
 DTEND;VALUE=DATE:20330924
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. No Brasil aparece como eclipse parcial\, com até 0% do Sol coberto (P
  orto Alegre).\n\nHorário: 10h53 (Brasília).\n\nNUNCA olhe para o Sol sem
@@ -783,21 +767,23 @@ DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Visível no Brasil. Use proteção! Máximo por volta de 10h06.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar parcial — Visível no Brasil. Use proteç
+ ão! Máximo por volta de 10h06.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Visível no Brasil. Use proteç
+ ão! Máximo por volta de 10h06.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2033-10-08-604@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20331008
 DTEND;VALUE=DATE:20331009
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
   dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\nHorário: 
  07h55 (Brasília).\n\nPode ser acompanhado por transmissões ao vivo de ob
@@ -805,21 +791,17 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Não
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 07h55. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Na manhã de 8 de outubro\, máxim
+ o às 07h55. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2034-03-20-629@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340320
 DTEND;VALUE=DATE:20340321
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: África. No Brasil aparece como eclipse parcial\, com
   até 74% do Sol coberto (Recife).\n\nHorário: 07h17 (Brasília).\n\nNUNC
@@ -829,21 +811,17 @@ DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Visível no Brasil. Use proteção! Máximo por volta de 05h34.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Visível no Brasil. Use proteção
+ ! Máximo por volta de 05h34.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2034-04-03-605@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340403
 DTEND;VALUE=DATE:20340404
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Não dá para ver do Brasil (a Lua estará abaixo do horizonte).\n\
  nHorário: 16h05 (Brasília).\n\nPode ser acompanhado por transmissões ao
@@ -851,21 +829,23 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 16h05. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 3 de abril\, máximo às 16
+ h05. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Em 3 de abril\, máximo às 16
+ h05. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2034-09-12-630@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340912
 DTEND;VALUE=DATE:20340913
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: América do Sul. No Brasil aparece como eclipse anular\,
   com até 94% do Sol coberto (Porto Alegre).\n\nHorário: 13h18 (Brasília
@@ -875,42 +855,46 @@ DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Visível no Brasil. Use proteção! Máximo por volta de 14h25.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 14h25.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Visível no Brasil. Use proteçã
+ o! Máximo por volta de 14h25.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2034-09-27-606@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20340927
 DTEND;VALUE=DATE:20340928
-SUMMARY:🌘 Eclipse lunar parcial
+SUMMARY:Eclipse lunar parcial
 DESCRIPTION:Parte da Lua entra na sombra escura da Terra. Visível em todo 
  o Brasil.\n\nHorário: 23h46 (Brasília).\n\nProcure a Lua Cheia no céu n
  a hora do máximo. Pode ver a olho nu\, sem nenhuma proteção.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 23h46. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 27 de setembro\, máximo às 
+ 23h46. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 27 de setembro\, máximo às 
+ 23h46. Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2035-02-22-607@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350222
 DTEND;VALUE=DATE:20350223
-SUMMARY:🌘 Eclipse lunar penumbral
+SUMMARY:Eclipse lunar penumbral
 DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de 
  notar. Visível no Brasil em parte: Manaus\, Belém\, Brasília\, Cuiabá\
  , Curitiba\, Porto Alegre.\n\nHorário: 06h04 (Brasília).\n\nProcure a Lu
@@ -919,84 +903,86 @@ DESCRIPTION:A Lua passa só pela penumbra e escurece de leve\, difícil de
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 06h04. Visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar penumbral
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar penumbral — Na manhã de 22 de fevereiro\,
+  máximo às 06h04. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2035-03-09-631@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350309
 DTEND;VALUE=DATE:20350310
-SUMMARY:🌑 Eclipse solar anular
+SUMMARY:Eclipse solar anular
 DESCRIPTION:A Lua passa na frente do Sol\, mas sobra um anel de fogo em vol
  ta. Melhor ponto: oceano Pacífico. Não é visível do Brasil.\n\nHorári
  o: 20h04 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: oceano Pacífico. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar anular — Melhor visto em: oceano Pacífico
+ . Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar anular
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar anular — Melhor visto em: oceano Pacífico
+ . Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2035-08-18-608@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350818
 DTEND;VALUE=DATE:20350819
-SUMMARY:🌘 Eclipse lunar parcial
+SUMMARY:Eclipse lunar parcial
 DESCRIPTION:Parte da Lua entra na sombra escura da Terra. Visível em todo 
  o Brasil.\n\nHorário: 22h10 (Brasília).\n\nProcure a Lua Cheia no céu n
  a hora do máximo. Pode ver a olho nu\, sem nenhuma proteção.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 22h10. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 18 de agosto\, máximo às 22
+ h10. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar parcial — Em 18 de agosto\, máximo às 22
+ h10. Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2035-09-01-632@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20350901
 DTEND;VALUE=DATE:20350902
-SUMMARY:🌑 Eclipse solar total
+SUMMARY:Eclipse solar total
 DESCRIPTION:A Lua cobre o Sol por completo e o dia vira noite por alguns mi
  nutos. Melhor ponto: oceano Pacífico. Não é visível do Brasil.\n\nHor
  ário: 22h55 (Brasília).\n\nAcompanhe por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: oceano Pacífico. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: oceano Pacífico.
+  Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar total
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar total — Melhor visto em: oceano Pacífico.
+  Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2036-02-11-609@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360211
 DTEND;VALUE=DATE:20360212
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
  ível no Brasil em parte: Belém\, Fortaleza\, Recife\, Salvador\, Brasíl
  ia\, Vitória\, Rio de Janeiro\, São Paulo\, Curitiba.\n\nHorário: 19h11
@@ -1005,63 +991,57 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 19h11. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 11 de fevereiro\, máximo às 1
+ 9h11. Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 11 de fevereiro\, máximo às 1
+ 9h11. Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2036-02-27-633@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360227
 DTEND;VALUE=DATE:20360228
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 01h45 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2036-07-23-634@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360723
 DTEND;VALUE=DATE:20360724
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 07h30 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2036-08-06-610@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360806
 DTEND;VALUE=DATE:20360807
-SUMMARY:🌘 Eclipse lunar total
+SUMMARY:Eclipse lunar total (Lua de Sangue)
 DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
  ível em todo o Brasil.\n\nHorário: 23h51 (Brasília).\n\nProcure a Lua C
  heia no céu na hora do máximo. Pode ver a olho nu\, sem nenhuma proteç
@@ -1069,34 +1049,38 @@ DESCRIPTION:A Lua inteira entra na sombra da Terra e fica avermelhada. Vis
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Máximo às 23h51. Visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌘 Eclipse lunar total — Em 6 de agosto\, máximo às 23h51
+ . Visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse lunar total (Lua de Sangue)
-TRIGGER:-PT4H
+DESCRIPTION:🌘 Eclipse lunar total — Em 6 de agosto\, máximo às 23h51
+ . Visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eclipse-2036-08-21-635@lunario
-DTSTAMP:20261207T144247Z
+DTSTAMP:20261207T170024Z
 DTSTART;VALUE=DATE:20360821
 DTEND;VALUE=DATE:20360822
-SUMMARY:🌑 Eclipse solar parcial
+SUMMARY:Eclipse solar parcial
 DESCRIPTION:A Lua cobre só um pedaço do Sol. Melhor ponto: regiões polar
  es. Não é visível do Brasil.\n\nHorário: 14h24 (Brasília).\n\nAcompan
  he por transmissões ao vivo.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Melhor visto em: regiões polares. Não visível do Brasil.
-TRIGGER:PT8H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:-PT16H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Amanhã: Eclipse solar parcial
-TRIGGER:-PT4H
+DESCRIPTION:🌑 Eclipse solar parcial — Melhor visto em: regiões polare
+ s. Não visível do Brasil.
+TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

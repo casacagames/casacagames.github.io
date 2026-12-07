@@ -36,7 +36,7 @@ async function main() {
   const eventos = JSON.parse(fs.readFileSync(arq, 'utf8')).filter((e) => (e.alerta || []).includes(hoje));
   if (!eventos.length) { console.log(`${hoje}: nenhum evento com alerta hoje.`); return; }
   for (const e of eventos) {
-    const vespera = e.alerta.length > 1 && e.alerta[0] === hoje;
+    const vespera = e.cat === 'eclipse' && e.alerta.length > 1 && e.alerta[0] === hoje;
     const titulo = vespera ? `Amanhã: ${e.push[0]}` : e.push[0];
     await enviar(titulo, e.push[1], [{ field: 'tag', key: e.cat, relation: '=', value: '1' }], `${site}#${e.id}`);
   }
