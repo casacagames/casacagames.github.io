@@ -112,8 +112,8 @@ h1{margin:0;font:900 clamp(30px,5.4vh,52px)/1 Rubik,system-ui,sans-serif;font-si
 .tile:active{transform:translateY(4px) scale(.98)}
 .tile:focus-visible,.pause:focus-visible{outline:4px solid #ffe14d;outline-offset:4px}
 .tile{container-type:inline-size}
-.num{font:900 clamp(70px,24vh,220px)/1 Rubik,sans-serif;font-size:46cqw;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.num.c0{color:var(--ink)}.num.c1{color:var(--blue)}.num.c2{color:var(--orange)}.num.c3{color:var(--red)}
+.num{font:900 clamp(70px,24vh,220px)/1 Rubik,sans-serif;font-size:60cqw;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.num.c0{color:var(--ink)}.num.c1{color:var(--red)}.num.c2{color:var(--orange)}.num.c3{color:var(--blue)}
 .hint{margin-top:.4em;font-weight:700;font-size:clamp(11px,2vh,16px);color:#6d5a37;text-align:center;padding:0 8%}
 .brand{margin-top:.2em;font:700 clamp(10px,1.6vh,13px)/1 Rubik,sans-serif;color:#bda675}
 .pause{appearance:none;cursor:pointer;width:17%;flex:none;aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.85);
@@ -140,13 +140,14 @@ h1{margin:0;font:900 clamp(30px,5.4vh,52px)/1 Rubik,system-ui,sans-serif;font-si
 .bar{height:14px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden}
 .fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#f7e2b0,#fff);transform-origin:left;transition:transform .1s linear}
 .dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
-.dots i{width:12px;height:12px;border-radius:50%}
+.dots i{width:12px;height:12px;border-radius:50%;transition:outline-color .2s}
+.dots i.on{outline:2px solid #fff;outline-offset:2px}
 .status{text-align:center;margin-top:10px;font-weight:700;font-size:clamp(12px,2vh,16px)}
 .credit{text-align:center;margin-top:8px;font-size:clamp(10px,1.5vh,12px);opacity:.7}
 </style>
 <div class="foot">
   <div class="bar"><div class="fill" id="fill"></div></div>
-  <div class="dots"><i style="background:#16120c;outline:2px solid #fff"></i><i style="background:#e8392b"></i><i style="background:#f07a12"></i><i style="background:#3b5cff"></i></div>
+  <div class="dots" id="dots"><i class="on" style="background:#16120c"></i><i style="background:#e8392b"></i><i style="background:#f07a12"></i><i style="background:#3b5cff"></i></div>
   <div class="status" id="status">Pronto</div>
   <div class="credit">produzido por Casaca Games</div>
 </div>
@@ -208,7 +209,8 @@ tile.addEventListener('click',()=>{
   if(window.__keepAwake)window.__keepAwake();
   if(ctx&&ctx.state==='suspended')ctx.resume();
   started=true;running=true;remaining=TOTAL;lastSec=60;endAt=performance.now()+TOTAL;
-  turn++;num.className='num c'+(turn%4);
+  turn++;const k=(turn-1)%4;num.className='num c'+k;
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===k));
   hint.textContent='Toque para reiniciar';statusEl.textContent='Jogada '+turn;
   pauseBtn.disabled=false;setPauseIcon();tick();
 });
