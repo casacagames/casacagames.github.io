@@ -55,6 +55,13 @@ A agenda e a opção II (calendário) já funcionam aqui, sem mais nada.
 Depois disso, todo dia às 7h (Brasília) o GitHub confere os eventos do dia.
 Para cada evento do dia, manda o aviso só para quem escolheu aquele tipo. Eclipses avisam também na véspera.
 
+## No Android
+
+1. Abrir o site no **Chrome** → menu **⋮** → **Instalar app** (ou **Adicionar à tela inicial**) → **Instalar**.
+2. Abrir o Lunário pelo ícone → **Ativar alertas** → Permitir.
+
+No Android o aviso funciona até sem instalar, mas instalado fica melhor.
+
 ## No iPhone (iOS 16.4 ou mais novo)
 
 1. Abrir o site no **Safari** → Compartilhar → **Adicionar à Tela de Início**.

@@ -159,6 +159,46 @@
     .cal-links a span{margin-left:auto;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--suave);letter-spacing:0}
   </style>
   <h2 id="alertas">Alertas no celular</h2>
+  <style>
+    .instalar details{border-top:1px solid var(--ouro-claro);padding:6px 2px}
+    .instalar details:first-of-type{border-top:0}
+    .instalar summary{list-style:none;cursor:pointer;font-family:Cinzel,serif;color:var(--ouro);font-size:15px;letter-spacing:.06em;min-height:44px;display:flex;align-items:center}
+    .instalar summary::-webkit-details-marker{display:none}
+    .instalar summary::after{content:"+";margin-left:auto;font-size:22px}
+    .instalar details[open] summary::after{content:"–"}
+    .instalar ol{padding-left:24px;margin:4px 0 8px}
+    .instalar li{margin:3px 0;font-size:17px}
+    .instalar .dica{font-size:15.5px;color:var(--suave);font-style:italic}
+  </style>
+  <section class="carta opcao instalar" id="instalar">
+    <div class="numeral">✦</div>
+    <h3>Instale o app no celular</h3>
+    <p class="sub">fica com ícone na tela, abre mais rápido e funciona sem internet</p>
+    <details id="inst-android">
+      <summary>No Android</summary>
+      <ol>
+        <li>Abra este site no <b>Google Chrome</b>.</li>
+        <li>Toque no menu <b>⋮</b> (três pontinhos, no canto de cima à direita).</li>
+        <li>Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</li>
+        <li>Confirme em <b>Instalar</b>.</li>
+        <li>O Lunário aparece junto dos seus apps. Abra por ele.</li>
+      </ol>
+      <p class="dica">Às vezes o próprio Chrome mostra uma faixa “Instalar Lunário”, ou aparece o botão “Instalar o app” logo abaixo: é só tocar. No Samsung Internet: menu ☰ › Adicionar página a › Tela inicial.</p>
+    </details>
+    <details id="inst-ios">
+      <summary>No iPhone (iOS 16.4 ou mais novo)</summary>
+      <ol>
+        <li>Abra este site no <b>Safari</b>.</li>
+        <li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
+        <li>Role e escolha <b>Adicionar à Tela de Início</b>.</li>
+        <li>Toque em <b>Adicionar</b>, no canto de cima.</li>
+        <li>Abra o Lunário pelo ícone novo na tela.</li>
+      </ol>
+      <p class="dica">No iPhone, as notificações só funcionam com o app instalado assim e aberto pelo ícone.</p>
+    </details>
+    <div class="botoes"><button class="btn oculto" id="btn-instalar">Instalar o app</button></div>
+  </section>
+
   <section class="carta opcao">
     <div class="numeral">✦</div>
     <h3>O que você quer receber?</h3>
@@ -172,17 +212,7 @@
     <h3>Notificação do app</h3>
     <p class="sub">um aviso às 7h no dia do evento (e na véspera dos eclipses)</p>
     <p class="estado" id="push-estado">Verificando…</p>
-    <div id="push-instalar" class="oculto">
-      <p>No iPhone, o aviso só funciona com o app instalado:</p>
-      <ol>
-        <li>Abra este site no <b>Safari</b>.</li>
-        <li>Toque em <b>Compartilhar</b> (o quadrado com a seta).</li>
-        <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
-        <li>Abra o Lunário pelo ícone novo e volte aqui.</li>
-      </ol>
-    </div>
     <div class="botoes">
-      <button class="btn oculto" id="btn-instalar">Instalar o app</button>
       <button class="btn" id="btn-push" disabled>Ativar alertas</button>
       <button class="btn linha oculto" id="btn-teste">Ver como fica o aviso</button>
     </div>
@@ -509,7 +539,12 @@
     else { estado('Alertas desativados neste aparelho.'); $btn.textContent = 'Ativar alertas'; $btn.classList.remove('linha'); $teste.classList.add('oculto'); }
     $btn.disabled = false;
   }
-  if (iOS && !instalado) { estado('Primeiro, instale o app na tela de início.'); document.getElementById('push-instalar').classList.remove('oculto'); }
+  // abre o passo a passo do aparelho da pessoa (e esconde o quadro se já estiver instalado)
+  const android = /Android/i.test(ua);
+  if (instalado) document.getElementById('instalar').classList.add('oculto');
+  else if (iOS) document.getElementById('inst-ios').open = true;
+  else if (android) document.getElementById('inst-android').open = true;
+  if (iOS && !instalado) { estado('Primeiro, instale o app na tela de início (passo a passo no quadro acima).'); }
   else if (!temPush) estado('Este navegador não aceita notificações. Use a opção II, do calendário.');
   else if (!CFG.onesignalAppId) estado('Os alertas por notificação ainda estão sendo configurados. Enquanto isso, use a opção II.');
   else {
