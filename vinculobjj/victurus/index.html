@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);over
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.pg{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ink);padding:14px;margin:4px 0}.pgh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}.pgh b{flex:1 1 240px}.pgtxt{white-space:pre-wrap;font:14px/1.45 var(--fb);margin:0 0 12px;padding:12px;background:var(--bg);border:1px dashed var(--ln);max-height:360px;overflow:auto}</style>
 </head>
 <body>
 <style>
@@ -302,7 +302,7 @@ let sess=null;try{sess=sessionStorage.getItem("victurus-sess3")}catch(e){}
 const setSess=id=>{sess=id;try{id?sessionStorage.setItem("victurus-sess3",id):sessionStorage.removeItem("victurus-sess3")}catch(e){}};
 
 /* ---------- consultas ---------- */
-let perfilId=null,V={n:"home"},tab="hoje",q="",fT="todos",chDate=HOJE,chHora=null,chSel=null,gradId=null,loginErr="",F=null,creds=null;
+let perfilId=null,V={n:"home"},tab="hoje",q="",fT="todos",chDate=HOJE,chHora=null,chSel=null,gradId=null,pgId=null,pgFaixa=null,loginErr="",F=null,creds=null;
 const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2800)};
 const U=id=>S.units.find(u=>u.id===id);
 const me=()=>S.users.find(u=>u.id===sess)||null;
@@ -531,6 +531,28 @@ function msgCobranca(u,a){
   return menor(u,a)?contato(a.respTel,txt,"responsável"):contato(a.tel,txt,"aluno");
 }
 
+// Pedido de dados para troca de faixa (diploma, tamanho e bordado)
+const TAM_AD=[["até 65 cm","A0"],["66 a 80 cm","A1"],["81 a 90 cm","A2"],["91 a 100 cm","A3"],["101 a 110 cm","A4"],["acima de 110 cm","A5"]];
+const TAM_KD=[["até 55 cm","M1"],["56 a 62 cm","M2"],["63 a 68 cm","M3"],["69 a 75 cm","M4"],["acima de 75 cm","A0"]];
+const TAM_JV=[["até 62 cm","M2"],["63 a 68 cm","M3"],["69 a 75 cm","M4"],["76 a 80 cm","A1"],["81 a 90 cm","A2"],["91 a 100 cm","A3"],["acima de 100 cm","A4"]];
+const TAMS=["M1","M2","M3","M4","A0","A1","A2","A3","A4","A5"];
+function proxFaixa(u,a){const l=beltsOf(u,a.turma),i=l.indexOf(a.faixa);return i>=0&&i<l.length-1?l[i+1]:null}
+function textoGrad(u,a,fx){
+  const tab=({kids:TAM_KD,juvenil:TAM_JV}[catOf(u,a)]||TAM_AD).map(([c,t])=>`• ${c}: *${t}*`).join("\n");
+  const nomeDip=a.nomeDip||a.nome,dados=`*Nome completo* (vai no diploma): ${nomeDip}\n*Faixa:* ${fx}\n*Tamanho da faixa:* ${a.tamFaixa||""}\n*Apelido para bordar na faixa:* ${a.apelidoFaixa||""}`;
+  const guia=`*Como achar o tamanho da faixa:* passe a fita métrica em volta da cintura, na altura do umbigo, e veja a medida:\n${tab}\nSe ficar entre dois tamanhos, escolha o maior. Na dúvida, use o mesmo tamanho do kimono.`;
+  const pede=`Para encomendar a faixa e preparar o diploma, responda esta mensagem completando os dados abaixo. Confira se o nome está certo. O apelido da faixa pode ser diferente do apelido do site.`;
+  if(menor(u,a))return `*Graduação · Victurus ${u.nome}*\n\nOlá, ${a.respNome?a.respNome.split(" ")[0]:"tudo bem"}! ${nome1(a)} vai receber a faixa *${fx}*. Parabéns pela dedicação!\n\n${pede}\n\n${dados}\n\n${guia}`;
+  return `*Graduação · Victurus ${u.nome}*\n\nParabéns, ${nome1(a)}! Você vai receber a faixa *${fx}*.\n\n${pede}\n\n${dados}\n\n${guia}`;
+}
+function painelGrad(u,a){
+  const fx=pgFaixa&&beltsOf(u,a.turma).includes(pgFaixa)?pgFaixa:(proxFaixa(u,a)||a.faixa),txt=textoGrad(u,a,fx);
+  const btn=menor(u,a)?contato(a.respTel,txt,"responsável"):contato(a.tel,txt,"aluno");
+  return `<tr class="pgrow"><td colspan="4" style="grid-column:1/-1"><div class="pg"><div class="pgh"><b>Dados para a faixa ${esc(fx)} · ${esc(a.nome)}</b><div class="fld"><label for="gPF">Nova faixa</label><select id="gPF">${beltsOf(u,a.turma).map(f=>`<option ${f===fx?"selected":""}>${f}</option>`).join("")}</select></div></div>
+  <pre class="pgtxt">${esc(txt)}</pre><div class="bar" style="justify-content:flex-start;gap:8px" data-pgsend="${a.id}" data-pgfx="${esc(fx)}">${btn}<button class="btn sm" type="button" data-pgx="1">Fechar</button></div>
+  ${a.pedGrad?`<p class="note" style="margin:8px 0 0">Pedido enviado em ${br(a.pedGrad.data)} para a faixa ${esc(a.pedGrad.faixa)}.</p>`:""}</div></td></tr>`;
+}
+
 function tHoje(u,m){
   const at=ativos(u);
   const resg=at.map(a=>({a,n:faltasSeguidas(u,a)})).filter(x=>x.n>=2).sort((x,y)=>y.n-x.n);
@@ -570,9 +592,13 @@ function perfil(u,m,a){
       <div class="fld"><label for="pTel">Telefone do aluno (opcional)</label><input id="pTel" type="tel" value="${esc(a.tel)}"></div>
       ${menor(u,a)?`<div class="fld"><label for="pRN">Responsável</label><input id="pRN" value="${esc(a.respNome)}"></div><div class="fld"><label for="pRT">Telefone do responsável</label><input id="pRT" type="tel" value="${esc(a.respTel)}"></div>`:""}
       <div class="fld"><label for="pApel">Apelido no site</label><input id="pApel" value="${esc(a.apelido)}" maxlength="24"></div></div>
+      <span class="lbl" style="margin-top:6px">Faixa e diploma</span><div class="cols">
+      <div class="fld"><label for="pNDip">Nome completo no diploma</label><input id="pNDip" value="${esc(a.nomeDip||a.nome)}" maxlength="80"></div>
+      <div class="fld"><label for="pApF">Apelido bordado na faixa</label><input id="pApF" value="${esc(a.apelidoFaixa||"")}" maxlength="24" placeholder="Pode ser diferente do site"></div>
+      <div class="fld"><label for="pTamF">Tamanho da faixa</label><select id="pTamF"><option value="">—</option>${TAMS.map(t=>`<option ${a.tamFaixa===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
       <label class="okf"><input type="checkbox" id="pSite" ${a.site!==false?"checked":""}> Apelido e faixa aparecem na página pública${menor(u,a)?" (autorizado pelo responsável no termo de matrícula)":""}</label>
       <label class="okf"><input type="checkbox" id="pFotoPub" ${a.fotoPub?"checked":""} ${a.foto?"":"disabled"}> A foto também aparece na página pública${menor(u,a)?" (só com autorização do responsável)":""}${a.foto?"":" · adicione uma foto primeiro"}</label>
-      <button class="btn pri" type="submit" style="justify-self:start">Salvar contatos</button></form>
+      <button class="btn pri" type="submit" style="justify-self:start">Salvar perfil</button></form>
     ${fin(m)?`<div class="card pad"><span class="lbl">Financeiro</span><p style="margin:6px 0 0">${brl(T(u,a.turma).preco)} · plano ${a.plano} · vence dia ${a.venc}</p><p style="margin:6px 0 0">${situacao(a)}</p><p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px">${devidos(a).length?msgCobranca(u,a):""}${botaoPag(a)}</p></div>`:""}
   </div></div>`;
 }
@@ -609,7 +635,7 @@ function tGrad(u){
   return `<p class="note" style="margin:0 0 12px">Estimativa de aulas por grau, para o aluno acompanhar (não é regra): Kids ${M.kids} · Juvenil ${M.juvenil} · Adulto: branca ${M.branca}, azul ${M.azul}, roxa ${M.roxa}, marrom ${M.marrom}. Contadas pela chamada desde a última graduação.</p>
   <div class="card"><table class="cmp"><thead><tr><th>Aluno</th><th>Faixa</th><th>Presença</th><th></th></tr></thead><tbody>
   ${list.map(({a,n,t})=>a.id===gradId?`<tr><td colspan="4" style="grid-column:1/-1"><form id="fGrad" data-id="${a.id}" class="form" style="border:0;padding:4px 0"><b style="align-self:center">${esc(a.nome)}</b><div class="fld"><label for="gF">Faixa</label><select id="gF">${beltsOf(u,a.turma).map(f=>`<option ${f===a.faixa?"selected":""}>${f}</option>`).join("")}</select></div><div class="fld"><label for="gG">Grau</label><select id="gG">${[0,1,2,3,4].map(g=>`<option value="${g}" ${g===Math.min(4,a.grau+1)?"selected":""}>${g}</option>`).join("")}</select></div><div class="fld"><label for="gD">Data</label><input id="gD" type="date" value="${HOJE}" max="${HOJE}"></div><button class="btn pri" type="submit">Registrar</button><button class="btn" type="button" data-gx="1">Cancelar</button></form></td></tr>`
-  :`<tr><td>${nomeLink(a)}</td><td class="sub">${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""} · desde ${br(a.grauDesde)}</td><td class="sub num">${t?`<span class="meter"><i style="width:${Math.min(100,n/t*100)}%"></i></span> ${n} de ${t} aulas`:`${n} aulas desde então`}</td><td class="act r"><button class="btn sm" type="button" data-grad="${a.id}">Graduar</button></td></tr>`).join("")}</tbody></table></div>`;
+  :`<tr><td>${nomeLink(a)}</td><td class="sub">${belt(a.faixa)} ${a.faixa}${a.grau?" · "+a.grau+"º grau":""} · desde ${br(a.grauDesde)}</td><td class="sub num">${t?`<span class="meter"><i style="width:${Math.min(100,n/t*100)}%"></i></span> ${n} de ${t} aulas`:`${n} aulas desde então`}</td><td class="act r"><div class="actw"><button class="btn sm" type="button" data-pg="${a.id}">Pedir dados da faixa</button><button class="btn sm" type="button" data-grad="${a.id}">Graduar</button></div></td></tr>${a.id===pgId?painelGrad(u,a):""}`).join("")}</tbody></table></div>`;
 }
 function tFin(u){
   const at=ativos(u).sort((x,y)=>atraso(y)-atraso(x)||(!!x.pagos[MES]-!!y.pagos[MES])||x.nome.localeCompare(y.nome,"pt-BR"));
@@ -642,6 +668,7 @@ function render(){
 function entrar(x){setSess(x.id);loginErr="";tab="hoje";go(x.papel==="controlador"?{n:"painel"}:{n:"gestao",u:x.unit})}
 function copiar(txt){const done=()=>toast("Mensagem copiada. Cole no WhatsApp do aluno.");try{navigator.clipboard.writeText(txt).then(done,()=>toast(txt))}catch(e){toast(txt)}}
 document.body.addEventListener("click",e=>{
+  const w=e.target.closest("[data-pgsend]");if(w&&e.target.closest("a.wa,[data-copy]")){const m0=me(),u0=m0&&m0.unit?U(m0.unit):null,al=u0&&u0.alunos.find(x=>x.id===w.dataset.pgsend);if(al){al.pedGrad={faixa:w.dataset.pgfx,data:HOJE};save();setTimeout(render,600)}}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset,m=me(),u=m&&m.unit?U(m.unit):null;
   if(b.id==="brand")return go({n:"home"});
   if(b.id==="reset"){S=exemplo();save();setSess(null);go({n:"home"});return toast("Exemplo restaurado")}
@@ -668,7 +695,7 @@ document.body.addEventListener("click",e=>{
     if(b.id==="enviarForm")return enviarForm();
   }
   if(d.toggle){const x=U(d.toggle);x.status=x.status==="ativa"?"bloqueada":"ativa";save();render();return toast(x.status==="ativa"?x.nome+" liberada":x.nome+" bloqueada: a equipe perdeu o acesso")}
-  if(d.tab){tab=d.tab;gradId=null;perfilId=null;return render()}
+  if(d.tab){tab=d.tab;gradId=null;pgId=null;perfilId=null;return render()}
   if(d.perfil){perfilId=d.perfil;render();return window.scrollTo(0,0)}
   if(d.voltar){perfilId=null;return render()}
   if(d.ft){fT=d.ft;return render()}
@@ -679,7 +706,9 @@ document.body.addEventListener("click",e=>{
   if(d.hora){chHora=d.hora;chSel=null;return render()}
   if(d.ch){chSel.has(d.ch)?chSel.delete(d.ch):chSel.add(d.ch);return render()}
   if(b.id==="saveCh"){const key=chDate+"_"+chHora,cur=sessoesDoDia(u,chDate).find(s=>s.hora===chHora);u.sessoes=u.sessoes.filter(s=>s.id!==key);if(chSel.size)u.sessoes.push({id:key,data:chDate,hora:chHora,turmas:cur.turmas,presentes:[...chSel]});save();render();return toast("Chamada salva: "+chSel.size+" presentes")}
-  if(d.grad){gradId=d.grad;if(d.tabgo){tab="grad";perfilId=null}return render()}
+  if(d.pg){pgId=pgId===d.pg?null:d.pg;pgFaixa=null;gradId=null;return render()}
+  if(d.pgx){pgId=null;return render()}
+  if(d.grad){gradId=d.grad;pgId=null;if(d.tabgo){tab="grad";perfilId=null}return render()}
   if(d.rmfoto){A(d.rmfoto).foto="";A(d.rmfoto).fotoPub=false;save();render();return toast("Foto removida")}
   if(d.gx){gradId=null;return render()}
   if(d.rmslot!==undefined&&adm(m)){u.grade.splice(+d.rmslot,1);save();return render()}
@@ -694,6 +723,7 @@ document.body.addEventListener("input",e=>{
 });
 document.body.addEventListener("change",e=>{
   const t=e.target,d=t.dataset,m=me(),u=m&&m.unit?U(m.unit):null;
+  if(t.id==="gPF"){pgFaixa=t.value;return render()}
   if(V.n==="form"&&F){
     if(d.tchk){F.turmas[d.tchk].on=t.checked;const on=TPAD.filter(x=>F.turmas[x[0]].on).map(x=>x[0]);F.grade.forEach(g=>{if(!on.includes(g.turma))g.turma=on[0]||""});return render()}
     if(d.achk){F.ativ[d.achk].on=t.checked;return render()}
@@ -723,7 +753,7 @@ document.body.addEventListener("submit",e=>{
     u.alunos.push({id:uid("a"),site:$("aSite").checked,tel:tl,respNome:ad?"":rn,respTel:ad?"":rt,foto:"",hist:[{faixa:$("aFaixa").value,grau:0,data:HOJE}],nome:nm,apelido:$("aApel").value.trim(),turma:tu,faixa:$("aFaixa").value,grau:0,grauDesde:HOJE,inicio:HOJE,plano:$("aPlano")?.value||"mensal",venc:+($("aVenc")?.value||10),pagos:{},indicadoPor:$("aInd").value.trim(),ativo:true});save();render();return toast(nm+" cadastrado")}
   if(f.id==="fPerfil"){const a=u.alunos.find(x=>x.id===f.dataset.id),tl=$("pTel").value.trim();if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno, com DDD");
     if(menor(u,a)){const rt=$("pRT").value.trim();if(digits(rt).length<12)return toast("Informe o telefone do responsável, com DDD");a.respNome=$("pRN").value.trim();a.respTel=rt}
-    a.tel=tl;a.site=$("pSite").checked;a.fotoPub=!!a.foto&&$("pFotoPub").checked&&a.site;a.apelido=$("pApel").value.trim();save();render();return toast("Perfil atualizado")}
+    a.tel=tl;a.site=$("pSite").checked;a.fotoPub=!!a.foto&&$("pFotoPub").checked&&a.site;a.apelido=$("pApel").value.trim();const nd=$("pNDip").value.trim();a.nomeDip=nd&&nd!==a.nome?nd:"";a.apelidoFaixa=$("pApF").value.trim();a.tamFaixa=$("pTamF").value;save();render();return toast("Perfil atualizado")}
   if(f.id==="fGrad"){const a=u.alunos.find(x=>x.id===f.dataset.id);a.faixa=$("gF").value;a.grau=+$("gG").value;a.grauDesde=$("gD").value||HOJE;(a.hist=a.hist||[]).push({faixa:a.faixa,grau:a.grau,data:a.grauDesde});gradId=null;save();render();return toast(nome1(a)+" graduado: "+a.faixa+(a.grau?" "+a.grau+"º grau":""))}
   if(f.id==="fSlot"&&adm(m)){const g=[$("sDia").value,$("sHora").value,$("sTurma").value,$("sNome").value.trim()];u.grade.push(g);save();render();return toast("Treino adicionado")}
   if(f.id==="fEq"&&adm(m)){if($("ePapel").value==="gestor"&&m.papel!=="dono")return toast("Só o responsável cria acessos de gestão");const em=$("eEmail").value.trim().toLowerCase(),nm=$("eNome").value.trim();if(!emailOk(em)||!nm)return;if(S.users.some(y=>y.email===em))return toast("Esse e-mail já tem acesso");const pw=tempPass();S.users.push({id:uid("p"),email:em,nome:nm,papel:$("ePapel").value,unit:u.id,senha:pw,trocar:true});save();render();return toast("Acesso criado. Senha provisória enviada: "+pw)}
