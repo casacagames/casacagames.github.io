@@ -3,7 +3,7 @@ try {
   importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
 } catch (e) { /* sem internet na primeira instalação: o push volta a funcionar depois */ }
 
-const CACHE = 'lunario-v8';
+const CACHE = 'lunario-v9';
 const ARQUIVOS = [
   './', './index.html', './astronomy.min.js', './moon.js', './config.js', './manifest.webmanifest',
   './img/fundo.jpg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
