@@ -41,7 +41,7 @@ h1 small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-s
 .foot{margin:28px 0 0;text-align:center;font-size:12px;color:var(--mute)}
 .foot a{color:inherit}
 </style>
-<div class="beta">⚠️ VERSÃO DE TESTE 0.1 · pode ter erros</div>
+<div class="beta">⚠️ VERSÃO DE TESTE 0.2 · pode ter erros</div>
 <div class="app">
 <div class="top">
   <div class="bar">
@@ -129,7 +129,7 @@ h1 small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-s
 .reset{margin-top:26px;width:100%}
 </style>
 <section id="book" style="display:none"></section>
-<p class="foot">Produzido por Casaca Games · versão de teste 0.1<br>Achou um erro ou tem ideia? <a href="mailto:casaca.games@gmail.com">casaca.games@gmail.com</a><br>Seu progresso fica salvo só neste aparelho.</p>
+<p class="foot">Produzido por Casaca Games · versão de teste 0.2<br>Achou um erro ou tem ideia? <a href="mailto:casaca.games@gmail.com">casaca.games@gmail.com</a><br>Seu progresso fica salvo só neste aparelho.</p>
 </div>
 
 <style>
@@ -670,7 +670,43 @@ patrimonio|Patrimônio Cultural|🏛️|in|6|Memória que merece cuidado.
 saberes|Saberes Tradicionais|🧶|sa|6|Conhecimento passado de geração em geração.
 antropologia|Antropologia|🔎|sa|6|Estudar o humano em suas culturas.
 astronomia_cultural|Astronomia Cultural|🔭|sa|6|Os céus de cada povo.
-educacao_indigena|Educação Indígena|🪶|in|6|Ensino com língua e saberes próprios.`;
+educacao_indigena|Educação Indígena|🪶|in|6|Ensino com língua e saberes próprios.
+cremacao|Cremação|🌫️|cr|1|Fogo que transforma o corpo em cinzas e fumaça.
+velorio|Velório|🕯️|cr|1|Gente reunida em volta de quem partiu.
+nascimento|Nascimento|👶|cr|1|Chega mais uma pessoa ao grupo.
+urna|Urna Funerária|🏺|te|2|Cinzas guardadas em cerâmica.
+cemiterio|Cemitério|🪦|in|2|Lugar dos que partiram.
+tumulo|Túmulo|⚰️|ar|2|Pedra para lembrar.
+cerimonia_casamento|Cerimônia de Casamento|💒|cr|2|Duas famílias, uma festa.
+aniversario|Aniversário|🎂|ar|2|Comemorar mais uma volta ao Sol.
+ganges|Rio Ganges|💦|na|3|Rio sagrado do hinduísmo.
+ritual_ganges|Cremação no Ganges|🪷|cr|3|Cinzas devolvidas ao rio nas escadarias de Varanasi.
+ganga_aarti|Ganga Aarti|🪔|cr|3|Lamparinas flutuando ao entardecer.
+peregrinacao|Peregrinação|🚶‍♂️|cr|3|Caminhar até um lugar sagrado.
+kumbh_mela|Kumbh Mela|🧎|cr|3|Uma das maiores peregrinações do mundo.
+elegia|Elegia|🥀|ar|3|Poesia de despedida.
+torre_silencio|Torre do Silêncio|🦅|cr|3|Ritual zoroastrista que devolve o corpo à natureza.
+kuarup|Kuarup|🪵|cr|3|Ritual funerário dos povos do Alto Xingu.
+batismo|Batismo|💧|cr|3|Água como renascimento.
+natal|Natal|🎄|cr|3|Festa de inverno que ganhou novos sentidos.
+pascoa|Páscoa|🐣|cr|3|Festa ligada à primavera e à Lua.
+diwali|Diwali|🪔|cr|3|Festival das luzes.
+ano_novo_chines|Ano Novo Chinês|🧧|ar|3|Dragões, lanternas e família reunida.
+rede_dormir|Rede de Dormir|🛌|te|3|Descanso suspenso, herança indígena.
+oca|Oca|🛖|in|3|Casa coletiva de muitos povos indígenas.
+funeral_viking|Funeral Viking|🛶|cr|4|Barco em chamas para a última viagem.
+dia_mortos|Dia dos Mortos|💀|cr|4|Festa que acolhe quem partiu, no México.
+funeral_celeste|Funeral Celeste|☁️|cr|4|Ritual tibetano que devolve o corpo à natureza.
+hajj|Hajj|🕌|cr|4|Peregrinação a Meca.
+caminho_santiago|Caminho de Santiago|🐚|cr|4|Milhares de caminhantes rumo à Galícia.
+ramada|Ramadã|🌙|cr|4|Mês de jejum guiado pela Lua.
+inti_raymi|Inti Raymi|☀️|cr|4|Festa do Sol dos Incas.
+festa_junina|Festa Junina|🪅|ar|5|Fogueira, milho e quadrilha.
+bumba_meu_boi|Bumba Meu Boi|🐂|ar|5|Auto popular do Maranhão.
+congado|Congado|👑|ar|5|Reinados e cantos de matriz africana.
+congo_es|Congo Capixaba|🥁|ar|5|Tambores, casacas e cantos do Espírito Santo.
+festa_iemanja|Festa de Iemanjá|🌊|cr|5|Flores e presentes para a rainha do mar.
+funeral_jazz|Funeral de Jazz|🎺|ar|6|Marcha triste na ida, festa na volta, em New Orleans.`;
 
 const RECIPES=`chuva=terra+ceu
 rio=chuva+terra
@@ -1248,7 +1284,43 @@ zen=budismo+taoismo
 sufismo=islamismo+musica
 cristianismo=judaismo+estrada
 imperio=hierarquia+exercito
-moeda=ouro+mercado`;
+moeda=ouro+mercado
+cremacao=enterro+fogo
+velorio=enterro+fogueira
+nascimento=gente+parentesco
+urna=ceramica+cremacao
+cemiterio=enterro+aldeia
+tumulo=enterro+pedra
+cerimonia_casamento=casamento+ritual
+aniversario=calendario+festa
+ganges=rio+hinduismo
+ritual_ganges=ganges+cremacao
+ganga_aarti=ganges+fogo
+peregrinacao=trilha+ritual
+kumbh_mela=ganges+peregrinacao
+elegia=enterro+poesia
+torre_silencio=zoroastrismo+enterro
+kuarup=povo_floresta+enterro
+batismo=cristianismo+rio
+natal=cristianismo+solsticio
+pascoa=cristianismo+calendario_lunar
+diwali=hinduismo+festa
+ano_novo_chines=chineses+festa
+rede_dormir=tecelagem+tupi
+oca=tupi+abrigo
+funeral_viking=drakkar+cremacao
+dia_mortos=ancestrais+festa
+funeral_celeste=tibetano+enterro
+hajj=islamismo+peregrinacao
+caminho_santiago=cristianismo+peregrinacao
+ramada=islamismo+calendario_lunar
+inti_raymi=incas+solsticio
+festa_junina=festa+solsticio
+bumba_meu_boi=gado+festa
+congado=diaspora+festa
+congo_es=congado+tambor
+festa_iemanja=orixas+mar
+funeral_jazz=jazz+enterro`;
 const MEDIATORS=['trilha','canoa','escambo','casamento','conflito','migracao','estrada','caravana','rota_seda','navio','missao','colonizacao','resistencia','diplomacia'];
 const STARTERS=['gente','fogo','terra','ceu'];
 /*ENDDATA*/

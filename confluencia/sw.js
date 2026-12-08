@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho para abrir até sem internet
-const CACHE = 'confluencia-v0-1';
+const CACHE = 'confluencia-v0-2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/confluencia-192.png', './icons/confluencia-512.png', './icons/confluencia-maskable-512.png', './icons/confluencia-apple-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
