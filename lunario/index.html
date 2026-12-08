@@ -355,7 +355,18 @@
     if (window.Astronomy) { f = Astronomy.Illumination('Moon', agora).phase_fraction; crescendo = Astronomy.MoonPhase(agora) < 180; }
     document.getElementById('hoje-lua').innerHTML = luaSVG(f, crescendo, true);
     document.getElementById('hoje-numeral').textContent = romano(info.idade + 1);
-    document.getElementById('hoje-nome').textContent = info.nome;
+    // nome da fase: muda exatamente no instante da fase principal (Nova, Crescente, Cheia, Minguante)
+    let nome = info.nome, proximaTroca = null;
+    if (window.Astronomy) {
+      let q = Astronomy.SearchMoonQuarter(new Date(+agora - 9 * 864e5)), ultima = q;
+      while (q.time.date <= agora) { ultima = q; q = Astronomy.NextMoonQuarter(q); }
+      nome = ['Lua Nova', 'Lua Crescente', 'Lua Cheia', 'Lua Minguante'][ultima.quarter];
+      proximaTroca = q.time.date;
+    }
+    document.getElementById('hoje-nome').textContent = nome;
+    // redesenha no minuto exato da próxima fase
+    clearTimeout(window.__trocaFase);
+    if (proximaTroca && proximaTroca - agora < 2 ** 31 - 1) window.__trocaFase = setTimeout(desenharHoje, proximaTroca - agora + 1000);
     document.getElementById('hoje-ilum').textContent = (f < 0.1 || f > 0.9 ? (f * 100).toFixed(1).replace('.', ',') : Math.round(f * 100)) + '%';
     document.getElementById('hoje-idade').textContent = info.idade.toFixed(1).replace('.', ',');
     let prox = Lua.phasesBetween(agora, new Date(+agora + 40 * 864e5)).slice(0, 4);
