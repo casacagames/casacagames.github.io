@@ -1,0 +1,17 @@
+{
+  "name": "Confluência (teste)",
+  "short_name": "Confluência",
+  "description": "Combine povos, técnicas e crenças ao longo da história do mundo. Versão de teste.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
+  "icons": [
+    {"src": "icons/confluencia-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/confluencia-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/confluencia-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

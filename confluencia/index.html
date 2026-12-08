@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confluência (teste)</title>
+<meta name="description" content="Confluência: jogo de combinar povos, técnicas e crenças ao longo da história do mundo. Versão de teste.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="icons/confluencia-192.png">
+<link rel="apple-touch-icon" href="icons/confluencia-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Confluência">
+<style>
+:root{--cream:#f6f1e7;--ink:#3b3330;--mute:#8a7f76;--card:#fffdf8;--line:#e3dacb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.c-ba{--bg:#f1d3c6;--bd:#cf9078}.c-na{--bg:#d2e2e8;--bd:#86aab8}.c-po{--bg:#f7dcc0;--bd:#d9a06a}
+.c-te{--bg:#f0e2b5;--bd:#c9a94e}.c-cr{--bg:#e3d7ee;--bd:#a58cc2}.c-ar{--bg:#f2cfd0;--bd:#cc8a8e}
+.c-sa{--bg:#cfe8e0;--bd:#7db3a3}.c-in{--bg:#dcdde0;--bd:#8f959e}.c-al{--bg:#dbe6bf;--bd:#98aa5e}.c-co{--bg:#e9e0c6;--bd:#b3a06a}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:560px;margin:0 auto;padding:0 14px 40px}
+.top{position:sticky;top:26px;z-index:5;background:var(--cream);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px}
+h1{margin:0;font-size:20px;letter-spacing:.2px;flex:1}
+h1 small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:0}
+.count{font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tab{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px;font-weight:600;font-size:14px}
+.tab.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+</style>
+<style>
+.beta{position:sticky;top:0;z-index:7;height:26px;line-height:26px;background:#ffcf3a;color:#3b2a00;font-size:12px;font-weight:800;text-align:center;letter-spacing:.3px;border-bottom:2px solid #3b2a00}
+.foot{margin:28px 0 0;text-align:center;font-size:12px;color:var(--mute)}
+.foot a{color:inherit}
+</style>
+<div class="beta">⚠️ VERSÃO DE TESTE 0.1 · pode ter erros</div>
+<div class="app">
+<div class="top">
+  <div class="bar">
+    <h1>Confluência<small id="sub">protótipo</small></h1>
+    <div class="count" id="count">0/0</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tabPlay">Mesa</button>
+    <button class="tab" id="tabBook">Livro</button>
+  </div>
+</div>
+
+<style>
+.mesa{margin:14px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.slots{display:flex;align-items:center;justify-content:center;gap:8px}
+.op{font-weight:700;color:var(--mute);font-size:20px}
+.slot{width:84px;height:92px;border-radius:18px;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;padding:4px;transition:transform .15s}
+.slot.fill{border-style:solid;border-color:var(--bd);background:var(--bg)}
+.slot.med{width:84px}
+.slot .e{font-size:32px;line-height:1}
+.slot .n{font-size:11px;font-weight:700;text-align:center;line-height:1.1}
+.slot .ph{font-size:11px;color:var(--mute);text-align:center}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.contacts{margin-top:12px;display:none}
+.contacts.on{display:block}
+.contacts p{margin:0 0 8px;font-size:13px;font-weight:600;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:2px solid var(--bd);background:var(--bg);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.empty{font-size:12px;color:var(--mute);text-align:center}
+.mesa-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:12px;padding:7px 14px;font-size:13px;font-weight:600}
+</style>
+<section id="play">
+  <div class="mesa">
+    <div class="slots">
+      <button class="slot" id="sA"></button><span class="op">+</span>
+      <button class="slot" id="sB"></button>
+      <span class="op" id="opM" style="display:none">+</span>
+      <button class="slot med" id="sM" style="display:none"></button>
+    </div>
+    <div class="contacts" id="contacts">
+      <p>Dois povos se encontram. Como?</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="mesa-actions">
+      <button class="ghost" id="btnClear">Limpar</button>
+      <button class="ghost" id="btnHint">💡 Dica</button>
+    </div>
+  </div>
+  <div class="hint" id="hintBox" style="display:none"></div>
+</section>
+
+<style>
+.hint{margin:8px 0;background:#fff6d8;border:1px solid #e6d28a;border-radius:14px;padding:10px 12px;font-size:13px}
+.q{width:100%;margin-top:10px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;color:var(--ink)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.f{flex:0 0 auto;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.f.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:4px}
+.tile{position:relative;border:2px solid var(--bd);background:var(--bg);border-radius:16px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:84px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.tile:active{transform:scale(.96)}
+.tile .e{font-size:30px;line-height:1}
+.tile .n{font-size:11px;font-weight:700;text-align:center;line-height:1.1}
+.tile.done{opacity:.5}
+.tile.done::before{content:"✓";position:absolute;top:3px;left:6px;font-size:11px;font-weight:800;color:var(--ink)}
+.tile.new::after{content:"novo";position:absolute;top:-6px;right:-4px;background:#d9534f;color:#fff;font-size:9px;font-weight:800;border-radius:8px;padding:2px 5px}
+</style>
+<section id="inv">
+  <input class="q" id="q" type="search" placeholder="Buscar item…" autocomplete="off"><div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.era{margin:18px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.era h2{margin:0;font-size:15px}
+.era span{font-size:12px;color:var(--mute);font-weight:700}
+.bk{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--bd);background:var(--bg);border-radius:14px;padding:8px 10px;margin-bottom:6px}
+.bk .e{font-size:26px;line-height:1.1}
+.bk b{font-size:14px}
+.bk p{margin:1px 0 0;font-size:12px}
+.bk .how{color:var(--mute);font-size:11px;margin-top:3px}
+.lock{font-size:12px;color:var(--mute);margin:0 0 6px}
+.reset{margin-top:26px;width:100%}
+</style>
+<section id="book" style="display:none"></section>
+<p class="foot">Produzido por Casaca Games · versão de teste 0.1<br>Achou um erro ou tem ideia? <a href="mailto:casaca.games@gmail.com">casaca.games@gmail.com</a><br>Seu progresso fica salvo só neste aparelho.</p>
+</div>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(40,30,25,.35);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.veil.on{display:flex}
+.sheet{width:100%;max-width:560px;background:var(--card);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;animation:up .22s}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.big{width:96px;height:96px;margin:0 auto 10px;border-radius:24px;border:3px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:52px}
+.sheet h3{margin:4px 0;font-size:20px}
+.sheet .tag{font-size:12px;font-weight:700;color:var(--mute)}
+.sheet .tag.newt{color:#d9534f}
+.sheet p{margin:8px 0 14px;font-size:15px}
+.sheet .how{font-size:12px;color:var(--mute);margin:-4px 0 14px}
+.ok{background:var(--ink);color:var(--cream);border:0;border-radius:14px;padding:11px 28px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;z-index:30;max-width:88%;text-align:center;display:none}
+.toast.on{display:block}
+</style>
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*DATA*/
+const ITEMS=`gente|Gente|🧍|ba|1|Todo começo tem alguém.
+fogo|Fogo|🔥|ba|1|Calor, luz e proteção.
+terra|Terra|🌍|ba|1|O chão de tudo.
+ceu|Céu|🌌|ba|1|Sol, lua e estrelas lá em cima.
+chuva|Chuva|🌧️|na|1|Água caindo do céu.
+rio|Rio|🏞️|na|1|Estrada de água e de gente.
+mar|Mar|🌊|na|1|Rios demais viram oceano.
+montanha|Montanha|⛰️|na|1|A terra empilhada.
+pedra|Pedra|🪨|na|1|Terra endurecida pelo fogo.
+floresta|Floresta|🌳|na|1|Rio e terra fazem mata.
+deserto|Deserto|🏜️|na|1|Onde a pedra encontra o calor.
+savana|Savana|🦓|na|1|Mata aberta, capim e bicho.
+gelo|Gelo|🧊|na|1|Chuva congelada no alto.
+ilha|Ilha|🏝️|na|1|Terra cercada de mar.
+planta|Planta|🌿|na|1|A mata dá de comer.
+animal|Animal|🐗|na|1|Quem come planta vira comida.
+estepe|Estepe|🌾|na|1|Campo sem fim sob o vento.
+bando|Bando|👥|po|1|Duas pessoas já formam um grupo.
+trilha|Trilha|🥾|co|1|Passos repetidos abrem caminho.
+fogueira|Fogueira|🪵|te|1|Gente reunida em volta do fogo.
+linguagem|Linguagem|💬|sa|1|Sons que carregam ideias.
+narrativa|Narrativa Oral|🗣️|sa|1|Histórias contadas à noite.
+observar|Olhar o Céu|🔭|sa|1|Ver padrões lá em cima.
+mito|Mito|🌠|cr|1|Por que o mundo é do jeito que é.
+constelacoes|Constelações|✨|sa|1|Cada povo desenha as suas no céu.
+calendario|Calendário|📅|sa|1|Contar os ciclos do céu.
+parentesco|Parentesco|👪|sa|1|Quem é quem na família.
+ferramenta|Ferramenta|🪓|te|1|Pedra lascada na mão.
+lanca|Lança|🔱|te|1|Ponta no cabo, alcance maior.
+caca|Caça|🍖|te|1|Carne com estratégia.
+coleta|Coleta|🫐|te|1|Frutos, raízes e sementes.
+pesca|Pesca|🎣|te|1|Comida que vem da água.
+cozinha|Cozinha|🍲|te|1|Fogo vira sabor e segurança.
+couro|Couro|🧥|te|1|Roupa feita de bicho.
+danca|Dança|💃|ar|1|O corpo conta junto.
+musica|Música|🎵|ar|1|Ritmo e voz para todos.
+pintura|Arte Rupestre|🖐️|ar|1|Histórias na parede de pedra.
+ritual|Ritual|🕯️|cr|1|Gesto repetido que dá sentido.
+xama|Pajé / Xamã|🪶|cr|1|Quem conversa com o invisível.
+totem|Totem|🪆|cr|1|Um bicho que protege o grupo.
+enterro|Sepultamento|⚱️|cr|1|Cuidar de quem partiu.
+ervas|Medicina das Plantas|🪴|sa|1|Saber que cura.
+canoa|Canoa|🛶|co|1|Tronco escavado: encontros sobre a água.
+escambo|Escambo|🔄|co|1|Troca de coisas entre povos.
+casamento|Casamento|💍|co|1|Alianças que unem famílias e povos.
+conflito|Conflito|⚔️|co|1|Quando o encontro dá briga.
+migracao|Migração|🚶|co|1|Povos em movimento.
+povo_rio|Povo do Rio|🚣|po|1|Vida no ritmo da cheia.
+povo_floresta|Povo da Floresta|🦜|po|1|Quem conhece cada árvore.
+povo_deserto|Povo do Deserto|🌵|po|1|Mestres da água escassa.
+povo_gelo|Povo do Gelo|🛷|po|1|Vida no frio extremo.
+povo_savana|Povo da Savana|🦁|po|1|Entre manadas e capim.
+povo_montanha|Povo da Montanha|🏔️|po|1|Vida em degraus de pedra.
+povo_ilha|Povo da Ilha|🐚|po|1|O mar é a vizinhança.
+povo_costa|Povo da Costa|🦀|po|1|Entre a terra e a maré.
+nomades|Nômades|🏕️|po|1|A casa é o caminho.
+povo_estepe|Povo da Estepe|🐴|po|1|Horizonte aberto, vento no rosto.
+aborigenes|Povos Aborígenes|🦘|po|1|Uma das culturas vivas mais antigas do mundo.
+sonho|Tempo do Sonho|🌀|cr|1|Ancestrais criaram o mundo, e ele continua vivo.
+emu_ceu|Emu no Céu|🐦|sa|1|Constelação desenhada com nuvens escuras.
+semente|Semente|🌰|al|2|Uma planta em potencial.
+agricultura|Agricultura|🧑‍🌾|te|2|Surgiu em muitos lugares, de forma independente.
+campo|Campo Cultivado|🌱|te|2|Terra fértil, bem cuidada.
+domesticacao|Domesticação|🐾|te|2|Chegar perto de um bicho e ficar.
+cao|Cão|🐕|na|2|O primeiro amigo.
+gado|Gado|🐄|na|2|Carne, leite e força.
+cavalo|Cavalo|🐎|na|2|Velocidade sobre quatro patas.
+camelo|Camelo|🐫|na|2|Navio do deserto.
+lhama|Lhama|🦙|na|2|Carga e lã nos Andes.
+rena|Rena|🦌|na|2|Companheira do frio.
+pastoreio|Pastoreio|🐑|te|2|Viver com o rebanho.
+povo_pastor|Pastores Nômades|🐐|po|2|Casa em movimento, rebanho junto.
+aldeia|Aldeia|🛖|in|2|Ficar num lugar muda tudo.
+ceramica|Cerâmica|🏺|te|2|Barro cozido guarda de tudo.
+tecelagem|Tecelagem|🧶|te|2|Fios que viram pano.
+cestaria|Cestaria|🧺|te|2|Fibras trançadas.
+arco|Arco e Flecha|🏹|te|2|Alcance silencioso.
+pao|Pão|🍞|al|2|Farinha e fogo.
+cerveja|Cerveja|🍺|al|2|Grão que fermenta, festa que começa.
+sal|Sal|🧂|al|2|Tempera, conserva e vira comércio.
+celeiro|Celeiro|🏚️|te|2|Guardar para o ano seguinte.
+irrigacao|Irrigação|💧|te|2|Levar o rio até a roça.
+roda|Roda|🛞|te|2|Girar muda o transporte.
+carroca|Carroça|🛺|te|2|Roda mais boi: carga pesada.
+metalurgia|Metalurgia|⛏️|te|2|A pedra que derrete.
+forja|Forja|🔨|te|2|Martelo, bigorna e brasa.
+bronze|Bronze|🥉|te|2|Metal mais duro, era nova.
+numeros|Contagem|🔢|sa|2|Registrar trocas e dias.
+escrita|Escrita|✍️|sa|2|Inventada várias vezes, em vários lugares.
+mercado|Mercado|🏪|in|2|Onde as trocas têm endereço.
+cidade|Cidade|🏘️|in|2|Muita gente num só lugar.
+templo|Templo|🛕|cr|2|Casa dos mitos.
+sacerdote|Sacerdócio|📿|cr|2|Guardião de ritos e textos.
+chefe|Liderança|🎖️|in|2|Alguém para decidir.
+hierarquia|Hierarquia|🪜|in|2|Degraus de poder.
+estado|Estado|🏰|in|2|Governo com regras e território.
+realeza|Realeza|👑|in|2|Poder que passa de pai para filho.
+conselho|Conselho|🧓|in|2|Decidir conversando.
+vela|Vela|⛵|te|2|O vento vira motor.
+navegacao_estelar|Navegação Estelar|⭐|sa|2|Estrelas como mapa.
+megalito|Megálito|🗿|ar|2|Pedras gigantes alinhadas ao céu.
+piramide|Pirâmide|🔺|ar|2|Montanha feita por mãos.
+trigo|Trigo|🌾|al|2|Pão antes de ser pão.
+arroz|Arroz|🍚|al|2|Alimenta metade do mundo.
+milho|Milho|🌽|al|2|Presente da Mesoamérica ao mundo.
+mandioca|Mandioca|🍠|al|2|Raiz que alimenta a floresta.
+batata|Batata|🥔|al|2|Nascida nos altos Andes.
+sorgo|Sorgo e Painço|🥣|al|2|Grãos da savana africana.
+terra_preta|Terra Preta|🟤|te|2|Solo fértil criado por povos amazônicos.
+sumerios|Sumérios|📜|po|2|Cidades e escrita entre dois rios.
+egipcios|Egípcios|🪲|po|2|Dádiva do Nilo, memória em pedra.
+harappa|Vale do Indo|🐃|po|2|Cidades planejadas com esgoto.
+inuit|Inuit|🐻‍❄️|po|2|Inventores do caiaque no Ártico.
+ema_ceu|Ema no Céu|🦩|sa|2|Constelação vista por povos indígenas do Brasil.
+moeda|Moeda|🪙|te|3|Valor que cabe no bolso.
+ferro|Ferro|🔩|te|3|Barato e resistente.
+arado|Arado|🚜|te|3|Rasga a terra mais fundo.
+leis|Código de Leis|⚖️|in|3|Regras escritas valem para todos.
+tributo|Tributo|💰|in|3|O Estado pede a parte dele.
+exercito|Exército|🪖|in|3|Força organizada.
+muralha|Muralha|🧱|in|3|Proteção em pedra.
+navio|Navio|🚢|co|3|Encontros através do oceano.
+astronomia|Astronomia|🪐|sa|3|Contar e prever o céu.
+estrada|Estrada|🛣️|co|3|Caminho pavimentado.
+caravana|Caravana|🐪|co|3|Comércio atravessa o deserto.
+chineses|Chineses Antigos|🐉|po|3|Rios, bronze e imperadores.
+maias|Maias|🐆|po|3|Cidades na selva e um calendário preciso.
+andinos|Povos Andinos|🧵|po|3|Terraços, lhamas e cordas de nós.
+tupi|Tupi|🌴|po|3|Mestres das florestas e dos rios.
+bantu|Povos Bantu|🥁|po|3|Migraram e transformaram a África.
+polinesios|Polinésios|🌺|po|3|Atravessaram o Pacífico guiados por estrelas.
+cavaleiros|Cavaleiros da Estepe|🏇|po|3|Vida sobre o cavalo.
+fenicios|Fenícios|⚓|po|3|Comerciantes do Mediterrâneo.
+gregos|Gregos|🏛️|po|3|Cidades-estado e muitas ideias.
+romanos|Romanos|🦅|po|3|Estradas, leis e legiões.
+persas|Persas|🦚|po|3|Um império de muitos povos e uma estrada real.
+alfabeto|Alfabeto|🔤|sa|3|Poucos símbolos, infinitas palavras.
+papel|Papel|📄|te|3|Leve, barato e portátil.
+seda|Seda|🧣|te|3|Fio precioso do Oriente.
+cha|Chá|🍵|al|3|Folhas, água quente e calma.
+filosofia|Filosofia|🤔|sa|3|Perguntar por quê.
+democracia|Democracia|🗳️|in|3|Muitos decidem juntos.
+hinduismo|Hinduísmo|🕉️|cr|3|Muitas formas do divino, uma só busca.
+budismo|Budismo|☸️|cr|3|Caminho do meio, fim do sofrimento.
+judaismo|Judaísmo|🕎|cr|3|Um só Deus e um texto sagrado.
+cristianismo|Cristianismo|✝️|cr|3|Cresceu pelas estradas romanas.
+zoroastrismo|Zoroastrismo|🌞|cr|3|Luz contra trevas, entre os persas.
+taoismo|Taoísmo|☯️|cr|3|Fluir com a natureza.
+confucionismo|Confucionismo|📚|cr|3|Harmonia pela educação e respeito.
+helenismo|Helenismo|🎭|ar|3|Cultura grega espalhada por conquistas.
+diplomacia|Diplomacia|🕊️|co|3|Cartas, presentes e casamentos reais.
+imperio|Império|🗺️|in|3|Muitos povos sob uma coroa.
+comercio_longa|Comércio de Longa Distância|📦|in|3|Produtos e ideias viajam longe.
+rota_seda|Rota da Seda|🛤️|co|3|Caminho de ideias entre Oriente e Ocidente.
+islamismo|Islamismo|☪️|cr|4|Nascido no deserto, espalhado pelo mundo.
+arabes|Árabes|👳|po|4|Comércio, ciência e novas rotas.
+algebra|Álgebra|➗|sa|4|Equações que resolvem o mundo.
+sufismo|Sufismo|🌪️|cr|4|Misticismo que gira e dança.
+catedral|Catedral|⛪|in|4|Pedra e luz em direção ao céu.
+universidade|Universidade|🎓|in|4|Saber organizado.
+imprensa|Imprensa|📰|te|4|Ideias copiadas aos milhares.
+suaili|Cultura Suaíli|🪸|po|4|Bantu e comerciantes do oceano Índico.
+mali|Reino do Mali|🥇|in|4|Ouro, sal e saber no Sahel.
+vikings|Vikings|🛡️|po|4|Remadores do Norte.
+mongois|Mongóis|🐺|po|4|O maior império de terra da história.
+polvora|Pólvora|🧨|te|4|Fogo que explode.
+bussola|Bússola|🧭|te|4|A agulha aponta o norte.
+cafe|Café|☕|al|4|Grãos da Etiópia, mundo desperto.
+zen|Zen|🪷|cr|4|Budismo encontra o taoísmo na China.
+incas|Incas|☀️|po|4|Império de montanha e estradas.
+iberos|Navegantes Ibéricos|🚩|po|5|Atravessaram o Atlântico.
+missao|Missão|📖|co|5|Fé que viaja de barco.
+colonizacao|Colonização|🏴|co|5|Domínio de um povo sobre terras e gentes alheias.
+resistencia|Resistência|✊|co|5|Quem não aceita ficar calado.
+troca_colombiana|Troca Colombiana|🌎|in|5|Milho, batata e cavalo mudam de continente.
+povo_brasileiro|Povo Brasileiro|🧑‍🤝‍🧑|po|5|Nascido de encontros, muitos deles violentos.
+lingua_geral|Língua Geral|🗨️|sa|5|Tupi falado até por colonos.
+diaspora|Diáspora Africana|🌍|po|5|Povos arrancados da África levaram suas culturas consigo.
+sincretismo|Sincretismo|🔀|cr|5|Religiões se misturam e se escondem umas nas outras.
+quilombo|Quilombo|🛖|in|5|Comunidade livre construída na resistência.
+candomble|Candomblé|🪔|cr|5|Orixás vivos entre tambores e folhas.
+vodu|Vodu|🐓|cr|5|Espíritos africanos no Caribe.
+capoeira|Capoeira|🤸|ar|5|Luta disfarçada de dança.
+crioulo|Línguas Crioulas|💭|sa|5|Novas línguas nascidas do contato.
+chocolate|Chocolate|🍫|al|5|Dos maias para o mundo todo.
+blues|Blues|🎸|ar|5|Dor e esperança em música.
+samba|Samba|🪘|ar|6|Ritmo africano, alma brasileira.
+iluminismo|Iluminismo|💡|sa|6|A razão acende as luzes.
+engrenagem|Engrenagem|⚙️|te|6|Dentes que giram o mundo.
+revolucao|Revolução Fabril|🏭|in|6|Fumaça, máquinas e cidades gigantes.
+eletricidade|Eletricidade|⚡|te|6|Domesticar o raio.
+nacao|Nação|🧩|in|6|Um povo imaginado como um só.
+esporte|Esporte|🏅|ar|6|Ritual com regras e placar.
+futebol|Futebol|⚽|ar|6|Paixão de multidões.
+radio|Rádio|📻|te|6|Vozes viajam pelo ar.
+cinema|Cinema|🎬|ar|6|Histórias em movimento.
+computador|Computador|💻|te|6|Contar rápido demais.
+internet|Internet|🌐|te|6|Todo mundo conectado.
+jazz|Jazz|🎷|ar|6|Improviso nascido da mistura.
+rock|Rock|🤘|ar|6|Eletricidade, guitarra e atitude.
+hiphop|Hip-Hop|🎤|ar|6|Voz, ritmo e rua.
+globalizacao|Globalização|🌏|in|6|Culturas se encontram a cada clique.
+meme|Meme|🐸|sa|6|Cultura que se espalha em segundos.
+sol|Sol|🌅|na|1|Calor e luz que mandam no dia.
+lua|Lua|🌙|na|1|Muda de rosto e marca o tempo.
+estrelas|Estrelas|🌟|na|1|Pontos de luz para contar e navegar.
+relampago|Raio|🌩️|na|1|Fogo que cai do céu.
+caverna|Caverna|🕳️|na|1|Casa, templo e galeria de arte.
+costura|Costura|🪡|te|1|Osso fino, linha e roupa sob medida.
+abrigo|Abrigo|⛺|te|1|Um teto para qualquer lugar.
+pigmento|Pigmento|🎨|te|1|Cor tirada da terra e das plantas.
+adorno|Adorno|🦴|ar|1|Conchas e dentes viram identidade.
+flauta|Flauta|🪈|ar|1|Vento vira melodia.
+tambor|Tambor|🥁|ar|1|Couro esticado, coração do grupo.
+tabu|Tabu|🚫|cr|1|O que não se faz.
+ancestrais|Ancestrais|👣|cr|1|Quem veio antes ainda está por perto.
+espiritos|Espíritos da Natureza|🍃|cr|1|Rios, árvores e pedras têm vida.
+passagem|Rito de Passagem|🔑|cr|1|Quem era criança já não é.
+vinho|Vinho|🍷|al|2|Fruta fermentada, brinde garantido.
+leite|Leite|🥛|al|2|Alimento do rebanho.
+queijo|Queijo|🧀|al|2|Leite que ganhou tempo e sal.
+mel|Mel|🍯|al|2|Doçura que as abelhas guardam.
+moagem|Moagem|🫙|te|2|Grãos viram farinha.
+azeite|Azeite|🫒|al|2|Gordura das frutas prensadas.
+algodao|Algodão|☁️|te|2|Fibra macia de vários continentes.
+linho|Linho|🪢|te|2|Fibra fresca que vira roupa.
+tingimento|Tingimento|🌈|ar|2|Pano que fala por cores.
+rede|Rede de Pesca|🕸️|te|2|Fios trabalham pelo pescador.
+poco|Poço|⛲|te|2|Buscar a água fundo.
+tijolo|Tijolo|🧱|te|2|Barro cozido em forma.
+casa|Casa|🏠|in|2|Teto fixo para a família.
+vidro|Vidro|🪟|te|2|Areia derretida e transparente.
+ouro|Ouro|🟡|te|2|Brilha e não enferruja.
+joia|Joia|💎|ar|2|Metal e pedra para enfeitar.
+calendario_lunar|Calendário Lunar|🌗|sa|2|Meses pelo ciclo da Lua.
+eclipse|Eclipse|🌘|sa|2|O dia vira noite e todo mundo olha.
+solsticio|Solstício|🌄|cr|2|Festa da virada do sol.
+tabuleiro|Jogo de Tabuleiro|🎲|ar|2|Pedrinhas e contas como diversão.
+hieroglifos|Hieróglifos|🔣|sa|2|Imagens que viram escrita.
+cuneiforme|Cuneiforme|📝|sa|2|Cunhas no barro úmido.
+balsa|Balsa|🛟|te|2|Troncos amarrados atravessam rios.
+olmecas|Olmecas|🗿|po|2|Cabeças gigantes de pedra.
+nok|Cultura Nok|🧑‍🎨|po|2|Terracotas e ferro na África Ocidental.
+jomon|Jōmon|🎍|po|2|Cerâmica das mais antigas do mundo, no Japão.
+caral|Caral|🏯|in|2|Cidade andina de 5 mil anos.
+gobekli|Göbekli Tepe|🔘|cr|2|Santuário de pedra, anterior à agricultura.
+stonehenge|Stonehenge|⭕|ar|2|Pedras alinhadas ao sol e à Lua.
+pimenta|Pimenta|🌶️|al|2|Fogo que se come.
+inhame|Inhame|🫚|al|2|Raiz resistente de muitas terras.
+quinoa|Quinoa|🥗|al|2|Grão sagrado dos Andes.
+feijao|Feijão|🫘|al|2|Planta que alimenta o solo e a gente.
+tamaras|Tâmaras|🍂|al|2|Doce do oásis.
+festa|Festa|🎉|ar|2|Dança, bebida e comunidade.
+aqueduto|Aqueduto|🌉|te|3|Água atravessa o vale em arcos.
+coliseu|Coliseu|🏟️|ar|3|Espetáculo para multidões.
+concreto|Concreto|🏗️|te|3|Pedra líquida que endurece.
+senado|Senado|🧑‍⚖️|in|3|Anciãos que decidem pela cidade.
+republica|República|🔔|in|3|Poder que não é de rei.
+teatro|Teatro|🎪|ar|3|Mitos encenados diante da cidade.
+olimpiadas|Jogos Olímpicos|🏃|ar|3|Atletas e paz entre cidades.
+escultura|Escultura Clássica|🗽|ar|3|Pedra que parece carne.
+mitologia|Mitologia Clássica|🦉|cr|3|Deuses com defeitos humanos.
+geometria|Geometria|📐|sa|3|Medir a terra e o universo.
+medicina|Medicina|🩺|sa|3|Observar o corpo e tratar.
+historia|História|🕰️|sa|3|Registrar o que aconteceu.
+biblioteca|Biblioteca|🗄️|in|3|Todo o saber num só lugar.
+farol|Farol|🗼|te|3|Luz para quem navega à noite.
+porto|Porto|🛳️|in|3|Onde o mar encontra a cidade.
+mapa|Mapa|📍|sa|3|O mundo desenhado.
+relogio_sol|Relógio de Sol|⏲️|te|3|Sombra marcando as horas.
+banco|Banco|🏦|in|3|Guardar e emprestar valor.
+cidadania|Cidadania|🪪|in|3|Pertencer e ter direitos.
+calendario_solar|Calendário Solar|🌤️|sa|3|365 dias pelo caminho do sol.
+mumificacao|Mumificação|🧻|cr|3|Preparar o corpo para a eternidade.
+porcelana|Porcelana|🍶|te|3|Cerâmica fina e branca.
+medicina_chinesa|Medicina Chinesa|🌡️|sa|3|Equilíbrio, ervas e agulhas.
+abaco|Ábaco|🧮|te|3|Contas que calculam rápido.
+burocracia|Burocracia Imperial|📋|in|3|Funcionários escolhidos por prova.
+arte_guerra|A Arte da Guerra|🗡️|sa|3|Vencer sem lutar.
+caligrafia|Caligrafia|🖌️|ar|3|Escrever como quem pinta.
+dinastia|Dinastia|🐲|in|3|Ciclos de poder e queda.
+zero|Zero|0️⃣|sa|3|O nada que mudou a matemática.
+meditacao|Meditação|🧘|cr|3|Silêncio como prática.
+yoga|Yoga|🧘‍♀️|cr|3|Corpo e mente em união.
+ayurveda|Ayurveda|🌼|sa|3|Medicina indiana de equilíbrio.
+xadrez|Xadrez|♟️|ar|3|Guerra jogada com peças.
+sanscrito|Sânscrito|🔠|sa|3|Língua sagrada e científica.
+mauria|Império Máuria|🐘|in|3|Ashoka espalha o budismo.
+especiarias|Especiarias|🧄|al|3|Sabor que movimenta o mundo.
+nubios|Núbios|🦏|po|3|Reino de Kush, rival e herdeiro do Egito.
+meroe|Meroé|⚒️|in|3|Capital núbia do ferro.
+celtas|Celtas|🍀|po|3|Ferro, mito e floresta na Europa.
+druidas|Druidas|🪄|cr|3|Sábios dos carvalhos sagrados.
+cartagineses|Cartagineses|⛴️|po|3|Fenícios do Norte da África.
+zapotecas|Zapotecas|🦎|po|3|Monte Albán e uma das primeiras escritas americanas.
+teotihuacan|Teotihuacan|🌋|in|3|Cidade das pirâmides do Sol e da Lua.
+nazca|Linhas de Nazca|🐒|ar|3|Desenhos gigantes no deserto andino.
+quipu|Quipu|🔗|sa|3|Nós que guardam números e histórias.
+glifos_maias|Glifos Maias|🔡|sa|3|Escrita completa em pedra e papel.
+calendario_maia|Calendário Maia|🗓️|sa|3|Ciclos de tempo entrelaçados.
+borracha|Borracha|⚫|te|3|Seiva que quica.
+jogo_bola|Jogo de Bola|🏀|ar|3|Rito e esporte na Mesoamérica.
+terracos|Terraços Agrícolas|🌄|te|3|Montanha vira escada de cultivo.
+moai|Moai|🪨|ar|3|Estátuas gigantes da Ilha de Páscoa.
+poesia|Poesia|🪶|ar|3|Palavras com ritmo.
+epopeia|Epopeia|🏺|ar|3|Heróis e jornadas longas.
+pergaminho|Pergaminho|📃|te|3|Pele preparada para escrever.
+trirreme|Trirreme|🚣‍♂️|te|3|Navio de guerra a remo e vela.
+mesquita|Mesquita|🕌|in|4|Casa de oração e de encontro.
+arabesco|Arabesco|🔷|ar|4|Padrões infinitos sem imagens.
+casa_sabedoria|Casa da Sabedoria|🧠|in|4|Tradutores e sábios em Bagdá.
+astrolabio|Astrolábio|🔅|te|4|Calcula a hora e a posição pelas estrelas.
+medicina_arabe|Medicina de Avicena|⚕️|sa|4|Enciclopédia de saúde medieval.
+alquimia|Alquimia|⚗️|sa|4|Antecessora da química.
+mil_e_uma|Mil e Uma Noites|🏮|ar|4|Histórias dentro de histórias.
+acucar|Açúcar|🍬|al|4|Cana que atravessou o mundo.
+hospital|Hospital|🏥|in|4|Cuidar de muita gente.
+bazar|Bazar|🛍️|in|4|Mercado coberto e barulhento.
+sabao|Sabão|🧼|te|4|Gordura e cinza limpam.
+perfume|Perfume|🌸|te|4|Essência das flores.
+turcos|Turcos|🧿|po|4|Cavaleiros da estepe que adotam o Islã.
+axum|Reino de Axum|🪧|in|4|Reino africano de moedas e obeliscos.
+yoruba|Yorubá|🎭|po|4|Cidades-reino da África Ocidental.
+ife|Ifé|🏘️|in|4|Reino sagrado e artístico.
+orixas|Orixás|🪬|cr|4|Divindades da natureza.
+bronzes_benin|Bronzes do Benim|🔔|ar|4|Placas de bronze que contam a história.
+zimbabue|Grande Zimbábue|🏯|in|4|Muralhas de pedra sem argamassa.
+ubuntu|Ubuntu|🤝|sa|4|Eu sou porque nós somos.
+timbuktu|Tombuctu|🧳|in|4|Cidade de bibliotecas no deserto.
+griot|Griot|🪕|sa|4|Memória viva do Sahel.
+kora|Kora|🎶|ar|4|Harpa de 21 cordas.
+dhow|Dau|⛵|te|4|Vela triangular do oceano Índico.
+kilwa|Quíloa|⚓|in|4|Porto de ouro na costa leste africana.
+feudalismo|Feudalismo|🌾|in|4|Terra em troca de lealdade.
+cavalaria|Cavalaria|🎠|in|4|Guerreiros a cavalo com código de honra.
+castelo|Castelo|🏰|in|4|Fortaleza e residência do senhor.
+mosteiro|Mosteiro|🔔|in|4|Orar, copiar e cultivar.
+manuscrito|Manuscrito Iluminado|📜|ar|4|Livros pintados à mão.
+gotico|Arte Gótica|🌆|ar|4|Vitrais e arcos pontudos.
+cruzadas|Cruzadas|🏴|in|4|Guerras santas que ligaram Europa e Oriente.
+hansa|Liga Hanseática|🚢|in|4|Cidades comerciantes do Norte.
+runas|Runas|🪧|sa|4|Escrita dos povos nórdicos.
+mito_nordico|Mitologia Nórdica|🧌|cr|4|Odin, Thor e o fim do mundo.
+saga|Sagas|📕|ar|4|Epopeias nórdicas contadas e escritas.
+drakkar|Drakkar|🐲|te|4|Barco longo e veloz.
+moinho|Moinho|🌬️|te|4|Vento ou rio movem a mó.
+relogio_mec|Relógio Mecânico|⏰|te|4|Horas controladas por engrenagem.
+oculos|Óculos|👓|te|4|Vidro que corrige a visão.
+japoneses|Japoneses|🗾|po|4|Ilhas, arroz e muitas tradições.
+xinto|Xintoísmo|⛩️|cr|4|Kami em árvores, rios e montanhas.
+samurai|Samurai|🥷|in|4|Guerreiros e código de honra.
+katana|Katana|🔪|te|4|Aço dobrado mil vezes.
+haicai|Haicai|🍁|ar|4|Um instante em três versos.
+cerimonia_cha|Cerimônia do Chá|🫖|cr|4|Ritual de atenção e calma.
+sushi|Sushi|🍣|al|4|Arroz e peixe em equilíbrio.
+hangul|Hangul|🔡|sa|4|Alfabeto coreano, feito para todos lerem.
+angkor|Angkor|🛕|in|4|Templos-cidade do Império Khmer.
+papel_moeda|Papel-Moeda|💵|te|4|Valor impresso em papel.
+opera_chinesa|Ópera Chinesa|🎭|ar|4|Música, acrobacia e máscaras.
+tibetano|Budismo Tibetano|🙏|cr|4|Montanha, mandalas e meditação.
+mandala|Mandala|🏵️|ar|4|Círculo de areia colorida que se desfaz.
+astecas|Astecas|🐍|po|4|Tenochtitlán, cidade sobre o lago.
+chinampa|Chinampa|🌱|te|4|Ilhas de cultivo sobre o lago.
+tenochtitlan|Tenochtitlán|🏙️|in|4|Capital asteca sobre as águas.
+monticulos|Montículos|⛰️|ar|4|Terra empilhada em formas sagradas.
+cahokia|Cahokia|🏔️|in|4|Grande cidade de montículos no Mississippi.
+pueblos|Povos Pueblo|🛖|po|4|Cidades de barro nos penhascos.
+iroqueses|Confederação Iroquesa|🪶|in|4|Seis nações, uma democracia de conselhos.
+maori|Māori|🥝|po|4|Navegantes que chegaram à Nova Zelândia.
+haka|Haka|👹|ar|4|Dança de guerra e identidade Māori.
+tatuagem|Tatuagem|🖋️|ar|4|Pele como livro.
+iurta|Iurta|⛺|in|4|Casa redonda e portátil.
+arco_composto|Arco Composto|🏹|te|4|Alcance e velocidade a cavalo.
+pax_mongolica|Pax Mongólica|🪽|in|4|Rotas seguras por toda a Eurásia.
+estribo|Estribo|🦶|te|4|Pequeno apoio, grande vantagem.
+letra_cambio|Letra de Câmbio|🧾|in|4|Dinheiro viaja em papel.
+feira|Feira|🎪|in|4|Mercado que vira festa.
+contabilidade|Contabilidade|📊|sa|4|Cada moeda no seu lugar.
+canhao|Canhão|💥|te|4|Trovão feito pela pólvora.
+renascimento|Renascimento|🖼️|ar|5|Arte e ciência redescobrem o humano.
+reforma|Reforma Protestante|🕯️|cr|5|A Bíblia impressa muda a Europa.
+telescopio|Telescópio|🔭|te|5|Estrelas ao alcance da lente.
+microscopio|Microscópio|🔬|te|5|Um mundo minúsculo à vista.
+heliocentrismo|Heliocentrismo|🌞|sa|5|A Terra gira em torno do Sol.
+metodo_cientifico|Método Científico|🧪|sa|5|Testar, medir, repetir.
+gravidade|Gravidade|🍎|sa|5|A maçã e a Lua obedecem à mesma regra.
+caravela|Caravela|⛵|te|5|Veloz e manobrável.
+cartografia|Cartografia|🧭|sa|5|Mapas com bússola e escala.
+prata|Prata|🥈|te|5|Minas que moveram a economia mundial.
+engenho|Engenho|🏭|in|5|Moenda, cana e trabalho forçado.
+tabaco|Tabaco|🚬|al|5|Folha ritual das Américas virou mercadoria.
+tomate|Tomate|🍅|al|5|Americano que virou italiano.
+farinha|Farinha de Mandioca|🥣|al|5|Raiz ralada, prensada e torrada.
+feijoada|Feijoada|🍲|al|5|Feijão, carnes e história afro-brasileira.
+acaraje|Acarajé|🧆|al|5|Feijão frito no dendê, comida de rua e de orixá.
+cuscuz|Cuscuz|🥘|al|5|Semolina cozida no vapor, do Magrebe ao Nordeste.
+planicies|Povos das Planícies|🐴|po|5|Cavalo e bisão nas pradarias.
+mapuche|Mapuche|🌲|po|5|Resistiram a Incas e espanhóis.
+guarani|Guarani|🌽|po|5|Povo do milho e da palavra.
+reducoes|Reduções Jesuíticas|⛪|in|5|Missões que misturaram mundos.
+jongo|Jongo|🪘|ar|5|Tambor, dança e versos dos quilombos.
+maracatu|Maracatu|👑|ar|5|Cortejo de reis e tambores.
+berimbau|Berimbau|🪕|ar|5|Um arco que toca e comanda a roda.
+umbanda|Umbanda|🕊️|cr|5|Religião brasileira de muitas raízes.
+santeria|Santería|🔮|cr|5|Orixás e santos em Cuba.
+gospel|Gospel|🎹|ar|5|Vozes que louvam em coro.
+flamenco|Flamenco|💃|ar|5|Andaluzia de muitas origens.
+tango|Tango|🎻|ar|5|Rio da Prata, abraço e nostalgia.
+salsa|Salsa|🥁|ar|5|Ritmos afro-cubanos em movimento.
+absolutismo|Absolutismo|👑|in|5|Todo o poder nas mãos do rei.
+mercantilismo|Mercantilismo|🧾|in|5|Estado e comércio de mãos dadas.
+companhia|Companhia de Comércio|🏢|in|5|Empresas com navios e exércitos.
+abolicionismo|Abolicionismo|🕊️|in|5|Luta pelo fim da escravidão.
+independencia|Independência|🔔|in|5|Um povo decide mandar em si.
+haiti|Revolução Haitiana|🔥|in|5|Pessoas escravizadas fundam uma nação livre.
+revolucao_francesa|Revolução Francesa|🥖|in|5|Liberdade, igualdade, fraternidade.
+direitos|Direitos Humanos|📜|in|6|Direitos para todas as pessoas.
+constituicao|Constituição|📘|in|5|Regras do próprio poder.
+parlamento|Parlamento|🏛️|in|5|Representantes conversam e votam.
+jornal|Jornal|🗞️|te|5|Notícias impressas todo dia.
+romance|Romance|📚|ar|5|Vidas inteiras em prosa.
+opera|Ópera|🎼|ar|5|Teatro cantado.
+barroco|Barroco|🏛️|ar|5|Ouro, luz e emoção.
+barroco_mineiro|Barroco Mineiro|⛰️|ar|5|Aleijadinho e o ouro das Gerais.
+azulejo|Azulejo|🟦|ar|5|Cerâmica pintada, de Córdoba a Lisboa.
+cordel|Literatura de Cordel|🧵|ar|5|Versos em folhetos pendurados.
+cidade_colonial|Cidade Colonial|🏘️|in|5|Praça, igreja e porto.
+mineracao|Mineração|⛏️|te|5|Ouro e prata arrancados da terra.
+enciclopedia|Enciclopédia|📚|sa|5|Todo o saber em volumes.
+museu|Museu|🏛️|in|5|Guardar e exibir memória.
+moda|Moda|👗|ar|5|Tecido, corpo e tempo.
+baralho|Baralho|🃏|ar|5|Cartas de papel e de sorte.
+taro|Tarô|🔮|cr|5|Imagens para ler o destino.
+fogos|Fogos de Artifício|🎆|ar|5|Pólvora para festejar.
+cachaca|Cachaça|🥃|al|5|Cana destilada.
+guarana|Guaraná|🍇|al|5|Fruto ligado ao povo Sateré-Mawé.
+erva_mate|Erva-Mate|🧉|al|5|Infusão dos povos do Sul.
+acai|Açaí|🫐|al|5|Fruto da várzea amazônica.
+atabaque|Atabaque|🪘|ar|5|O tambor que chama os orixás.
+axe|Axé|✨|cr|5|Força vital que circula.
+terreiro|Terreiro|🏠|in|5|Casa de culto e comunidade.
+maquina_vapor|Máquina a Vapor|🚂|te|6|Fogo e água viram movimento.
+locomotiva|Locomotiva|🚆|te|6|Trilhos ligam o continente.
+ferrovia|Ferrovia|🚉|in|6|Aço atravessando o território.
+navio_vapor|Navio a Vapor|🛳️|te|6|Atravessar o oceano sem depender do vento.
+fabrica|Fábrica|🏢|in|6|Muitos trabalhadores, uma máquina.
+operariado|Classe Operária|👷|in|6|Quem move as máquinas.
+sindicato|Sindicato|🧑‍🏭|in|6|Trabalhadores organizados.
+socialismo|Ideias Socialistas|🌹|sa|6|Igualdade como projeto.
+capitalismo|Capitalismo|💹|in|6|Capital, lucro e mercado.
+telegrafo|Telégrafo|📟|te|6|Pontos e traços por fios.
+telefone|Telefone|☎️|te|6|A voz atravessa fios.
+lampada|Lâmpada|🔦|te|6|A noite deixa de mandar.
+fotografia|Fotografia|📷|ar|6|Congelar a luz.
+televisao|Televisão|📺|te|6|Imagens entram em casa.
+petroleo|Petróleo|🛢️|na|6|Restos antigos que movem o mundo.
+motor|Motor|🔧|te|6|Explosões controladas.
+automovel|Automóvel|🚗|te|6|Roda e motor.
+aviao|Avião|✈️|te|6|O céu vira estrada.
+foguete|Foguete|🚀|te|6|Escapar da Terra.
+satelite|Satélite|🛰️|te|6|Olho e ouvido em órbita.
+astronauta|Astronauta|🧑‍🚀|sa|6|Gente fora do planeta.
+corrida_espacial|Corrida Espacial|🌕|in|6|Países disputam o céu.
+estacao_espacial|Estação Espacial|🛸|in|6|Casa em órbita, de muitos países.
+algoritmo|Algoritmo|🧮|sa|6|Receita para o computador.
+ia|Inteligência Artificial|🤖|sa|6|Máquinas que aprendem com exemplos.
+celular|Celular|📱|te|6|Um computador no bolso.
+redes_sociais|Redes Sociais|📲|in|6|Todo mundo falando com todo mundo.
+streaming|Streaming|▶️|te|6|Filmes e músicas sob demanda.
+videogame|Videogame|🎮|ar|6|Jogar dentro de mundos de código.
+emoji|Emoji|😀|sa|6|Escrita de carinhas.
+wikipedia|Wikipédia|📖|in|6|Enciclopédia escrita por todo mundo.
+podcast|Podcast|🎙️|ar|6|Conversa gravada para qualquer hora.
+sufragio|Sufrágio Universal|🗳️|in|6|Todos votam.
+feminismo|Feminismo|♀️|sa|6|Igualdade entre mulheres e homens.
+escola_publica|Escola Pública|🏫|in|6|Ensino para todo mundo.
+alfabetizacao|Alfabetização|🔡|sa|6|Ler e escrever para todos.
+onu|Nações Unidas|🤲|in|6|Países conversando em vez de brigar.
+copa|Copa do Mundo|🏆|ar|6|O planeta inteiro torce junto.
+telenovela|Telenovela|📺|ar|6|Capítulos que param o país.
+quadrinhos|Quadrinhos|🗯️|ar|6|Imagens e balões contam histórias.
+manga|Mangá|📔|ar|6|Quadrinhos japoneses.
+anime|Anime|🍥|ar|6|Mangá em movimento.
+pop|Música Pop|🎧|ar|6|Refrão que gruda no mundo.
+kpop|K-Pop|🪩|ar|6|Pop coreano global.
+reggae|Reggae|🟢|ar|6|Ritmo de resistência da Jamaica.
+funk|Funk|🕺|ar|6|Groove e dança.
+bossa_nova|Bossa Nova|🎹|ar|6|Samba suave com jazz.
+tropicalia|Tropicália|🌴|ar|6|Mistura de rock, samba e crítica.
+acordeao|Acordeão|🪗|te|6|Fole que toca pelo sertão.
+forro|Forró|🪗|ar|6|Dança de salão do sertão, do Nordeste para o mundo.
+carnaval|Carnaval|🎊|ar|6|Festa de rua, samba e fantasia.
+pizza|Pizza|🍕|al|6|Massa italiana com tomate americano.
+hamburguer|Hambúrguer|🍔|al|6|Carne e pão num só.
+sorvete|Sorvete|🍦|al|6|Leite gelado e doce.
+fastfood|Fast Food|🍟|in|6|Comida em escala industrial.
+churrasco|Churrasco|🥩|al|6|Brasa e roda de amigos.
+moqueca|Moqueca|🍲|al|6|Peixe na panela de barro, com urucum e dendê.
+pao_queijo|Pão de Queijo|🧀|al|6|Polvilho e queijo mineiro.
+turismo|Turismo|🧳|in|6|Viajar para conhecer o outro.
+basquete|Basquete|🏀|ar|6|Cesta e velocidade.
+surfe|Surfe|🏄|ar|6|Deslizar sobre as ondas, tradição polinésia.
+judo|Judô|🥋|ar|6|O caminho suave do corpo.
+jiujitsu|Jiu-Jitsu Brasileiro|🥋|ar|6|Luta de alavanca no chão.
+ecologia|Ecologia|🌎|sa|6|Tudo está ligado.
+mudanca_climatica|Mudança Climática|🔥|sa|6|O planeta esquenta, e a conta chega.
+energia_solar|Energia Solar|🔆|te|6|Luz do dia vira eletricidade.
+energia_eolica|Energia Eólica|💨|te|6|Moinhos modernos.
+hidreletrica|Hidrelétrica|🏞️|te|6|Rio gira turbinas.
+agroecologia|Agroecologia|🌿|sa|6|Agricultura em diálogo com a natureza.
+direitos_territoriais|Direitos Territoriais|🗺️|in|6|Terras dos povos originários reconhecidas.
+vacina|Vacina|💉|sa|6|Treinar o corpo contra doenças.
+saude_publica|Saúde Pública|🩹|in|6|Cuidado para todos.
+aldeia_global|Aldeia Global|🌐|sa|6|O mundo vira vizinhança.
+patrimonio|Patrimônio Cultural|🏛️|in|6|Memória que merece cuidado.
+saberes|Saberes Tradicionais|🧶|sa|6|Conhecimento passado de geração em geração.
+antropologia|Antropologia|🔎|sa|6|Estudar o humano em suas culturas.
+astronomia_cultural|Astronomia Cultural|🔭|sa|6|Os céus de cada povo.
+educacao_indigena|Educação Indígena|🪶|in|6|Ensino com língua e saberes próprios.`;
+
+const RECIPES=`chuva=terra+ceu
+rio=chuva+terra
+mar=rio+rio
+montanha=terra+terra
+pedra=terra+fogo
+floresta=rio+terra
+deserto=pedra+fogo
+savana=floresta+deserto
+gelo=montanha+chuva
+ilha=mar+terra
+planta=floresta+chuva
+animal=planta+savana
+estepe=savana+montanha
+bando=gente+gente
+trilha=gente+terra
+fogueira=gente+fogo
+linguagem=bando+gente
+narrativa=fogueira+linguagem
+observar=gente+ceu
+mito=narrativa+observar
+constelacoes=mito+ceu
+calendario=observar+terra
+parentesco=bando+linguagem
+ferramenta=gente+pedra
+lanca=ferramenta+fogo
+caca=lanca+animal
+coleta=gente+planta
+pesca=ferramenta+rio
+cozinha=fogueira+caca
+couro=animal+ferramenta
+danca=bando+fogueira
+musica=danca+narrativa
+pintura=pedra+narrativa
+ritual=danca+mito
+xama=ritual+gente
+totem=mito+animal
+enterro=parentesco+terra
+ervas=xama+planta
+canoa=floresta+ferramenta
+escambo=ferramenta+bando
+casamento=parentesco+bando
+conflito=lanca+bando
+migracao=nomades+rio
+povo_rio=bando+rio
+povo_floresta=bando+floresta
+povo_deserto=bando+deserto
+povo_gelo=bando+gelo
+povo_savana=bando+savana
+povo_montanha=bando+montanha
+povo_ilha=bando+ilha
+povo_costa=bando+mar
+nomades=bando+trilha
+povo_estepe=bando+estepe
+aborigenes=povo_deserto+narrativa
+sonho=aborigenes+mito
+emu_ceu=aborigenes+constelacoes
+semente=coleta+planta
+agricultura=semente+calendario
+agricultura=semente+rio
+campo=agricultura+terra
+domesticacao=gente+animal
+cao=domesticacao+bando
+gado=domesticacao+savana
+cavalo=domesticacao+estepe
+camelo=domesticacao+deserto
+lhama=domesticacao+montanha
+rena=domesticacao+gelo
+pastoreio=gado+bando
+povo_pastor=pastoreio+nomades
+aldeia=agricultura+bando
+ceramica=terra+fogueira
+tecelagem=planta+ferramenta
+arco=tecelagem+lanca
+arco=povo_savana+povo_floresta@trilha
+cestaria=povo_rio+povo_floresta@escambo
+pao=agricultura+fogueira
+cerveja=agricultura+ceramica
+sal=mar+fogo
+sal=povo_costa+povo_montanha@escambo
+celeiro=campo+ceramica
+irrigacao=campo+rio
+roda=ferramenta+ceramica
+carroca=roda+gado
+metalurgia=montanha+fogueira
+forja=metalurgia+ferramenta
+bronze=forja+montanha
+ferro=forja+fogo
+arado=ferro+campo
+numeros=calendario+escambo
+escrita=pintura+linguagem
+escrita=numeros+ceramica
+mercado=escambo+aldeia
+moeda=mercado+metalurgia
+moeda=persas+fenicios@estrada
+cidade=aldeia+mercado
+templo=cidade+mito
+sacerdote=templo+xama
+chefe=conflito+parentesco
+hierarquia=chefe+aldeia
+estado=hierarquia+cidade
+realeza=templo+chefe
+leis=escrita+estado
+conselho=aldeia+linguagem
+tributo=estado+celeiro
+exercito=estado+lanca
+muralha=cidade+pedra
+muralha=cavaleiros+chineses@conflito
+vela=canoa+tecelagem
+navio=vela+floresta
+navegacao_estelar=canoa+observar
+navegacao_estelar=povo_ilha+povo_costa@canoa
+polinesios=povo_ilha+navegacao_estelar
+polinesios=povo_costa+povo_ilha@migracao
+astronomia=calendario+numeros
+megalito=pedra+calendario
+piramide=megalito+estado
+estrada=trilha+pedra
+caravana=camelo+trilha
+trigo=semente+povo_rio
+arroz=semente+chuva
+milho=semente+montanha
+mandioca=semente+floresta
+batata=semente+povo_montanha
+sorgo=semente+savana
+terra_preta=povo_floresta+agricultura
+sumerios=povo_rio+escrita
+egipcios=povo_rio+piramide
+harappa=povo_rio+cidade
+chineses=povo_rio+bronze
+maias=povo_floresta+astronomia
+andinos=povo_montanha+lhama
+incas=andinos+estado
+tupi=povo_floresta+canoa
+inuit=povo_gelo+couro
+bantu=povo_savana+ferro
+cavaleiros=povo_estepe+cavalo
+fenicios=povo_costa+navio
+gregos=povo_ilha+alfabeto
+romanos=exercito+leis
+persas=estado+estrada
+ema_ceu=tupi+constelacoes
+alfabeto=fenicios+escrita
+alfabeto=egipcios+fenicios@escambo
+papel=chineses+escrita
+papel=chineses+arabes@rota_seda
+seda=chineses+tecelagem
+seda=chineses+persas@rota_seda
+seda=chineses+romanos@rota_seda
+cha=semente+chineses
+filosofia=escrita+conselho
+democracia=gregos+conselho
+hinduismo=sacerdote+harappa
+budismo=hinduismo+filosofia
+judaismo=sacerdote+escrita
+cristianismo=judaismo+romanos
+islamismo=judaismo+povo_deserto
+zoroastrismo=persas+mito
+taoismo=chineses+observar
+confucionismo=chineses+filosofia
+zen=budismo+chineses
+helenismo=gregos+persas@conflito
+helenismo=romanos+gregos@conflito
+diplomacia=sumerios+egipcios@casamento
+imperio=sumerios+egipcios@conflito
+imperio=estado+conflito
+comercio_longa=sumerios+egipcios@escambo
+comercio_longa=sumerios+harappa@escambo
+comercio_longa=romanos+persas@diplomacia
+rota_seda=caravana+estrada
+arabes=povo_deserto+islamismo
+algebra=numeros+islamismo
+sufismo=islamismo+danca
+catedral=cristianismo+cidade
+universidade=filosofia+catedral
+imprensa=papel+forja
+suaili=bantu+arabes@navio
+mali=povo_savana+arabes@caravana
+vikings=povo_gelo+navio
+mongois=cavaleiros+estado
+polvora=chineses+fogo
+bussola=chineses+pedra
+cafe=semente+islamismo
+iberos=navio+bussola
+missao=cristianismo+navio
+colonizacao=iberos+exercito
+colonizacao=incas+iberos@conflito
+resistencia=conflito+colonizacao
+resistencia=tupi+iberos@conflito
+troca_colombiana=andinos+iberos@navio
+povo_brasileiro=tupi+iberos@casamento
+lingua_geral=tupi+iberos@missao
+diaspora=bantu+iberos@colonizacao
+sincretismo=diaspora+iberos@missao
+quilombo=diaspora+iberos@resistencia
+candomble=sincretismo+ritual
+vodu=sincretismo+sacerdote
+capoeira=quilombo+danca
+crioulo=diaspora+linguagem
+chocolate=maias+troca_colombiana
+blues=diaspora+musica
+samba=candomble+musica
+iluminismo=filosofia+imprensa
+engrenagem=roda+forja
+revolucao=engrenagem+fogo
+eletricidade=revolucao+ceu
+nacao=estado+imprensa
+esporte=ritual+conflito
+futebol=esporte+revolucao
+radio=eletricidade+musica
+cinema=eletricidade+narrativa
+computador=eletricidade+numeros
+internet=computador+radio
+jazz=blues+cidade
+rock=blues+eletricidade
+hiphop=jazz+radio
+globalizacao=internet+navio
+meme=internet+narrativa
+sol=fogo+ceu
+lua=ceu+mar
+estrelas=ceu+ceu
+relampago=fogo+chuva
+caverna=montanha+pedra
+costura=couro+ferramenta
+abrigo=gente+floresta
+pigmento=pedra+planta
+adorno=couro+pedra
+flauta=musica+planta
+tambor=couro+musica
+tabu=totem+parentesco
+ancestrais=enterro+mito
+espiritos=xama+floresta
+passagem=bando+ritual
+vinho=coleta+cerveja
+leite=gado+pastoreio
+queijo=leite+sal
+mel=floresta+animal
+moagem=semente+pedra
+azeite=planta+moagem
+algodao=tecelagem+semente
+linho=tecelagem+campo
+tingimento=tecelagem+pigmento
+rede=tecelagem+pesca
+poco=terra+ferramenta
+tijolo=terra+ceramica
+casa=tijolo+gente
+vidro=deserto+forja
+ouro=metalurgia+rio
+joia=ouro+adorno
+calendario_lunar=lua+calendario
+eclipse=lua+sol
+solsticio=sol+megalito
+tabuleiro=pedra+numeros
+hieroglifos=egipcios+escrita
+cuneiforme=sumerios+ceramica
+balsa=floresta+rio
+olmecas=povo_floresta+megalito
+nok=povo_savana+ceramica
+jomon=povo_ilha+ceramica
+caral=andinos+cidade
+gobekli=megalito+ritual
+stonehenge=megalito+calendario
+pimenta=planta+fogo
+inhame=semente+terra
+quinoa=andinos+semente
+feijao=semente+planta
+tamaras=semente+deserto
+festa=danca+cerveja
+aqueduto=romanos+irrigacao
+coliseu=romanos+conflito
+concreto=romanos+tijolo
+senado=romanos+conselho
+republica=romanos+democracia
+teatro=gregos+narrativa
+olimpiadas=gregos+esporte
+escultura=gregos+pedra
+mitologia=gregos+mito
+geometria=gregos+numeros
+medicina=ervas+filosofia
+historia=escrita+narrativa
+biblioteca=escrita+templo
+farol=navio+pedra
+porto=navio+cidade
+mapa=trilha+escrita
+relogio_sol=sol+numeros
+banco=moeda+templo
+cidadania=democracia+leis
+calendario_solar=sol+calendario
+mumificacao=egipcios+enterro
+porcelana=chineses+ceramica
+medicina_chinesa=chineses+ervas
+abaco=chineses+numeros
+burocracia=chineses+leis
+arte_guerra=chineses+conflito
+caligrafia=chineses+pintura
+dinastia=chineses+realeza
+zero=hinduismo+numeros
+meditacao=budismo+ritual
+yoga=hinduismo+meditacao
+ayurveda=hinduismo+ervas
+xadrez=tabuleiro+exercito
+sanscrito=hinduismo+linguagem
+mauria=budismo+imperio
+especiarias=pimenta+comercio_longa
+nubios=egipcios+povo_savana@escambo
+meroe=nubios+ferro
+celtas=povo_floresta+ferro
+druidas=celtas+sacerdote
+cartagineses=fenicios+muralha
+zapotecas=olmecas+escrita
+teotihuacan=olmecas+cidade
+nazca=andinos+pintura
+quipu=andinos+tecelagem
+glifos_maias=maias+escrita
+calendario_maia=maias+calendario
+borracha=povo_floresta+planta
+jogo_bola=borracha+olmecas
+terracos=andinos+campo
+moai=polinesios+megalito
+poesia=narrativa+musica
+epopeia=poesia+mito
+pergaminho=couro+escrita
+trirreme=navio+conflito
+mesquita=islamismo+templo
+arabesco=islamismo+geometria
+casa_sabedoria=islamismo+biblioteca
+astrolabio=arabes+astronomia
+medicina_arabe=arabes+medicina
+alquimia=arabes+metalurgia
+mil_e_uma=arabes+narrativa
+acucar=campo+arabes
+hospital=medicina+cidade
+bazar=mercado+caravana
+sabao=animal+fogueira
+perfume=ervas+vidro
+turcos=cavaleiros+islamismo
+axum=nubios+cristianismo
+yoruba=nok+cidade
+ife=yoruba+realeza
+orixas=yoruba+mito
+bronzes_benin=yoruba+bronze
+zimbabue=bantu+muralha
+ubuntu=bantu+filosofia
+timbuktu=mali+biblioteca
+griot=mali+narrativa
+kora=griot+musica
+dhow=suaili+vela
+kilwa=suaili+porto
+feudalismo=hierarquia+campo
+cavalaria=cavalo+feudalismo
+castelo=feudalismo+muralha
+mosteiro=cristianismo+aldeia
+manuscrito=mosteiro+pergaminho
+gotico=catedral+vidro
+cruzadas=cristianismo+conflito
+hansa=vikings+mercado
+runas=vikings+escrita
+mito_nordico=vikings+mito
+saga=vikings+narrativa
+drakkar=vikings+vela
+moinho=vela+moagem
+relogio_mec=roda+relogio_sol
+oculos=escrita+vidro
+japoneses=jomon+arroz
+xinto=japoneses+espiritos
+samurai=japoneses+lanca
+katana=japoneses+forja
+haicai=japoneses+poesia
+cerimonia_cha=japoneses+cha
+sushi=japoneses+pesca
+hangul=alfabeto+realeza
+angkor=hinduismo+imperio
+papel_moeda=papel+moeda
+opera_chinesa=chineses+teatro
+tibetano=budismo+povo_montanha
+mandala=budismo+pigmento
+astecas=olmecas+exercito
+chinampa=campo+ilha
+tenochtitlan=astecas+cidade
+monticulos=povo_rio+terra
+cahokia=monticulos+cidade
+pueblos=povo_deserto+tijolo
+iroqueses=povo_floresta+conselho
+maori=polinesios+migracao
+haka=maori+danca
+tatuagem=polinesios+pigmento
+iurta=povo_estepe+couro
+arco_composto=cavaleiros+arco
+pax_mongolica=mongois+rota_seda
+estribo=cavalo+ferro
+letra_cambio=banco+papel
+feira=mercado+estrada
+contabilidade=banco+numeros
+canhao=polvora+bronze
+renascimento=helenismo+imprensa
+reforma=cristianismo+imprensa
+telescopio=vidro+observar
+microscopio=vidro+medicina
+heliocentrismo=astronomia+sol
+metodo_cientifico=filosofia+numeros
+gravidade=heliocentrismo+metodo_cientifico
+caravela=vela+bussola
+cartografia=mapa+bussola
+prata=metalurgia+montanha
+engenho=acucar+moinho
+tabaco=planta+ritual
+tomate=troca_colombiana+planta
+farinha=mandioca+moagem
+feijoada=feijao+diaspora
+acaraje=diaspora+pimenta
+cuscuz=arabes+sorgo
+planicies=cavalo+povo_savana
+mapuche=povo_montanha+resistencia
+guarani=tupi+milho
+reducoes=guarani+missao
+jongo=quilombo+tambor
+maracatu=candomble+danca
+berimbau=capoeira+arco
+umbanda=candomble+ancestrais
+santeria=orixas+sincretismo
+gospel=blues+cristianismo
+flamenco=iberos+danca
+tango=flamenco+diaspora
+salsa=santeria+musica
+absolutismo=realeza+exercito
+mercantilismo=estado+comercio_longa
+companhia=banco+navio
+abolicionismo=resistencia+leis
+independencia=resistencia+estado
+haiti=vodu+resistencia
+revolucao_francesa=iluminismo+estado
+direitos=revolucao_francesa+leis
+constituicao=leis+estado
+parlamento=conselho+estado
+jornal=imprensa+narrativa
+romance=imprensa+poesia
+opera=musica+teatro
+barroco=gotico+iberos
+barroco_mineiro=barroco+ouro
+azulejo=ceramica+arabes
+cordel=imprensa+povo_brasileiro
+cidade_colonial=colonizacao+cidade
+mineracao=prata+colonizacao
+enciclopedia=iluminismo+biblioteca
+museu=biblioteca+pintura
+moda=tecelagem+realeza
+baralho=papel+tabuleiro
+taro=baralho+ritual
+fogos=polvora+ceu
+cachaca=engenho+cerveja
+guarana=semente+tupi
+erva_mate=guarani+planta
+acai=povo_floresta+rio
+atabaque=candomble+couro
+axe=candomble+ervas
+terreiro=candomble+casa
+maquina_vapor=forja+chuva
+locomotiva=maquina_vapor+estrada
+ferrovia=locomotiva+trilha
+navio_vapor=maquina_vapor+navio
+fabrica=revolucao+casa
+operariado=fabrica+gente
+sindicato=operariado+conselho
+socialismo=operariado+filosofia
+capitalismo=fabrica+banco
+telegrafo=eletricidade+escrita
+telefone=eletricidade+linguagem
+lampada=eletricidade+vidro
+fotografia=vidro+pintura
+televisao=cinema+radio
+petroleo=animal+terra
+motor=petroleo+engrenagem
+automovel=motor+roda
+aviao=motor+ceu
+foguete=motor+estrelas
+satelite=foguete+lua
+astronauta=foguete+gente
+corrida_espacial=foguete+nacao
+estacao_espacial=astronauta+satelite
+algoritmo=algebra+computador
+ia=algoritmo+linguagem
+celular=telefone+computador
+redes_sociais=internet+bando
+streaming=internet+cinema
+videogame=computador+tabuleiro
+emoji=meme+escrita
+wikipedia=internet+enciclopedia
+podcast=internet+radio
+sufragio=democracia+direitos
+feminismo=direitos+parentesco
+escola_publica=universidade+estado
+alfabetizacao=escola_publica+alfabeto
+onu=diplomacia+nacao
+copa=futebol+nacao
+telenovela=televisao+narrativa
+quadrinhos=imprensa+pintura
+manga=japoneses+quadrinhos
+anime=manga+cinema
+pop=rock+radio
+kpop=hangul+pop
+reggae=blues+ilha
+funk=jazz+danca
+bossa_nova=samba+jazz
+tropicalia=bossa_nova+rock
+acordeao=flauta+ferro
+forro=acordeao+povo_brasileiro
+carnaval=samba+povo_brasileiro
+pizza=trigo+tomate
+hamburguer=pao+gado
+sorvete=leite+gelo
+fastfood=hamburguer+fabrica
+churrasco=gado+fogueira
+moqueca=pesca+ceramica
+pao_queijo=queijo+mandioca
+turismo=aviao+cidade
+basquete=esporte+borracha
+surfe=polinesios+esporte
+judo=samurai+esporte
+jiujitsu=judo+povo_brasileiro
+ecologia=floresta+filosofia
+mudanca_climatica=petroleo+ceu
+energia_solar=sol+eletricidade
+energia_eolica=moinho+eletricidade
+hidreletrica=rio+eletricidade
+agroecologia=terra_preta+ecologia
+direitos_territoriais=tupi+direitos
+vacina=medicina+microscopio
+saude_publica=hospital+estado
+aldeia_global=globalizacao+aldeia
+patrimonio=museu+ancestrais
+saberes=ancestrais+ervas
+antropologia=historia+bando
+astronomia_cultural=astronomia+antropologia
+educacao_indigena=escola_publica+tupi
+polvora=fogo+sal
+bussola=observar+pedra
+papel=planta+escrita
+imprensa=forja+escrita
+eletricidade=relampago+metalurgia
+radio=relampago+musica
+cinema=relampago+pintura
+computador=relampago+numeros
+internet=relampago+linguagem
+futebol=couro+bando
+samba=tambor+danca
+jazz=flauta+tambor
+rock=tambor+relampago
+hiphop=narrativa+tambor
+blues=musica+enterro
+capoeira=danca+conflito
+candomble=xama+tambor
+vodu=xama+totem
+sincretismo=ritual+escambo
+crioulo=linguagem+escambo
+lingua_geral=linguagem+canoa
+quilombo=aldeia+resistencia
+resistencia=conflito+aldeia
+colonizacao=navio+exercito
+missao=sacerdote+navio
+iluminismo=fogueira+filosofia
+engrenagem=roda+ferro
+revolucao=maquina_vapor+cidade
+nacao=estado+linguagem
+democracia=conselho+leis
+universidade=filosofia+cidade
+catedral=templo+pedra
+algebra=numeros+escrita
+cafe=semente+fogueira
+cha=fogueira+planta
+chocolate=semente+maias
+vikings=povo_gelo+vela
+mongois=cavaleiros+conflito
+incas=andinos+realeza
+zen=budismo+taoismo
+sufismo=islamismo+musica
+cristianismo=judaismo+estrada
+imperio=hierarquia+exercito
+moeda=ouro+mercado`;
+const MEDIATORS=['trilha','canoa','escambo','casamento','conflito','migracao','estrada','caravana','rota_seda','navio','missao','colonizacao','resistencia','diplomacia'];
+const STARTERS=['gente','fogo','terra','ceu'];
+/*ENDDATA*/
+</script>
+
+<script>
+const ERAS={1:'Origens',2:'Sementes e Cidades',3:'Impérios e Rotas',4:'Fé e Comércio',5:'Choque e Mestiçagem',6:'Mundo Moderno'};
+const CATS={ba:'Elementos',na:'Natureza',po:'Povos',te:'Técnicas',cr:'Crenças',ar:'Artes',sa:'Saberes',in:'Instituições',al:'Alimentos',co:'Contatos'};
+const items=ITEMS.split('\n').map(l=>{const p=l.split('|');return{id:p[0],name:p[1],emoji:p[2],cat:p[3],era:+p[4],desc:p[5]}});
+const by={};items.forEach(i=>by[i.id]=i);
+const medSet=new Set(MEDIATORS);
+const recs=[];const recMap={};
+const keyOf=(a,b,m)=>[a,b].sort().join('+')+(m?'@'+m:'');
+RECIPES.split('\n').forEach(l=>{const [r,left]=l.split('=');let m=null,pair=left;if(left.includes('@')){[pair,m]=left.split('@')}const [a,b]=pair.split('+');recs.push({a,b,m,r});recMap[keyOf(a,b,m)]=r});
+
+const KEY='alquimia-social-v1';
+let disc=new Set(STARTERS),how={},fresh=new Set(),filter='all';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.d)){disc=new Set([...STARTERS,...s.d.filter(x=>by[x])]);how=s.how||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({d:[...disc],how}))}catch(e){}}
+let order=[...disc];
+let slot={a:null,b:null,m:null};
+
+const $=id=>document.getElementById(id);
+const isPovo=id=>id&&by[id].cat==='po';
+const needMed=()=>isPovo(slot.a)&&isPovo(slot.b);
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+
+function drawSlot(el,id,ph){
+  el.className='slot'+(el.id==='sM'?' med':'');
+  if(id){const i=by[id];el.classList.add('fill','c-'+i.cat);el.innerHTML=`<span class="e">${i.emoji}</span><span class="n">${i.name}</span>`}
+  else el.innerHTML=`<span class="ph">${ph}</span>`;
+}
+function render(){
+  $('count').textContent=`${disc.size}/${items.length}`;$('sub').textContent=`protótipo · ${items.length} itens`;
+  drawSlot($('sA'),slot.a,'toque num item');drawSlot($('sB'),slot.b,'toque noutro');drawSlot($('sM'),slot.m,'contato');
+  const nm=needMed();
+  $('sM').style.display=nm?'flex':'none';$('opM').style.display=nm?'block':'none';
+  $('contacts').classList.toggle('on',nm);
+  if(nm){
+    const have=MEDIATORS.filter(m=>disc.has(m));
+    $('chips').innerHTML=have.length?have.map(m=>`<button class="chip c-co" data-m="${m}"><span>${by[m].emoji}</span>${by[m].name}</button>`).join(''):'<div class="empty">Você ainda não descobriu nenhum contato. Tente Gente + Terra (🥾) ou Ferramenta + Bando (🔄).</div>';
+  }
+  // filters
+  const cats=['all','open',...Object.keys(CATS).filter(c=>[...disc].some(i=>by[i].cat===c))];
+  $('filters').innerHTML=cats.map(c=>`<button class="f${filter===c?' on':''}" data-f="${c}">${c==='all'?'Todos':c==='open'?'Em aberto':CATS[c]}</button>`).join('');
+  const openSet=new Set(order.filter(isOpen));
+  const nq=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const qq=nq($('q').value||'');
+  const list=order.filter(id=>(filter==='all'||(filter==='open'?openSet.has(id):by[id].cat===filter))&&(!qq||nq(by[id].name).includes(qq)));
+  $('grid').innerHTML=list.map(id=>{const i=by[id];return`<button class="tile c-${i.cat}${fresh.has(id)?' new':''}${openSet.has(id)?'':' done'}" data-id="${id}"><span class="e">${i.emoji}</span><span class="n">${i.name}</span></button>`}).join('');
+}
+
+function tap(id){
+  fresh.delete(id);
+  if(slot.a&&slot.b){
+    if(needMed()){
+      if(medSet.has(id)){slot.m=id;combine();return}
+      toast('Escolha um contato: como esses povos se encontram?');return;
+    }
+    slot={a:id,b:null,m:null};render();return;
+  }
+  if(!slot.a){slot.a=id}else{slot.b=id}
+  render();
+  if(slot.a&&slot.b&&!needMed())combine();
+}
+function shake(){['sA','sB','sM'].forEach(i=>{const e=$(i);e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')})}
+const NADA=['Nada aconteceu.','Sem reação.','Essa mistura não rendeu.','Nada de novo aqui.'];
+let fails=0;
+function isOpen(id){return recs.some(r=>(r.a===id||r.b===id||r.m===id)&&!disc.has(r.r))}
+function failMsg(a,b){
+  fails++;
+  const done=[a,b].filter(x=>x&&!isOpen(x));
+  if(done.length===2)return by[a].name+' e '+by[b].name+' já deram tudo o que podiam.';
+  if(done.length===1)return by[done[0]].name+' já deu tudo o que podia (✓).';
+  if(fails>=4){fails=0;return 'Travou? Toque em 💡 Dica ou use o filtro "Em aberto".'}
+  return NADA[Math.floor(Math.random()*NADA.length)];
+}
+function combine(){
+  const {a,b,m}=slot;
+  let r=recMap[keyOf(a,b,m)];
+  if(!r&&m)r=recMap[keyOf(a,b,null)];
+  if(!r&&!m)r=recMap[keyOf(a,b,null)];
+  if(!r){
+    shake();
+    if(m){toast('Esses povos se encontraram, mas nada de novo surgiu. Tente outro contato!');slot.m=null;render();}
+    else{toast(failMsg(a,b));setTimeout(()=>{slot={a:null,b:null,m:null};render()},350)}
+    return;
+  }
+  fails=0;const isNew=!disc.has(r);
+  if(isNew){disc.add(r);order.push(r);fresh.add(r);how[r]=by[a].name+' + '+by[b].name+(m?' ('+by[m].name+')':'');save();}
+  slot={a:null,b:null,m:null};
+  render();showResult(r,isNew);
+}
+function showResult(id,isNew){
+  const i=by[id];
+  $('sheet').innerHTML=`<div class="big c-${i.cat}">${i.emoji}</div><div class="tag ${isNew?'newt':''}">${isNew?'NOVA DESCOBERTA':'já descoberto'} · ${CATS[i.cat]}</div><h3>${i.name}</h3><p>${i.desc}</p><div class="how">${how[id]||''}</div><div class="tag" style="margin-bottom:14px">Era ${i.era} · ${ERAS[i.era]}</div><button class="ok" id="okb">Continuar</button>`;
+  $('veil').classList.add('on');
+  $('okb').onclick=()=>$('veil').classList.remove('on');
+}
+$('veil').addEventListener('click',e=>{if(e.target.id==='veil')$('veil').classList.remove('on')});
+
+$('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)tap(t.dataset.id)});
+$('filters').addEventListener('click',e=>{const t=e.target.closest('.f');if(t){filter=t.dataset.f;render()}});
+$('chips').addEventListener('click',e=>{const t=e.target.closest('.chip');if(t){slot.m=t.dataset.m;combine()}});
+$('sA').onclick=()=>{slot={a:slot.b,b:null,m:null};render()};
+$('sB').onclick=()=>{slot.b=null;slot.m=null;render()};
+$('sM').onclick=()=>{slot.m=null;render()};
+$('q').addEventListener('input',render);
+$('btnClear').onclick=()=>{slot={a:null,b:null,m:null};$('hintBox').style.display='none';render()};
+
+$('btnHint').onclick=()=>{
+  const c=recs.filter(r=>!disc.has(r.r)&&disc.has(r.a)&&disc.has(r.b)&&(!r.m||disc.has(r.m)));
+  const box=$('hintBox');box.style.display='block';
+  if(!c.length){box.textContent='Sem dicas por enquanto. Descubra mais coisas e tente de novo!';return}
+  const r=c[Math.floor(Math.random()*c.length)];
+  const A=by[r.a],B=by[r.b];
+  if(r.m)box.innerHTML=`💡 Junte <b>${A.emoji} ${A.name}</b> com outro povo, usando o contato <b>${by[r.m].emoji} ${by[r.m].name}</b>.`;
+  else box.innerHTML=`💡 Tente <b>${A.emoji} ${A.name}</b> com algo da categoria <b>${CATS[B.cat]}</b>.`;
+};
+
+// livro
+function renderBook(){
+  let h=`<p class="lock" style="margin-top:14px">Cada descoberta fica registrada aqui com a receita que a criou.</p>`;
+  for(let e=1;e<=6;e++){
+    const all=items.filter(i=>i.era===e),got=all.filter(i=>disc.has(i.id));
+    h+=`<div class="era"><h2>Era ${e} · ${ERAS[e]}</h2><span>${got.length}/${all.length}</span></div>`;
+    h+=got.map(i=>`<div class="bk c-${i.cat}"><span class="e">${i.emoji}</span><div><b>${i.name}</b><p>${i.desc}</p>${how[i.id]?`<div class="how">${how[i.id]}</div>`:''}</div></div>`).join('');
+    if(all.length-got.length>0)h+=`<p class="lock">… e mais ${all.length-got.length} por descobrir</p>`;
+  }
+  h+=`<button class="ghost reset" id="reset">Recomeçar do zero</button>`;
+  $('book').innerHTML=h;
+  let armed=false;
+  $('reset').onclick=()=>{
+    if(!armed){armed=true;$('reset').textContent='Toque de novo para apagar tudo';setTimeout(()=>{armed=false;if($('reset'))$('reset').textContent='Recomeçar do zero'},3000);return}
+    disc=new Set(STARTERS);how={};fresh=new Set();order=[...STARTERS];slot={a:null,b:null,m:null};save();show('play');render();
+  };
+}
+function show(w){
+  const p=w==='play';
+  $('play').style.display=p?'':'none';$('inv').style.display=p?'':'none';$('book').style.display=p?'none':'';
+  $('tabPlay').classList.toggle('on',p);$('tabBook').classList.toggle('on',!p);
+  if(!p)renderBook();
+}
+$('tabPlay').onclick=()=>show('play');$('tabBook').onclick=()=>show('book');
+render();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
