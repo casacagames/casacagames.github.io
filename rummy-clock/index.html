@@ -92,7 +92,7 @@ h1{margin:0;font:900 clamp(30px,5.4vh,52px)/1 Rubik,system-ui,sans-serif;font-si
       <h3>O que fica no aparelho</h3>
       <p>Para abrir sem internet, o navegador guarda uma cópia dos arquivos do app no seu aparelho. Nada sobre as partidas é salvo ou enviado.</p>
       <h3>Serviços de terceiros</h3>
-      <p>As fontes de letra vêm do Google Fonts e um pequeno código que mantém a tela acesa vem do cdnjs (Cloudflare). Ao carregar esses arquivos, esses serviços recebem dados técnicos normais da internet, como o endereço IP.</p>
+      <p>As fontes de letra vêm do Google Fonts. Ao carregá-las, o Google recebe dados técnicos normais da internet, como o endereço IP.</p>
       <p><a href="privacidade.html">Política de privacidade completa</a></p>
     </section>
     <p class="muted">Contato: casaca.games@gmail.com · Instagram e TikTok: @casaca.games</p>
@@ -143,30 +143,45 @@ h1{margin:0;font:900 clamp(30px,5.4vh,52px)/1 Rubik,system-ui,sans-serif;font-si
 .dots i{width:12px;height:12px;border-radius:50%;transition:outline-color .2s}
 .dots i.on{outline:2px solid #fff;outline-offset:2px}
 .status{text-align:center;margin-top:10px;font-weight:700;font-size:clamp(12px,2vh,16px)}
+.awake{text-align:center;margin-top:6px;min-height:1.2em;font-size:clamp(10px,1.5vh,12px);color:#ffe9a8}
 .credit{text-align:center;margin-top:8px;font-size:clamp(10px,1.5vh,12px);opacity:.7}
 </style>
 <div class="foot">
   <div class="bar"><div class="fill" id="fill"></div></div>
   <div class="dots" id="dots"><i class="on" style="background:#16120c"></i><i style="background:#e8392b"></i><i style="background:#f07a12"></i><i style="background:#3b5cff"></i></div>
   <div class="status" id="status">Pronto</div>
+  <div class="awake" id="awake" aria-live="polite"></div>
   <div class="credit">produzido por Casaca Games</div>
 </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"></script>
+<video id="wake" muted playsinline webkit-playsinline loop preload="auto" aria-hidden="true" tabindex="-1" disableremoteplayback
+  style="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1">
+  <source src="acordado.mp4" type="video/mp4"><source src="acordado.webm" type="video/webm">
+</video>
 <script>
 {
-/* Mantém a tela acesa: tenta a Wake Lock API; se o navegador recusar, usa vídeo invisível em loop (NoSleep) */
-let lock=null,keepOn=false,ns=null;
-async function keepAwake(){
-  keepOn=true;
-  try{ if('wakeLock' in navigator){ if(!lock||lock.released) lock=await navigator.wakeLock.request('screen'); return; } }catch(e){}
-  try{
-    if(!ns&&window.NoSleep){ try{delete Navigator.prototype.wakeLock}catch(e){} ns=new NoSleep(); }
-    if(ns&&!ns.isEnabled) await ns.enable();
-  }catch(e){}
+/* Mantém a tela acesa em iOS e Android usando dois métodos ao mesmo tempo:
+   1) Wake Lock API (Chrome/Android, Safari 16.4+);
+   2) um vídeo mudo e invisível tocando em loop, que impede o bloqueio mesmo onde a Wake Lock falha
+      (iPhone com o app na tela de início, navegadores antigos, Samsung Internet etc.). */
+const v=document.getElementById('wake'),badge=document.getElementById('awake');
+v.muted=true;
+let want=false,lock=null;
+function show(){const on=want&&((lock&&!lock.released)||!v.paused);badge.textContent=on?'Tela sempre acesa: ligada':'';}
+function playVid(){try{const p=v.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+async function getLock(){
+  if(!('wakeLock' in navigator)||document.visibilityState!=='visible'||(lock&&!lock.released))return;
+  try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{show();if(want&&document.visibilityState==='visible')setTimeout(getLock,500);});}catch(e){}
+  show();
 }
-document.addEventListener('visibilitychange',()=>{ if(keepOn&&document.visibilityState==='visible'&&!ns) keepAwake(); });
+v.addEventListener('timeupdate',()=>{if(v.currentTime>3)v.currentTime=.1;});
+v.addEventListener('pause',()=>{show();if(want&&document.visibilityState==='visible')setTimeout(playVid,300);});
+v.addEventListener('playing',show);
+function keepAwake(){want=true;playVid();getLock();}
+document.addEventListener('visibilitychange',()=>{if(want&&document.visibilityState==='visible'){playVid();getLock();}});
+document.addEventListener('pointerdown',()=>{if(want){if(v.paused)playVid();getLock();}},{passive:true});
+setInterval(()=>{if(want&&document.visibilityState==='visible'){if(v.paused)playVid();getLock();}},15000);
 window.__keepAwake=keepAwake;
 }
 </script>
@@ -215,6 +230,7 @@ tile.addEventListener('click',()=>{
   pauseBtn.disabled=false;setPauseIcon();tick();
 });
 pauseBtn.addEventListener('click',()=>{
+  if(window.__keepAwake)window.__keepAwake();
   if(!started||remaining<=0)return;
   if(running){running=false;cancelAnimationFrame(raf);statusEl.textContent='Pausado · jogada '+turn}
   else{running=true;endAt=performance.now()+remaining;statusEl.textContent='Jogada '+turn;tick()}
