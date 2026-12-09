@@ -95,6 +95,7 @@ h1{margin:0;font:900 clamp(30px,5.4vh,52px)/1 Rubik,system-ui,sans-serif;font-si
       <p>As fontes de letra vêm do Google Fonts. Ao carregá-las, o Google recebe dados técnicos normais da internet, como o endereço IP.</p>
       <p><a href="privacidade.html">Política de privacidade completa</a></p>
     </section>
+    <p class="muted">Versão 4 · 9/12/2026</p>
     <p class="muted">Contato: casaca.games@gmail.com · Instagram e TikTok: @casaca.games</p>
   </div>
 </div>
@@ -245,7 +246,19 @@ for(const b of sheet.querySelectorAll('[role=tab]'))b.addEventListener('click',(
   for(const p of sheet.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==b.dataset.t;
 });
 render();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  /* busca sempre a versão nova: confere ao abrir e ao voltar para o app; se chegou versão nova e o relógio está parado, recarrega */
+  let reloaded=false;
+  try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})});
+  }).catch(()=>{})}catch(e){}
+  const hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadCtrl||reloaded)return;
+    const go=()=>{if(!reloaded&&!running){reloaded=true;location.reload()}};
+    go();if(!reloaded){const t=setInterval(()=>{go();if(reloaded)clearInterval(t)},1000)}
+  });
+}
 }
 </script>
 </body>
