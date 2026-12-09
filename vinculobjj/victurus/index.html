@@ -317,7 +317,7 @@ const tcls=(u,id)=>"c"+(u.turmas.findIndex(t=>t.id===id)%5+1);
 const beltsOf=(u,tid)=>{const t=T(u,tid);return t.tipo==="kids"?(t.cat==="juvenil"?KB.concat(["azul"]):KB):AB};
 const previsto=u=>ativos(u).reduce((s,a)=>s+T(u,a.turma).preco,0);
 const recebido=u=>ativos(u).filter(a=>a.pagos[MES]).reduce((s,a)=>s+T(u,a.turma).preco,0);
-const MENSAL=99.9;
+const MENSAL=89.9;
 const fatura=u=>u.status==="ativa"?MENSAL:0;
 const vencDe=(m,a)=>m+"-"+pad2(Math.min(28,a.venc));
 const mesCurto=m=>MESES[+m.slice(5,7)-1].slice(0,3)+"/"+m.slice(2,4);

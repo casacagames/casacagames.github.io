@@ -1,6 +1,6 @@
 // Guarda o site do Vínculo BJJ para abrir rápido, até sem internet.
 // Não mexe nas páginas dos clientes (ex.: /victurus/), que têm o próprio app.
-const CACHE = 'vinculobjj-v1';
+const CACHE = 'vinculobjj-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './img/victurus-stab.webp',
   './fonts/anton-latin-400-normal.woff2', './fonts/inter-latin-wght-normal.woff2', './fonts/black-ops-one-latin-400-normal.woff2',
   './icons/vinculo-192.png', './icons/vinculo-512.png', './icons/vinculo-maskable-512.png', './icons/vinculo-apple-180.png', './icons/favicon.svg'];
