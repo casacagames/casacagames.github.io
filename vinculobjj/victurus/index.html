@@ -822,6 +822,7 @@ document.body.addEventListener("submit",e=>{
   if(f.id==="fEq"&&adm(m)){if($("ePapel").value==="gestor"&&m.papel!=="dono")return toast("Só o responsável cria acessos de gestão");const em=$("eEmail").value.trim().toLowerCase(),nm=$("eNome").value.trim();if(!emailOk(em)||!nm)return;if(S.users.some(y=>y.email===em))return toast("Esse e-mail já tem acesso");const pw=tempPass();S.users.push({id:uid("p"),email:em,nome:nm,papel:$("ePapel").value,unit:u.id,senha:pw,trocar:true});save();render();return toast("Acesso criado. Senha provisória enviada: "+pw)}
 });
 const m0=me();V=m0?(m0.papel==="controlador"?{n:"painel"}:{n:"gestao",u:m0.unit}):{n:"home"};
+if(!m0&&location.hash==="#matricula"&&U("serra")){pubTab="matricula";V={n:"unit",u:"serra"}}
 render();
 }
 </script>
