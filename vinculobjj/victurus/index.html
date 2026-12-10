@@ -255,7 +255,7 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const tempPass=()=>"Vic-"+Math.floor(1000+Math.random()*9000);
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const belt=f=>{const[a,b]=String(f||"").split("/");const c=COR[a]||"#ccc";const bg=b?`linear-gradient(${c} 0 34%,${COR[b]} 34% 66%,${c} 66%)`:c;return `<span class="belt${f==="preta"?" preta":""}" style="background:${bg}" title="Faixa ${f}" aria-hidden="true"></span>`};
-const ROLE={controlador:"controlador",dono:"responsável",gestor:"gestão",professor:"professor"};
+const ROLE={controlador:"controlador",dono:"responsável",gestor:"gestão",professor:"professor",instrutor:"instrutor"};
 
 /* ---------- exemplo ---------- */
 const NOMES=["Ana","Bruno","Carla","Diego","Eduarda","Gabriel","Helena","Igor","Júlia","Kauã","Larissa","Mateus","Nicole","Otávio","Paula","Rafael","Sofia","Vitor","Valentina","Wesley","Yasmin","Lucas","Beatriz","Pedro","Manuela","Arthur","Lívia","Enzo","Alice","Heitor","Laura","Davi","Isabela","Miguel","Lorena","Samuel","Clara","Bernardo","Mariana","Caio"];
@@ -288,7 +288,8 @@ function exemplo(){return{
   users:[{id:"ctrl",email:"controlador@exemplo.com",nome:"Controlador da rede",papel:"controlador",unit:null,senha:"victurus"},
     {id:"tiago",email:"tiago@exemplo.com",nome:"Tiago Stabnow",papel:"dono",unit:"serra",senha:"victurus"},
     {id:"filipe",email:"filipe@exemplo.com",nome:"Filipe Stabnow",papel:"gestor",unit:"serra",senha:"victurus"},
-    {id:"aux",email:"professor@exemplo.com",nome:"Professor auxiliar (exemplo)",papel:"professor",unit:"serra",senha:"victurus"}],
+    {id:"aux",email:"professor@exemplo.com",nome:"Professor auxiliar (exemplo)",papel:"professor",unit:"serra",senha:"victurus"},
+    {id:"instr",email:"instrutor@exemplo.com",nome:"Instrutor auxiliar (exemplo)",papel:"instrutor",unit:"serra",senha:"victurus"}],
   units:[serraExemplo(),
     pend("colina","Colina de Laranjeiras","Sensei Eleser Batista","Rua Monte Ararate, 61 · Colina de Laranjeiras · Serra – ES"),
     pend("jaca","Jacaraípe","Sensei Thalysson Boi","Rua Belém, 29 · Parque Jacaraípe · Serra – ES"),
@@ -302,30 +303,30 @@ let sess=null;try{sess=sessionStorage.getItem("victurus-sess3")}catch(e){}
 const setSess=id=>{sess=id;try{id?sessionStorage.setItem("victurus-sess3",id):sessionStorage.removeItem("victurus-sess3")}catch(e){}};
 
 /* ---------- consultas ---------- */
-let perfilId=null,V={n:"home"},tab="hoje",q="",fT="todos",chDate=HOJE,chHora=null,chSel=null,gradId=null,pgId=null,pgFaixa=null,loginErr="",F=null,creds=null;
+let pedEd=null,perfilId=null,V={n:"home"},tab="hoje",q="",fT="todos",chDate=HOJE,chHora=null,chSel=null,gradId=null,pgId=null,pgFaixa=null,loginErr="",F=null,creds=null;
 const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2800)};
 const U=id=>S.units.find(u=>u.id===id);
 const me=()=>S.users.find(u=>u.id===sess)||null;
 const fin=m=>m&&(m.papel==="dono"||m.papel==="gestor");
 const adm=fin;
-const podeRemover=(m,x)=>x.papel==="professor"?adm(m):x.papel==="gestor"?m.papel==="dono":false;
+const podeRemover=(m,x)=>(x.papel==="professor"||x.papel==="instrutor")?adm(m):x.papel==="gestor"?m.papel==="dono":false;
 const ativos=u=>u.alunos.filter(a=>a.ativo);
 const PLANOS=[["mensal","Mensal",1],["trimestral","Trimestral",3],["semestral","Semestral",6],["anual","Anual",12]];
 const planosOf=u=>u.planos||{trimestral:5,semestral:10,anual:15};
 const T=(u,id)=>u.turmas.find(t=>t.id===id)||{nome:id,preco:0,tipo:"adulto"};
 const tcls=(u,id)=>"c"+(u.turmas.findIndex(t=>t.id===id)%5+1);
 const beltsOf=(u,tid)=>{const t=T(u,tid);return t.tipo==="kids"?(t.cat==="juvenil"?KB.concat(["azul"]):KB):AB};
-const previsto=u=>ativos(u).reduce((s,a)=>s+T(u,a.turma).preco,0);
-const recebido=u=>ativos(u).filter(a=>a.pagos[MES]).reduce((s,a)=>s+T(u,a.turma).preco,0);
+const previsto=u=>ativos(u).filter(a=>!a.bolsista).reduce((s,a)=>s+T(u,a.turma).preco,0);
+const recebido=u=>ativos(u).filter(a=>!a.bolsista&&a.pagos[MES]).reduce((s,a)=>s+T(u,a.turma).preco,0);
 const MENSAL=89.9;
 const fatura=u=>u.status==="ativa"?MENSAL:0;
 const vencDe=(m,a)=>m+"-"+pad2(Math.min(28,a.venc));
 const mesCurto=m=>MESES[+m.slice(5,7)-1].slice(0,3)+"/"+m.slice(2,4);
-function devidos(a){const ini=a.inicio.slice(0,7),out=[];for(let i=-3;i<=0;i++){const m=mAdd(MES,i);if(m<ini)continue;if(!a.pagos[m]&&vencDe(m,a)<HOJE)out.push(m)}return out}
+function devidos(a){if(a.bolsista)return [];const ini=a.inicio.slice(0,7),out=[];for(let i=-3;i<=0;i++){const m=mAdd(MES,i);if(m<ini)continue;if(!a.pagos[m]&&vencDe(m,a)<HOJE)out.push(m)}return out}
 const atraso=a=>{const d=devidos(a);return d.length?diff(HOJE,vencDe(d[0],a)):0};
 const emAberto=(u,a)=>devidos(a).length*T(u,a.turma).preco;
-function situacao(a){const dv=devidos(a);if(dv.length)return `<span class="late">${dv.length} em aberto (${dv.map(mesCurto).join(", ")}) · ${atraso(a)} dias de atraso</span>`;return a.pagos[MES]?"Pago em "+MESES[now.getMonth()]:"A vencer no dia "+a.venc}
-function botaoPag(a){const dv=devidos(a);if(dv.length)return `<button class="btn sm pri" type="button" data-pay="${a.id}">Receber ${mesCurto(dv[0])}</button>`;return a.pagos[MES]?`<button class="btn sm" type="button" data-pay="${a.id}">Desfazer</button>`:`<button class="btn sm pri" type="button" data-pay="${a.id}">Registrar ${mesCurto(MES)}</button>`}
+function situacao(a){if(a.bolsista)return "Bolsista · não paga mensalidade";const dv=devidos(a);if(dv.length)return `<span class="late">${dv.length} em aberto (${dv.map(mesCurto).join(", ")}) · ${atraso(a)} dias de atraso</span>`;return a.pagos[MES]?"Pago em "+MESES[now.getMonth()]:"A vencer no dia "+a.venc}
+function botaoPag(a){if(a.bolsista)return "";const dv=devidos(a);if(dv.length)return `<button class="btn sm pri" type="button" data-pay="${a.id}">Receber ${mesCurto(dv[0])}</button>`;return a.pagos[MES]?`<button class="btn sm" type="button" data-pay="${a.id}">Desfazer</button>`:`<button class="btn sm pri" type="button" data-pay="${a.id}">Registrar ${mesCurto(MES)}</button>`}
 const presencas=(u,a,desde)=>u.sessoes.filter(s=>s.data>=(desde||"0")&&s.presentes.includes(a.id)).length;
 function faltou2(u,a){const dias=[...new Set(u.sessoes.filter(s=>s.turmas.includes(a.turma)&&s.data>=a.inicio&&s.data<HOJE).map(s=>s.data))].sort().slice(-2);
   if(dias.length<2)return null;const veio=u.sessoes.some(s=>dias.includes(s.data)&&s.presentes.includes(a.id));
@@ -359,7 +360,7 @@ const ATUALIZ="04/12/2026";
 const DOCS={
 termos:["Termos de uso",`<p>Estes termos valem para quem entra no Victurus Gestão: professores responsáveis, gestão e professores. Ao entrar, você aceita estas regras.</p>
 <h2>Sua conta</h2><p>O acesso é pessoal, com o seu e-mail e uma senha. No primeiro acesso, troque a senha provisória. Não compartilhe a senha. Se notar uso indevido, avise o responsável da unidade e o suporte.</p>
-<h2>Níveis de acesso</h2><ul><li><b>Responsável:</b> tudo da unidade, inclusive financeiro, horários, página e acessos da equipe.</li><li><b>Gestão:</b> tudo da unidade, inclusive financeiro e horários. Cria e remove acessos de professores.</li><li><b>Professor:</b> alunos/as, chamada, graduação e perfil dos alunos/as, sem valores nem mensalidades.</li></ul>
+<h2>Níveis de acesso</h2><ul><li><b>Responsável:</b> tudo da unidade, inclusive financeiro, horários, página e acessos da equipe.</li><li><b>Gestão:</b> tudo da unidade, inclusive financeiro e horários. Cria e remove acessos de professores e instrutores.</li><li><b>Professor e instrutor:</b> alunos/as, chamada, graduação e perfil dos alunos/as, sem valores nem mensalidades.</li></ul>
 <h2>Uso permitido</h2><p>Use o sistema só para a gestão da sua unidade. Os dados de alunos/as e responsáveis são confidenciais: não copie nem repasse para fora da unidade.</p>
 <h2>Mensagens</h2><p>As mensagens prontas de falta, evolução e cobrança saem do seu próprio WhatsApp. Cobranças de alunos/as menores de idade vão sempre para o responsável.</p>
 <h2>Fotos</h2><p>A foto do aluno/a é opcional e só pode ser de kimono, no tatame. Para menores, só com autorização do responsável no termo de matrícula.</p>
@@ -466,7 +467,7 @@ function login(){
 /* ---------- formulário de cadastro da unidade ---------- */
 function novoForm(u){return{unit:u.id,dono:{nome:u.prof.replace(/^(Sensei|Senseis|Mestre|Prof\.)\s*/,""),email:"",whats:""},endereco:u.endereco,insta:"",whats:"",
   turmas:Object.fromEntries(TPAD.map(t=>[t[0],{on:false,preco:t[3]==="adulto"?150:120}])),grade:[{dia:"seg",hora:"19h",turma:""}],ativ:Object.fromEntries(APAD.map(a=>[a,{on:false,prof:""}])),outras:"",
-  gestores:[],profs:[{nome:"",email:"",faixa:"preta"}],err:""}}
+  gestores:[],profs:[{nome:"",email:"",faixa:"preta",funcao:"professor"}],err:""}}
 function formUnidade(){
   const f=F,u=U(f.unit),tOn=TPAD.filter(t=>f.turmas[t[0]].on);
   const inp=(path,val,type="text",ph="",extra="")=>`<input data-f="${path}" type="${type}" value="${esc(val)}" placeholder="${esc(ph)}" ${extra}>`;
@@ -481,7 +482,7 @@ function formUnidade(){
     <button class="btn sm" type="button" data-addg="1" style="justify-self:start">+ Adicionar treino</button>`:`<p class="note" style="margin:0">Marque as turmas no passo 3 para montar o quadro.</p>`}</section>
   <section class="card step"><h3><span>5</span>O que a unidade oferece</h3><div class="opts">${APAD.map(a=>`<label class="opt" style="grid-template-columns:auto 1fr"><input type="checkbox" data-achk="${esc(a)}" ${f.ativ[a].on?"checked":""}><span>${a}${f.ativ[a].on?`<input data-ap="${esc(a)}" value="${esc(f.ativ[a].prof)}" placeholder="Com qual professor? Horário?" style="width:100%;margin-top:6px;border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:15px">`:""}</span></label>`).join("")}</div>
     <div class="fld"><label>Outras atividades</label>${inp("outras",f.outras,"text","Ex.: treino feminino aos sábados")}</div></section>
-  <section class="card step"><h3><span>6</span>Professores da unidade</h3><p class="note" style="margin:0">Acesso a chamada, alunos/as e graduação. Não veem mensalidades nem valores.</p><div class="rows">${f.profs.map((p,i)=>`<div class="row"><div class="fld"><label>Nome</label><input data-p="profs.${i}.nome" value="${esc(p.nome)}"></div><div class="fld"><label>E-mail</label><input type="email" data-p="profs.${i}.email" value="${esc(p.email)}"></div><div class="fld"><label>Faixa</label><select data-p="profs.${i}.faixa">${AB.map(b=>`<option ${p.faixa===b?"selected":""}>${b}</option>`).join("")}</select></div><button class="btn sm dng" type="button" data-rmp="profs.${i}">Remover</button></div>`).join("")}</div><button class="btn sm" type="button" data-addp="profs" style="justify-self:start">+ Adicionar professor</button></section>
+  <section class="card step"><h3><span>6</span>Professores e instrutores da unidade</h3><p class="note" style="margin:0">Acesso a chamada, alunos/as e graduação. Não veem mensalidades nem valores.</p><div class="rows">${f.profs.map((p,i)=>`<div class="row"><div class="fld"><label>Nome</label><input data-p="profs.${i}.nome" value="${esc(p.nome)}"></div><div class="fld"><label>E-mail</label><input type="email" data-p="profs.${i}.email" value="${esc(p.email)}"></div><div class="fld"><label>Função</label><select data-p="profs.${i}.funcao"><option value="professor" ${p.funcao!=="instrutor"?"selected":""}>Professor</option><option value="instrutor" ${p.funcao==="instrutor"?"selected":""}>Instrutor</option></select></div><div class="fld"><label>Faixa</label><select data-p="profs.${i}.faixa">${AB.map(b=>`<option ${p.faixa===b?"selected":""}>${b}</option>`).join("")}</select></div><button class="btn sm dng" type="button" data-rmp="profs.${i}">Remover</button></div>`).join("")}</div><button class="btn sm" type="button" data-addp="profs" style="justify-self:start">+ Adicionar professor ou instrutor</button></section>
   <section class="card step"><h3><span>7</span>Gestão geral</h3><p class="note" style="margin:0">Pessoas com acesso a tudo da unidade, inclusive mensalidades, atrasos e valores. Você, como responsável, já tem esse acesso.</p><div class="rows">${f.gestores.map((p,i)=>`<div class="row"><div class="fld"><label>Nome</label><input data-p="gestores.${i}.nome" value="${esc(p.nome)}"></div><div class="fld"><label>E-mail</label><input type="email" data-p="gestores.${i}.email" value="${esc(p.email)}"></div><button class="btn sm dng" type="button" data-rmp="gestores.${i}">Remover</button></div>`).join("")}</div><button class="btn sm" type="button" data-addp="gestores" style="justify-self:start">+ Adicionar pessoa da gestão</button></section>
   ${f.err?`<p class="err">${esc(f.err)}</p>`:""}<div class="bar"><span class="note" style="margin:0">Tudo pode ser editado depois, dentro da área da unidade.</span><button class="btn pri" type="button" id="enviarForm">Enviar cadastro e criar acessos</button></div></div>`;
 }
@@ -496,7 +497,7 @@ function enviarForm(){
   if(!f.dono.nome.trim())return fail("Escreva o nome do professor responsável.");
   if(!emailOk(em))return fail("Confira o e-mail do responsável.");
   const tOn=TPAD.filter(t=>f.turmas[t[0]].on);if(!tOn.length)return fail("Marque pelo menos uma turma.");
-  const pessoas=[...f.profs.map(p=>({...p,papel:"professor"})),...f.gestores.map(p=>({...p,papel:"gestor"}))].filter(p=>p.nome.trim()||p.email.trim());
+  const pessoas=[...f.profs.map(p=>({...p,papel:p.funcao==="instrutor"?"instrutor":"professor"})),...f.gestores.map(p=>({...p,papel:"gestor"}))].filter(p=>p.nome.trim()||p.email.trim());
   for(const p of pessoas)if(!emailOk(p.email.trim()))return fail("Confira o e-mail de "+(p.nome||"um dos professores")+".");
   const todos=[em,...pessoas.map(p=>p.email.trim().toLowerCase())];
   if(new Set(todos).size!==todos.length)return fail("Há e-mails repetidos no cadastro.");
@@ -505,7 +506,7 @@ function enviarForm(){
   u.grade=f.grade.map(g=>[g.dia,g.hora,g.turma||tOn[0][0],""]).filter((g,i,a)=>a.findIndex(x=>x.join()===g.join())===i);
   u.atividades=APAD.filter(a=>f.ativ[a].on).map(a=>({nome:a,desc:f.ativ[a].prof||"Horário a combinar.",prof:""}));if(f.outras.trim())u.atividades.push({nome:"Outras atividades",desc:f.outras.trim(),prof:""});
   u.endereco=f.endereco.trim()||u.endereco;u.insta=f.insta.trim();u.whats=f.whats.trim();u.prof="Prof. "+f.dono.nome.trim();u.status="ativa";
-  u.profsPub=[{nome:f.dono.nome.trim(),papel:"Professor responsável",bio:"",whats:f.dono.whats.trim(),foto:""},...pessoas.filter(p=>p.papel==="professor").map(p=>({nome:p.nome.trim(),papel:"Professor · faixa "+p.faixa,bio:"",whats:"",foto:""}))];
+  u.profsPub=[{nome:f.dono.nome.trim(),papel:"Professor responsável",bio:"",whats:f.dono.whats.trim(),foto:""},...pessoas.filter(p=>p.papel==="professor"||p.papel==="instrutor").map(p=>({nome:p.nome.trim(),papel:(p.papel==="instrutor"?"Instrutor":"Professor")+" · faixa "+p.faixa,bio:"",whats:"",foto:""}))];
   const list=[{nome:f.dono.nome.trim(),email:em,papel:"dono"},...pessoas.map(p=>({nome:p.nome.trim(),email:p.email.trim().toLowerCase(),papel:p.papel}))].map(p=>({...p,senha:tempPass()}));
   list.forEach(p=>S.users.push({id:uid("p"),email:p.email,nome:p.nome,papel:p.papel,unit:u.id,senha:p.senha,trocar:true}));
   save();creds={unit:u.nome,list};F=null;go({n:"creds"});
@@ -514,7 +515,7 @@ function enviarForm(){
 /* ---------- painel do controlador ---------- */
 function painel(){
   const us=S.units,at=us.filter(u=>u.status==="ativa"),tot=us.reduce((s,u)=>s+ativos(u).length,0),fat=us.reduce((s,u)=>s+fatura(u),0);
-  const perm=[["Ver os números de todas as unidades",1,0,0,0],["Criar unidade e enviar o link de cadastro",1,0,0,0],["Bloquear ou liberar uma unidade",1,0,0,0],["Editar horários, turmas e estimativas de grau",0,1,1,0],["Criar e remover acessos de professores",0,1,1,0],["Criar e remover acessos de gestão",0,1,0,0],["Mensalidades, atrasos e valores",0,1,1,0],["Alunos/as, chamada e graduação",0,1,1,1]];
+  const perm=[["Ver os números de todas as unidades",1,0,0,0],["Criar unidade e enviar o link de cadastro",1,0,0,0],["Bloquear ou liberar uma unidade",1,0,0,0],["Editar horários, turmas e estimativas de grau",0,1,1,0],["Criar e remover acessos de professores e instrutores",0,1,1,0],["Criar e remover acessos de gestão",0,1,0,0],["Mensalidades, atrasos e valores",0,1,1,0],["Alunos/as, chamada e graduação",0,1,1,1]];
   const c=v=>v?`<span class="yes">Sim</span>`:`<span class="no">Não</span>`;
   return `<h1 class="t">Painel da rede</h1><p class="lede">Você vê os números de cada unidade. Nomes, valores e dados dos alunos/as ficam só com a equipe de cada academia.</p>
   <div class="kpis"><div class="kpi"><span>Unidades no sistema</span><b class="num">${at.length} de ${us.length}</b><small>${us.filter(u=>u.status==="pendente").length} aguardando cadastro</small></div>
@@ -525,7 +526,7 @@ function painel(){
   <td class="r" data-l="">${u.status==="pendente"?`<button class="btn sm" type="button" data-copylink="${u.id}">Copiar link de cadastro</button> <button class="btn sm" type="button" data-form="${u.id}">Abrir formulário</button>`:`<button class="btn sm ${u.status==="ativa"?"dng":"pri"}" type="button" data-toggle="${u.id}">${u.status==="ativa"?"Bloquear":"Liberar"}</button>`}</td></tr>`).join("")}</tbody></table>
   <form class="form" id="fUnit"><div class="fld"><label for="nuNome">Nova unidade</label><input id="nuNome" placeholder="Nome do bairro" required></div><div class="fld"><label for="nuProf">Professor responsável</label><input id="nuProf" placeholder="Nome" required></div><button class="btn pri" type="submit">Adicionar unidade</button></form></div>
   <p class="note">Para cada unidade nova, você envia o link de cadastro ao responsável. Ele preenche o formulário e o sistema cria os acessos da equipe.</p>
-  <section class="sec"><h3>Quem pode fazer o quê</h3><div class="card"><table class="stack"><thead><tr><th>Ação</th><th>Você</th><th>Responsável</th><th>Gestão</th><th>Professor</th></tr></thead><tbody>${perm.map(r=>`<tr><td data-l="Ação">${r[0]}</td><td data-l="Você">${c(r[1])}</td><td data-l="Responsável">${c(r[2])}</td><td data-l="Gestão">${c(r[3])}</td><td data-l="Professor">${c(r[4])}</td></tr>`).join("")}</tbody></table></div>
+  <section class="sec"><h3>Quem pode fazer o quê</h3><div class="card"><table class="stack"><thead><tr><th>Ação</th><th>Você</th><th>Responsável</th><th>Gestão</th><th>Professor / instrutor</th></tr></thead><tbody>${perm.map(r=>`<tr><td data-l="Ação">${r[0]}</td><td data-l="Você">${c(r[1])}</td><td data-l="Responsável">${c(r[2])}</td><td data-l="Gestão">${c(r[3])}</td><td data-l="Professor / instrutor">${c(r[4])}</td></tr>`).join("")}</tbody></table></div>
   <p class="note">Cada pessoa só enxerga a própria academia. Bloquear uma unidade tira o acesso de toda a equipe dela ao mesmo tempo.</p></section>`;
 }
 
@@ -609,13 +610,17 @@ function perfil(u,m,a){
     <label class="okf"><input type="checkbox" id="fotoOk"> Confirmo que a foto é de kimono, no tatame</label>
     <label class="btn sm" for="fotoIn">${a.foto?"Trocar foto":"Adicionar foto"}</label><input id="fotoIn" type="file" accept="image/*" hidden data-foto="${a.id}">
     ${a.foto?`<button class="btn sm dng" type="button" data-rmfoto="${a.id}">Remover foto</button>`:""}<small class="mu">Opcional. Só aparece no site se marcar a opção abaixo, com autorização.</small></div>
-  <div style="display:grid;gap:14px;align-content:start"><div><h2 class="pfn">${esc(a.nome)}</h2><p class="lede" style="margin:0">${a.apelido?"“"+esc(a.apelido)+"” · ":""}${T(u,a.turma).nome} · aluno/a desde ${br(a.inicio)} ${a.ativo?"":`<span class="pill off">Inativo</span>`}</p></div>
+  <div style="display:grid;gap:14px;align-content:start"><div><h2 class="pfn">${esc(a.nome)}</h2><p class="lede" style="margin:0">${a.apelido?"“"+esc(a.apelido)+"” · ":""}${T(u,a.turma).nome} · aluno/a desde ${br(a.inicio)} ${a.ativo?"":`<span class="pill off">Inativo</span>`} ${a.bolsista&&fin(m)?`<span class="pill">Bolsista</span>`:""}</p></div>
     <div class="card pad"><div class="bar"><span>${belt(a.faixa)} <b style="text-transform:capitalize">${a.faixa}</b>${a.grau?" · "+a.grau+"º grau":""} <span class="mu">desde ${br(a.grauDesde)}</span></span><button class="btn sm" type="button" data-grad="${a.id}" data-tabgo="grad">Graduar</button></div>
     ${t?`<div style="margin-top:12px"><div class="bar"><span>Próximo grau (estimativa)</span><b class="num">${n} de ${t} aulas</b></div><div class="meter wide"><i style="width:${Math.min(100,n/t*100)}%"></i></div><p class="note">${n>=t?"Já passou da estimativa de aulas. Avalie a graduação.":"Faltam cerca de "+(t-n)+" aulas."}</p></div>`:`<p class="note">${n} aulas desde a última graduação.</p>`}</div>
     <div class="kpis" style="margin:0"><div class="kpi"><span>Últimos 30 dias</span><b class="num">${u30}</b><small>treinos</small></div><div class="kpi"><span>Total registrado</span><b class="num">${tot}</b><small>${ult?"último em "+br(ult):"sem presença"}</small></div><div class="kpi"><span>Faltas seguidas</span><b class="num">${fs}</b><small>treinos da turma</small></div></div>
     <div class="card pad"><span class="lbl">Últimos treinos da turma</span><div class="dots">${dias.map(d=>{const v=u.sessoes.some(s=>s.data===d&&s.presentes.includes(a.id));return `<span class="${v?"in":""}" title="${br(d)} · ${v?"presente":"faltou"}"></span>`}).join("")||`<small class="mu">Sem treinos registrados.</small>`}</div><small class="mu">Cheio: presente · vazio: faltou</small></div>
     <div class="card pad"><span class="lbl">Graduações</span><ul class="gl">${hist.map(h=>`<li>${belt(h.faixa)} <span style="text-transform:capitalize">${h.faixa}</span>${h.grau?" · "+h.grau+"º grau":""}<span class="mu num">${br(h.data)}</span></li>`).join("")}</ul></div>
-    <form class="card pad" id="fPerfil" data-id="${a.id}" style="display:grid;gap:10px"><span class="lbl">Contatos</span><div class="cols">
+    <form class="card pad" id="fPerfil" data-id="${a.id}" style="display:grid;gap:10px"><span class="lbl">Dados do aluno/a</span><div class="cols">
+      <div class="fld"><label for="pNome">Nome completo</label><input id="pNome" value="${esc(a.nome)}" maxlength="80" required></div>
+      <div class="fld"><label for="pNasc">Data de nascimento</label><input id="pNasc" type="date" value="${esc(a.nasc||"")}"></div>
+      <div class="fld"><label for="pTurma">Turma</label><select id="pTurma">${u.turmas.map(t=>`<option value="${t.id}" ${a.turma===t.id?"selected":""}>${esc(t.nome)}</option>`).join("")}</select></div></div>
+      <span class="lbl" style="margin-top:6px">Contatos</span><div class="cols">
       <div class="fld"><label for="pTel">Telefone do aluno/a (opcional)</label><input id="pTel" type="tel" value="${esc(a.tel)}"></div>
       ${menor(u,a)?`<div class="fld"><label for="pRN">Responsável</label><input id="pRN" value="${esc(a.respNome)}"></div><div class="fld"><label for="pRT">Telefone do responsável</label><input id="pRT" type="tel" value="${esc(a.respTel)}"></div>`:""}
       <div class="fld"><label for="pApel">Apelido no site</label><input id="pApel" value="${esc(a.apelido)}" maxlength="24"></div></div>
@@ -625,15 +630,18 @@ function perfil(u,m,a){
       <div class="fld"><label for="pTamF">Tamanho da faixa</label><select id="pTamF"><option value="">—</option>${TAMS.map(t=>`<option ${a.tamFaixa===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
       <label class="okf"><input type="checkbox" id="pSite" ${a.site!==false?"checked":""}> Apelido e faixa aparecem na página pública${menor(u,a)?" (autorizado pelo responsável no termo de matrícula)":""}</label>
       <label class="okf"><input type="checkbox" id="pFotoPub" ${a.fotoPub?"checked":""} ${a.foto?"":"disabled"}> A foto também aparece na página pública${menor(u,a)?" (só com autorização do responsável)":""}${a.foto?"":" · adicione uma foto primeiro"}</label>
+      ${fin(m)?`<label class="okf"><input type="checkbox" id="pBols" ${a.bolsista?"checked":""}> Bolsista (não paga mensalidade)</label>`:""}
       <button class="btn pri" type="submit" style="justify-self:start">Salvar perfil</button></form>
-    ${fin(m)?`<div class="card pad"><span class="lbl">Financeiro</span><p style="margin:6px 0 0">${brl(T(u,a.turma).preco)} · plano ${a.plano} · vence dia ${a.venc}</p><p style="margin:6px 0 0">${situacao(a)}</p><p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px">${devidos(a).length?msgCobranca(u,a):""}${botaoPag(a)}</p></div>`:""}
+    ${fin(m)?`<div class="card pad"><span class="lbl">Financeiro</span><p style="margin:6px 0 0">${a.bolsista?"Bolsista":brl(T(u,a.turma).preco)+" · plano "+a.plano+" · vence dia "+a.venc}</p><p style="margin:6px 0 0">${situacao(a)}</p><p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px">${devidos(a).length?msgCobranca(u,a):""}${botaoPag(a)}</p></div>`:""}
   </div></div>`;
 }
 function idade(d){if(!d)return "";const b=new Date(d+"T12:00"),n=new Date(HOJE+"T12:00");let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y}
-function pedidosHtml(u){const P=u.pedidos||[];if(!P.length)return "";
-  return `<div class="card pad ped" style="margin-bottom:16px"><div class="bar"><b>Pedidos de matrícula pelo site</b><span class="pill wait">${P.length}</span></div><p class="note" style="margin:4px 0 10px">Só aparecem como alunos/as da unidade depois de aprovados.</p>
-  ${P.map(p=>`<div class="pedi"><div><b>${esc(p.nome)}</b>${p.apelido?` <span class="mu">“${esc(p.apelido)}”</span>`:""}<br><small class="mu">${T(u,p.turma).nome} · ${belt(p.faixa)} ${p.faixa}${p.grau?" · "+p.grau+"º grau":""} · ${p.nasc?idade(p.nasc)+" anos":""} · pedido em ${br(p.data)}${p.indicadoPor?" · indicado por "+esc(p.indicadoPor):""}<br>${[p.tel?"WhatsApp "+esc(p.tel):"",p.respNome?"responsável: "+esc(p.respNome)+" · "+esc(p.respTel):"",p.site?"":"não quer aparecer na página pública"].filter(Boolean).join(" · ")}</small></div>
-  <div class="actw"><button class="btn sm pri" type="button" data-pedok="${p.id}">Aprovar</button><button class="btn sm" type="button" data-pedno="${p.id}">Recusar</button></div></div>`).join("")}</div>`}
+function pedidosHtml(u){const P=u.pedidos||[],m=me();if(!P.length)return "";
+  const BEL=[...new Set([...KB,...AB])];
+  const edit=p=>`<form class="form" id="fPedEd" data-id="${p.id}" style="margin:0"><div class="fld"><label>Nome completo</label><input id="peNome" value="${esc(p.nome)}" maxlength="80" required></div><div class="fld"><label>Apelido no site</label><input id="peApel" value="${esc(p.apelido||"")}" maxlength="24"></div><div class="fld"><label>Data de nascimento</label><input id="peNasc" type="date" value="${esc(p.nasc||"")}"></div><div class="fld"><label>Telefone do aluno/a</label><input id="peTel" type="tel" value="${esc(p.tel||"")}"></div><div class="fld"><label>Turma</label><select id="peTurma">${u.turmas.map(t=>`<option value="${t.id}" ${p.turma===t.id?"selected":""}>${esc(t.nome)}</option>`).join("")}</select></div><div class="fld"><label>Faixa</label><select id="peFaixa">${BEL.map(b=>`<option ${p.faixa===b?"selected":""}>${b}</option>`).join("")}</select></div><div class="fld"><label>Grau</label><select id="peGrau">${[0,1,2,3,4].map(g=>`<option value="${g}" ${(+p.grau||0)===g?"selected":""}>${g}º grau</option>`).join("")}</select></div><div class="fld"><label>Responsável (menores)</label><input id="peRN" value="${esc(p.respNome||"")}"></div><div class="fld"><label>Telefone do responsável</label><input id="peRT" type="tel" value="${esc(p.respTel||"")}"></div><label class="okf"><input type="checkbox" id="peSite" ${p.site?"checked":""}> Aparece na página pública</label>${fin(m)?`<label class="okf"><input type="checkbox" id="peBols" ${p.bolsista?"checked":""}> Bolsista (não paga mensalidade)</label>`:""}<div class="actw"><button class="btn sm pri" type="submit">Salvar alterações</button><button class="btn sm" type="button" data-pedx="1">Cancelar</button></div></form>`;
+  return `<div class="card pad ped" style="margin-bottom:16px"><div class="bar"><b>Pedidos de matrícula pelo site</b><span class="pill wait">${P.length}</span></div><p class="note" style="margin:4px 0 10px">Só aparecem como alunos/as da unidade depois de aprovados. Você pode corrigir qualquer dado antes de aprovar.</p>
+  ${P.map(p=>pedEd===p.id?`<div style="padding:8px 0">${edit(p)}</div>`:`<div class="pedi"><div><b>${esc(p.nome)}</b>${p.apelido?` <span class="mu">“${esc(p.apelido)}”</span>`:""}${p.bolsista?` <span class="pill">Bolsista</span>`:""}<br><small class="mu">${T(u,p.turma).nome} · ${belt(p.faixa)} ${p.faixa}${p.grau?" · "+p.grau+"º grau":""} · ${p.nasc?idade(p.nasc)+" anos":""} · pedido em ${br(p.data)}${p.indicadoPor?" · indicado por "+esc(p.indicadoPor):""}<br>${[p.tel?"WhatsApp "+esc(p.tel):"",p.respNome?"responsável: "+esc(p.respNome)+" · "+esc(p.respTel):"",p.site?"":"não quer aparecer na página pública"].filter(Boolean).join(" · ")}</small></div>
+  <div class="actw"><button class="btn sm" type="button" data-pedit="${p.id}">Editar</button><button class="btn sm pri" type="button" data-pedok="${p.id}">Aprovar</button><button class="btn sm" type="button" data-pedno="${p.id}">Recusar</button></div></div>`).join("")}</div>`}
 
 function tAlunos(u,m){
   const ql=q.trim().toLowerCase(),list=u.alunos.filter(a=>(fT==="todos"||a.turma===fT)&&(!ql||(a.nome+" "+a.apelido).toLowerCase().includes(ql))).sort((x,y)=>(y.ativo-x.ativo)||x.nome.localeCompare(y.nome,"pt-BR"));
@@ -648,7 +656,7 @@ function tAlunos(u,m){
   <div class="fld resp" ${u.turmas[0]&&(u.turmas[0].cat||"adulto")==="adulto"?"hidden":""}><label for="aRespN">Nome do responsável</label><input id="aRespN"></div>
   <label class="okf" style="align-self:center"><input type="checkbox" id="aSite"> Aparece na página pública (menores: só com autorização do responsável)</label>
   <div class="fld resp" ${u.turmas[0]&&(u.turmas[0].cat||"adulto")==="adulto"?"hidden":""}><label for="aRespT">Telefone do responsável</label><input id="aRespT" type="tel" placeholder="(27) 9…"></div>
-  ${fin(m)?`<div class="fld"><label for="aPlano">Plano</label><select id="aPlano">${PLANOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></div><div class="fld"><label for="aVenc">Vencimento</label><select id="aVenc">${[5,10,15,20].map(d=>`<option value="${d}">Dia ${d}</option>`).join("")}</select></div>`:""}
+  ${fin(m)?`<div class="fld"><label for="aPlano">Plano</label><select id="aPlano">${PLANOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></div><div class="fld"><label for="aVenc">Vencimento</label><select id="aVenc">${[5,10,15,20].map(d=>`<option value="${d}">Dia ${d}</option>`).join("")}</select></div><label class="okf" style="align-self:center"><input type="checkbox" id="aBols"> Bolsista (não paga mensalidade)</label>`:""}
   <div class="fld"><label for="aInd">Indicado por</label><input id="aInd" placeholder="Nome de quem indicou"></div><button class="btn pri" type="submit">Cadastrar aluno/a</button></form></div>`;
 }
 function sessoesDoDia(u,d){const dw=dowOf(d),out={};u.grade.filter(g=>g[0]===dw).forEach(g=>{const o=out[g[1]]=out[g[1]]||{hora:g[1],turmas:[],nome:[]};o.turmas.push(g[2]);if(g[3]==="Juvenil e Adulto"&&!o.turmas.includes("adulto"))o.turmas.push("adulto");o.nome.push(g[3]||T(u,g[2]).nome)});
@@ -672,7 +680,7 @@ function tGrad(u){
 }
 function tFin(u){
   const at=ativos(u).sort((x,y)=>atraso(y)-atraso(x)||(!!x.pagos[MES]-!!y.pagos[MES])||x.nome.localeCompare(y.nome,"pt-BR"));
-  const dev=at.filter(a=>devidos(a).length),tot=dev.reduce((s,a)=>s+emAberto(u,a),0),av=at.filter(a=>!devidos(a).length&&!a.pagos[MES]).length;
+  const dev=at.filter(a=>devidos(a).length),tot=dev.reduce((s,a)=>s+emAberto(u,a),0),av=at.filter(a=>!a.bolsista&&!devidos(a).length&&!a.pagos[MES]).length;
   return `<div class="kpis"><div class="kpi"><span>Recebido em ${MESES[now.getMonth()]}</span><b class="num">${brl(recebido(u))}</b><small>de ${brl(previsto(u))}</small></div><div class="kpi"><span>Em atraso</span><b class="num">${dev.length}</b><small>${brl(tot)} em aberto</small></div><div class="kpi"><span>A vencer este mês</span><b class="num">${av}</b></div><div class="kpi"><span>Assinatura do sistema</span><b class="num">${brl(fatura(u))}</b><small>valor fixo por mês</small></div></div>
   <div class="card"><table class="cmp"><thead><tr><th>Aluno/a</th><th>Turma</th><th>Situação</th><th></th></tr></thead><tbody>
   ${at.map(a=>{const d=atraso(a);return `<tr><td>${nomeLink(a)}</td><td class="sub">${T(u,a.turma).nome} · ${brl(T(u,a.turma).preco)}${menor(u,a)?" · responsável: "+esc(a.respNome||"—"):""} · plano ${a.plano} · vence dia ${a.venc}</td><td class="sub">${situacao(a)}</td><td class="act r"><div class="actw">${d>=10?msgCobranca(u,a):""}${botaoPag(a)}</div></td></tr>`}).join("")}</tbody></table></div>`;
@@ -684,8 +692,8 @@ function tUnidade(u,m){
   <section class="sec"><h3>Turmas e mensalidades</h3><div class="card"><table class="stack"><tbody>${u.turmas.map(t=>`<tr><td data-l="Turma">${esc(t.nome)}</td><td class="r" data-l="Mensalidade"><input type="number" min="0" step="5" value="${t.preco}" data-preco="${t.id}" aria-label="Mensalidade ${esc(t.nome)}" style="width:110px;border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:6px 8px;font-size:16px"></td></tr>`).join("")}</tbody></table></div>
   </section>
   <section class="sec"><h3>Planos</h3><p class="note" style="margin:0 0 10px">Desconto de cada plano sobre a mensalidade, pago de uma vez no início do período. Deixe em branco o plano que a unidade não oferece. Aparece na aba Valores da página pública.</p><div class="cols">${PLANOS.slice(1).map(([k,n])=>`<div class="fld"><label for="pl_${k}">${n} · desconto (%)</label><input id="pl_${k}" type="number" min="0" max="50" step="1" value="${planosOf(u)[k]??""}" data-plano="${k}"></div>`).join("")}</div></section><section class="sec"><h3>Estimativa de aulas por grau</h3><p class="note" style="margin:0 0 10px">Referência para o aluno/a acompanhar a evolução. Não é regra de graduação.</p><div class="cols">${[["kids","Kids"],["juvenil","Juvenil"],["branca","Adulto · branca"],["azul","Adulto · azul"],["roxa","Adulto · roxa"],["marrom","Adulto · marrom"]].map(([k,n])=>`<div class="fld"><label for="mt-${k}">${n}</label><input id="mt-${k}" type="number" min="1" value="${MT(u)[k]}" data-metak="${k}"></div>`).join("")}</div></section>
-  <section class="sec"><h3>Equipe e acessos</h3><div class="card"><table class="stack"><thead><tr><th>Pessoa</th><th>Acesso</th><th></th></tr></thead><tbody>${eq.map(x=>`<tr><td data-l="Pessoa"><b>${esc(x.nome||"—")}</b><br><small class="mu">${esc(x.email)}</small></td><td data-l="Acesso">${x.papel==="dono"?"Responsável (tudo)":x.papel==="gestor"?"Gestão geral (com financeiro)":"Professor (sem financeiro)"}${x.trocar?` · <span class="pill wait">senha provisória</span>`:""}</td><td class="r">${podeRemover(m,x)?`<button class="btn sm dng" type="button" data-rmuser="${x.id}">Remover</button>`:""}</td></tr>`).join("")}</tbody></table>
-  <form class="form" id="fEq"><div class="fld"><label for="eNome">Nome</label><input id="eNome" required></div><div class="fld"><label for="eEmail">E-mail</label><input id="eEmail" type="email" required></div><div class="fld"><label for="ePapel">Acesso</label><select id="ePapel"><option value="professor">Professor (sem financeiro)</option>${m.papel==="dono"?`<option value="gestor">Gestão geral (com financeiro)</option>`:""}</select></div><button class="btn pri" type="submit">Criar acesso</button></form></div></section>`;
+  <section class="sec"><h3>Equipe e acessos</h3><div class="card"><table class="stack"><thead><tr><th>Pessoa</th><th>Acesso</th><th></th></tr></thead><tbody>${eq.map(x=>`<tr><td data-l="Pessoa"><b>${esc(x.nome||"—")}</b><br><small class="mu">${esc(x.email)}</small></td><td data-l="Acesso">${x.papel==="dono"?"Responsável (tudo)":x.papel==="gestor"?"Gestão geral (com financeiro)":x.papel==="instrutor"?"Instrutor (sem financeiro)":"Professor (sem financeiro)"}${x.trocar?` · <span class="pill wait">senha provisória</span>`:""}</td><td class="r">${podeRemover(m,x)?`<button class="btn sm dng" type="button" data-rmuser="${x.id}">Remover</button>`:""}</td></tr>`).join("")}</tbody></table>
+  <form class="form" id="fEq"><div class="fld"><label for="eNome">Nome</label><input id="eNome" required></div><div class="fld"><label for="eEmail">E-mail</label><input id="eEmail" type="email" required></div><div class="fld"><label for="ePapel">Acesso</label><select id="ePapel"><option value="professor">Professor (sem financeiro)</option><option value="instrutor">Instrutor (sem financeiro)</option>${m.papel==="dono"?`<option value="gestor">Gestão geral (com financeiro)</option>`:""}</select></div><button class="btn pri" type="submit">Criar acesso</button></form></div></section>`;
 }
 
 /* ---------- render ---------- */
@@ -725,7 +733,7 @@ document.body.addEventListener("click",e=>{
   if(V.n==="form"){
     if(d.addg){F.grade.push({dia:"seg",hora:"19h",turma:""});return render()}
     if(d.rmg){F.grade.splice(+d.rmg,1);return render()}
-    if(d.addp){F[d.addp].push({nome:"",email:"",faixa:"preta"});return render()}
+    if(d.addp){F[d.addp].push({nome:"",email:"",faixa:"preta",funcao:"professor"});return render()}
     if(d.rmp){const[k,i]=d.rmp.split(".");F[k].splice(+i,1);return render()}
     if(b.id==="enviarForm")return enviarForm();
   }
@@ -743,8 +751,10 @@ document.body.addEventListener("click",e=>{
   if(b.id==="saveCh"){const key=chDate+"_"+chHora,cur=sessoesDoDia(u,chDate).find(s=>s.hora===chHora);u.sessoes=u.sessoes.filter(s=>s.id!==key);if(chSel.size)u.sessoes.push({id:key,data:chDate,hora:chHora,turmas:cur.turmas,presentes:[...chSel]});save();render();return toast("Chamada salva: "+chSel.size+" presentes")}
   if(d.pg){pgId=pgId===d.pg?null:d.pg;pgFaixa=null;gradId=null;return render()}
   if(d.pgx){pgId=null;return render()}
+  if(d.pedit&&u){pedEd=d.pedit;return render()}
+  if(d.pedx&&u){pedEd=null;return render()}
   if(d.pedok&&u){const i=(u.pedidos||[]).findIndex(x=>x.id===d.pedok);if(i<0)return;const p=u.pedidos[i];u.pedidos.splice(i,1);
-    u.alunos.push({id:uid("a"),site:p.site,tel:p.tel,respNome:p.respNome,respTel:p.respTel,nasc:p.nasc,foto:"",hist:[{faixa:p.faixa,grau:p.grau,data:HOJE}],nome:p.nome,apelido:p.apelido,turma:p.turma,faixa:p.faixa,grau:p.grau,grauDesde:HOJE,inicio:HOJE,plano:"mensal",venc:10,pagos:{},indicadoPor:p.indicadoPor,ativo:true,aprovadoPor:m.nome,aceite:p.aceite});save();render();return toast(p.nome+" aprovado e incluído nos alunos")}
+    u.alunos.push({id:uid("a"),site:p.site,tel:p.tel,respNome:p.respNome,respTel:p.respTel,nasc:p.nasc,foto:"",hist:[{faixa:p.faixa,grau:p.grau,data:HOJE}],nome:p.nome,apelido:p.apelido,turma:p.turma,faixa:p.faixa,grau:p.grau,grauDesde:HOJE,inicio:HOJE,plano:"mensal",venc:10,pagos:{},indicadoPor:p.indicadoPor,ativo:true,bolsista:!!p.bolsista,aprovadoPor:m.nome,aceite:p.aceite});save();render();return toast(p.nome+" aprovado e incluído nos alunos")}
   if(d.pedno&&u){const i=(u.pedidos||[]).findIndex(x=>x.id===d.pedno);if(i<0)return;const p=u.pedidos[i];if(!confirm("Recusar o pedido de "+p.nome+"? Os dados serão apagados."))return;u.pedidos.splice(i,1);save();render();return toast("Pedido recusado e dados apagados")}
   if(d.grad){gradId=d.grad;pgId=null;if(d.tabgo){tab="grad";perfilId=null}return render()}
   if(d.rmfoto){A(d.rmfoto).foto="";A(d.rmfoto).fotoPub=false;save();render();return toast("Foto removida")}
@@ -796,11 +806,15 @@ document.body.addEventListener("submit",e=>{
     (uu.pedidos=uu.pedidos||[]).push({id:uid("pd"),nome:nm,apelido:$("mApel").value.trim(),nasc,turma:tu,faixa:$("mFaixa").value,grau:+$("mGrau").value,tel:tl,respNome:ad?"":rn,respTel:ad?"":rt,indicadoPor:$("mInd").value.trim(),site:$("mSite").checked,data:HOJE,aceite:new Date().toISOString()});
     matOk=true;save();render();window.scrollTo(0,0);return}
   if(!u)return;
+  if(f.id==="fPedEd"){const p=(u.pedidos||[]).find(x=>x.id===f.dataset.id);if(!p)return;const nm=$("peNome").value.trim();if(!nm)return toast("Escreva o nome do aluno/a");const tl=$("peTel").value.trim(),rt=$("peRT").value.trim(),tu=$("peTurma").value,ad=(T(u,tu).cat||"adulto")==="adulto";
+    if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno/a, com DDD");if(!ad&&(!$("peRN").value.trim()||digits(rt).length<12))return toast("Para Kids e Juvenil, informe o nome e o telefone do responsável, com DDD");
+    Object.assign(p,{nome:nm,apelido:$("peApel").value.trim(),nasc:$("peNasc").value,tel:tl,turma:tu,faixa:$("peFaixa").value,grau:+$("peGrau").value,respNome:ad?"":$("peRN").value.trim(),respTel:ad?"":rt,site:$("peSite").checked});if(fin(m)&&$("peBols"))p.bolsista=$("peBols").checked;pedEd=null;save();render();return toast("Dados do pedido atualizados")}
   if(f.id==="fAluno"){const nm=$("aNome").value.trim();if(!nm)return;const tu=$("aTurma").value,ad=(T(u,tu).cat||"adulto")==="adulto",rn=$("aRespN").value.trim(),rt=$("aRespT").value.trim(),tl=$("aTel").value.trim();
     if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno/a, com DDD");
     if(!ad&&(!rn||digits(rt).length<12))return toast("Para Kids e Juvenil, informe o nome e o telefone do responsável, com DDD");
-    u.alunos.push({id:uid("a"),site:$("aSite").checked,tel:tl,respNome:ad?"":rn,respTel:ad?"":rt,foto:"",hist:[{faixa:$("aFaixa").value,grau:0,data:HOJE}],nome:nm,apelido:$("aApel").value.trim(),turma:tu,faixa:$("aFaixa").value,grau:0,grauDesde:HOJE,inicio:HOJE,plano:$("aPlano")?.value||"mensal",venc:+($("aVenc")?.value||10),pagos:{},indicadoPor:$("aInd").value.trim(),ativo:true});save();render();return toast(nm+" cadastrado")}
+    u.alunos.push({id:uid("a"),site:$("aSite").checked,tel:tl,respNome:ad?"":rn,respTel:ad?"":rt,foto:"",hist:[{faixa:$("aFaixa").value,grau:0,data:HOJE}],nome:nm,apelido:$("aApel").value.trim(),turma:tu,faixa:$("aFaixa").value,grau:0,grauDesde:HOJE,inicio:HOJE,plano:$("aPlano")?.value||"mensal",venc:+($("aVenc")?.value||10),pagos:{},indicadoPor:$("aInd").value.trim(),ativo:true,bolsista:fin(m)&&!!$("aBols")?.checked});save();render();return toast(nm+" cadastrado")}
   if(f.id==="fPerfil"){const a=u.alunos.find(x=>x.id===f.dataset.id),tl=$("pTel").value.trim();if(tl&&digits(tl).length<12)return toast("Confira o telefone do aluno/a, com DDD");
+    const pn=$("pNome").value.trim();if(!pn)return toast("Escreva o nome do aluno/a");const antes=a.nome;a.nome=pn;a.nasc=$("pNasc").value;a.turma=$("pTurma").value;if(a.nomeDip===antes)a.nomeDip="";if(fin(m))a.bolsista=$("pBols").checked;
     if(menor(u,a)){const rt=$("pRT").value.trim();if(digits(rt).length<12)return toast("Informe o telefone do responsável, com DDD");a.respNome=$("pRN").value.trim();a.respTel=rt}
     a.tel=tl;a.site=$("pSite").checked;a.fotoPub=!!a.foto&&$("pFotoPub").checked&&a.site;a.apelido=$("pApel").value.trim();const nd=$("pNDip").value.trim();a.nomeDip=nd&&nd!==a.nome?nd:"";a.apelidoFaixa=$("pApF").value.trim();a.tamFaixa=$("pTamF").value;save();render();return toast("Perfil atualizado")}
   if(f.id==="fGrad"){const a=u.alunos.find(x=>x.id===f.dataset.id);a.faixa=$("gF").value;a.grau=+$("gG").value;a.grauDesde=$("gD").value||HOJE;(a.hist=a.hist||[]).push({faixa:a.faixa,grau:a.grau,data:a.grauDesde});gradId=null;save();render();return toast(nome1(a)+" graduado: "+a.faixa+(a.grau?" "+a.grau+"º grau":""))}
