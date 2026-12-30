@@ -1,8 +1,9 @@
 // Céu para astrofoto. Interface, câmera e desenho do céu. produzido por Jonathan Janjacomo
 const $ = id => document.getElementById(id);
-const PADRAO = { lat: -20.12, lon: -40.31, local: 'Serra, ES', alt: 25, az: 180, fov: 75, cfov: 66, yaw: 0, ov: 1, red: false, mw: true, lines: true, names: true, grid: false, ecl: false, paths: true, lente: '', focal: 50, crop: 1, retrato: false, N: 1.8, land: null, tgt: 'Centro da Via Láctea' };
+const PADRAO = { lat: -20.12, lon: -40.31, local: 'Serra, ES', alt: 25, az: 180, fov: 75, camG: 68, yaw: 0, ov: 1, red: false, mw: true, lines: true, names: true, grid: false, ecl: false, paths: true, lente: '', focal: 50, crop: 1, retrato: false, N: 1.8, land: null, tgt: 'Centro da Via Láctea' };
 let S = Object.assign({}, PADRAO);
 try { S = Object.assign(S, JSON.parse(localStorage.getItem('ceu7') || '{}')); } catch (e) {}
+S.yaw = 0; delete S.cfov; // a bússola muda a cada uso: o ajuste vale só enquanto a câmera está ligada
 const salva = () => { try { localStorage.setItem('ceu7', JSON.stringify(S)); } catch (e) {} };
 const lim = (x, a, b) => Math.max(a, Math.min(b, x)), v360 = x => (x % 360 + 360) % 360, dd = n => String(n).padStart(2, '0');
 const br = (x, n = 0) => x.toLocaleString('pt-BR', { minimumFractionDigits: n, maximumFractionDigits: n });
@@ -82,13 +83,18 @@ function luaFase(x, cx, cy, r, k, ang) {
 }
 
 // ---------- câmera e sensores ----------
-const sen = { ok: false, f: null, u: null, iosA: null }; let DECL = 0;
+const sen = { ok: false, f: null, u: null, iosA: null, nB: 0 }; let DECL = 0;
 function atualizaDecl() { DECL = declinacao(S.lat, S.lon, CEU.decl); }
 function gira(v, g) { const c = Math.cos(g * SR), s = Math.sin(g * SR); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2]]; } // soma g ao azimute
 function sensor(e) {
   if (e.beta == null || e.alpha == null) return;
   let al = e.alpha;
-  if (e.webkitCompassHeading != null) { if (sen.iosA === null || Math.abs(e.beta) < 45) sen.iosA = v360(360 - e.webkitCompassHeading - al); al += sen.iosA; }
+  if (e.webkitCompassHeading != null) { // iPhone: o giroscópio dá o movimento e a bússola só a direção inicial
+    const bom = Math.abs(e.beta) < 70 && !(e.webkitCompassAccuracy < 0), m = v360(360 - e.webkitCompassHeading - al);
+    if (sen.iosA === null) { sen.iosA = m; sen.nB = bom ? 1 : 0; }
+    else if (bom && !AJ.feito) { sen.nB = Math.min(sen.nB + 1, 90); sen.iosA = v360(sen.iosA + (((m - sen.iosA + 540) % 360) - 180) / sen.nB); }
+    al += sen.iosA;
+  }
   const a = al * SR, b = e.beta * SR, g = e.gamma * SR, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
   const X = [ca * cg - sa * sb * sg, cg * sa + ca * sb * sg, -cb * sg], Y = [-cb * sa, ca * cb, sb], Z = [ca * sg + cg * sa * sb, sa * sg - ca * cg * sb, cb * cg];
   const th = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * SR, c = Math.cos(th), s = Math.sin(th);
@@ -97,14 +103,46 @@ function sensor(e) {
   sujo = true;
 }
 async function camera() {
-  if (AR) { window.removeEventListener(evt, sensor, true); if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; $('cam').srcObject = null; if (sen.ok) { const h = deHz(gira(sen.f, S.yaw)); S.alt = lim(h.alt, -20, 89); S.az = h.az; } AR = sen.ok = false; sen.iosA = null; ui(); return; }
+  if (AR) { window.removeEventListener(evt, sensor, true); if (fluxo) fluxo.getTracks().forEach(t => t.stop()); fluxo = null; $('cam').srcObject = null; if (sen.ok) { const h = deHz(gira(sen.f, S.yaw)); S.alt = lim(h.alt, -20, 89); S.az = h.az; } AR = sen.ok = false; sen.iosA = null; AJ.on = AJ.feito = false; S.yaw = 0; ui(); return; }
   if (!window.isSecureContext) return avisa('A câmera só funciona pelo endereço https do site.');
   try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission() !== 'granted') return avisa('Libere o sensor de movimento nas permissões do navegador.'); } catch (e) { return avisa('Libere o sensor de movimento nas permissões do navegador.'); }
   evt = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation'; window.addEventListener(evt, sensor, true);
-  AR = true; ui();
+  AR = true; ZC = 1; S.yaw = 0; AJ.on = AJ.feito = false; ui();
   try { fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }); if (!AR) { fluxo.getTracks().forEach(t => t.stop()); return; } $('cam').srcObject = fluxo; await $('cam').play(); } catch (e) { avisa('Sem acesso à câmera. O céu ainda segue o movimento do celular.'); }
-  setTimeout(() => { if (AR) avisa(sen.ok ? 'Arraste para o lado até o céu encaixar no real' : 'Este aparelho não está enviando a direção.'); }, 2200);
+  setTimeout(() => { if (AR) sen.ok ? ui() : avisa('Este aparelho não está enviando a direção.'); }, 2200);
   try { await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+// Focal em pixels da tela, tirada do tamanho real da imagem da câmera. camG = campo do lado maior.
+let ZC = 1; const AJ = { on: false, feito: false, o: null };
+const focalCam = g => { const v = $('cam'), a = v.videoWidth || 1080, b = v.videoHeight || 1920; return Math.max(W / a, H / b) * Math.max(a, b) / 2 / Math.tan(g * SR / 2) * ZC; };
+const raio = (x, y, f, b) => { const X = (x - W / 2) / f, Y = (H / 2 - y) / f; return uni([0, 1, 2].map(i => b.f[i] + X * b.r[i] + Y * b.u[i])); };
+// Procura a mancha brilhante mais perto do toque (Lua, planeta ou estrela) na imagem da câmera.
+function brilho(x, y) {
+  const v = $('cam'); if (!fluxo || !v.videoWidth) return null; const N = 64, R_ = 26, k = Math.max(W / v.videoWidth, H / v.videoHeight) * ZC, c = tela(N), q = c.getContext('2d');
+  try { q.drawImage(v, v.videoWidth / 2 + (x - R_ - W / 2) / k, v.videoHeight / 2 + (y - R_ - H / 2) / k, 2 * R_ / k, 2 * R_ / k, 0, 0, N, N); } catch (e) { return null; }
+  const d = q.getImageData(0, 0, N, N).data, L = new Float32Array(N * N); let mx_ = 0, md = 0; for (let i = 0; i < N * N; i++) { L[i] = .3 * d[4 * i] + .59 * d[4 * i + 1] + .11 * d[4 * i + 2]; mx_ = Math.max(mx_, L[i]); md += L[i] / N / N; }
+  if (mx_ < 70 || mx_ - md < 35) return null; const lm = md + (mx_ - md) * .6; let s0 = -1, dm = 1e9;
+  for (let i = 0; i < N * N; i++) if (L[i] > lm) { const e = Math.hypot(i % N - N / 2, (i / N | 0) - N / 2); if (e < dm) { dm = e; s0 = i; } }
+  const visto = new Uint8Array(N * N), f = [s0]; visto[s0] = 1; let n = 0, sx = 0, sy = 0, borda = 0;
+  while (f.length) { const i = f.pop(), a = i % N, b = i / N | 0; n++; sx += a + .5; sy += b + .5; if (!a || !b || a === N - 1 || b === N - 1) borda++; for (const [m, o] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const A = a + m, B_ = b + o, j = B_ * N + A; if (A >= 0 && B_ >= 0 && A < N && B_ < N && !visto[j] && L[j] > lm) { visto[j] = 1; f.push(j); } } }
+  if (n > N * N * .35 || borda > 4) return null; return [x + (sx / n - N / 2) * 2 * R_ / N, y + (sy / n - N / 2) * 2 * R_ / N];
+}
+// O toque diz onde o astro está na imagem. O sensor já sabe a altura (gravidade); sobra corrigir a direção.
+function ajusta(x, y) {
+  if (!sen.ok) return avisa('O celular ainda não enviou a direção.');
+  const p = brilho(x, y) || [x, y], h = deHz(dir(AJ.o, agora(), S.lat, S.lon)), k = esc(sen.u, sen.f), u = uni(sen.u.map((v, i) => v - k * sen.f[i])), b = { f: sen.f, u, r: vet(sen.f, u) };
+  const em = g => deHz(raio(p[0], p[1], focalCam(g), b)); let g = S.camG, a = em(g);
+  if (Math.abs(a.alt - h.alt) > 1.5) { let m = Math.abs(a.alt - h.alt); for (let q = 50; q <= 90; q += .25) { const e = Math.abs(em(q).alt - h.alt); if (e < m - .05) { m = e; g = q; } } a = em(g); } // outro aparelho: a lente é diferente
+  if (Math.abs(a.alt - h.alt) > 3) return avisa(`${curto(AJ.o)} está a ${br(h.alt)}° de altura e você tocou a ${br(a.alt)}°. Confira se é esse mesmo.`);
+  S.camG = g; S.yaw = ((h.az - a.az + 540) % 360) - 180; AJ.on = false; AJ.feito = true; salva(); ui(); avisa(`Pronto, ajustado por ${curto(AJ.o)}`);
+}
+const curto = o => o.nome.split(' · ')[0];
+const refs = () => OBJ.filter(o => (o.corpo && o.mag < 2 || o.tipo === 'estrela' && o.mag < 1.3) && alturaDe(o, agora(), S.lat, S.lon) > 4 && (o.corpo === 'Moon' || o.corpo === 'Sun' || alturaDe(O_SOL, agora(), S.lat, S.lon) < -4)).sort((a, b) => a.mag - b.mag);
+function barraAj() {
+  const e = $('aj'); e.classList.toggle('v', AR && sen.ok); e.classList.toggle('m', AJ.on); if (!AR) return; const l = refs(); if (!l.length) { e.classList.remove('v'); return; }
+  if (AJ.on && AJ.o && !l.includes(AJ.o)) l.unshift(AJ.o); if (!AJ.o || !l.includes(AJ.o)) AJ.o = l[0];
+  e.innerHTML = AJ.on ? `<p>Segure firme e toque neste astro <b>na imagem da câmera</b></p><div><select id="ajS" aria-label="Astro para ajustar">${l.map(o => `<option ${o === AJ.o ? 'selected' : ''}>${o.nome}</option>`).join('')}</select><button id="ajC">Cancelar</button></div>` : `<button id="ajB">${AJ.feito ? 'Ajustar de novo' : 'Ajustar por ' + curto(AJ.o)}</button>`;
+  if (AJ.on) { $('ajS').onchange = ev => { AJ.o = POR[ev.target.value]; }; $('ajC').onclick = () => { AJ.on = false; ui(); }; } else $('ajB').onclick = () => { if (OFF) irPara(Date.now()); AJ.on = true; ui(); };
 }
 function base() {
   let f, u; if (AR && sen.ok) { f = gira(sen.f, S.yaw); u = gira(sen.u, S.yaw); } else { f = vHz(S.alt, S.az); u = vHz(S.alt + 90, S.az); }
@@ -115,7 +153,10 @@ function base() {
 const sky = $('sky'), cx = sky.getContext('2d'), mwC = tela(8), mx = mwC.getContext('2d');
 let ALT_BASE = 190, QUADRO = null, CAM = null;
 function medidas() {
-  DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; ALT_BASE = $('base').offsetHeight;
+  DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  // App instalado no iPhone: o Safari informa a altura sem a barra de status e sobra uma tira vazia embaixo.
+  if (navigator.standalone && H > W && screen.height > H && screen.height - H < 80) H = screen.height;
+  document.documentElement.style.setProperty('--h', H + 'px'); ALT_BASE = $('base').offsetHeight;
   sky.width = W * DPR; sky.height = H * DPR; sky.style.width = W + 'px'; sky.style.height = H + 'px'; CX = W / 2;
   mwC.width = Math.ceil(W / 3); mwC.height = Math.ceil(H / 3); const t = $('tl'); t.width = t.clientWidth * DPR; t.height = t.clientHeight * DPR; sujo = true;
 }
@@ -142,7 +183,7 @@ function rotulos() {
 }
 function desenha() {
   const t = agora(), M = mCeu(t, S.lat, S.lon); B = base(); CY = AR ? H / 2 : (H - ALT_BASE + 56) / 2;
-  F = Math.max(W, H) / 2 / Math.tan((AR ? S.cfov : S.fov) * SR / 2); CAM = mm([...B.r, ...B.u, ...B.f], M);
+  F = AR ? focalCam(S.camG) : Math.max(W, H) / 2 / Math.tan(S.fov * SR / 2); CAM = mm([...B.r, ...B.u, ...B.f], M);
   const sol = dir(O_SOL, t, S.lat, S.lon), lua = dir(O_LUA, t, S.lat, S.lon), aS = deHz(sol).alt, inf = influencia(t, S.lat, S.lon, O_VL), fase = phase(new Date(t)).illum;
   const noi = AR ? 1 : lim((-aS - 5) / 11, 0, 1), limM = AR ? 5 : 6.2 * noi - 2.4 * inf.f; QUADRO = { t, aS, inf };
   cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, W, H);
@@ -179,7 +220,8 @@ function desenha() {
     else if (o.tipo === 'sol') r = Math.max(w * 2.9, 34);
     else if (o.tipo === 'lua') r = Math.max(w, 11);
     else if (o.tipo !== 'vl') { r = Math.max(w * 1.25, 9); a = eA ? 1 : lim((lm + 3.6 - o.mag) * .35, 0, .95); if (a <= .04 || !eA && o.mag > 6.6 && F < 900) continue; }
-    if (o.tipo === 'lua') { const e = uni([h[0] + .02 * (sol[0] - h[0]), h[1] + .02 * (sol[1] - h[1]), h[2] + .02 * (sol[2] - h[2])]), q = proj(e) || p; cx.globalAlpha = .55 * fase * G; cx.drawImage(M_BRANCA, p[0] - r * 5, p[1] - r * 5, r * 10, r * 10); cx.globalAlpha = 1; luaFase(cx, p[0], p[1], r, fase, Math.atan2(q[1] - p[1], q[0] - p[0])); }
+    if (AR && !S.red && (o.tipo === 'lua' || o.tipo === 'sol')) { r = Math.max(w * 1.7, 15); cx.globalAlpha = 1; cx.lineWidth = 3.5; cx.strokeStyle = 'rgba(0,0,0,.5)'; cx.beginPath(); cx.arc(p[0], p[1], r, 0, 7); cx.stroke(); cx.lineWidth = 1.6; cx.strokeStyle = '#ece8df'; cx.stroke(); }
+    else if (o.tipo === 'lua') { const e = uni([h[0] + .02 * (sol[0] - h[0]), h[1] + .02 * (sol[1] - h[1]), h[2] + .02 * (sol[2] - h[2])]), q = proj(e) || p; cx.globalAlpha = .55 * fase * G; cx.drawImage(M_BRANCA, p[0] - r * 5, p[1] - r * 5, r * 10, r * 10); cx.globalAlpha = 1; luaFase(cx, p[0], p[1], r, fase, Math.atan2(q[1] - p[1], q[0] - p[0])); }
     else if (r) { cx.globalAlpha = a * G; cx.drawImage(figura(o), p[0] - r, p[1] - r, 2 * r, 2 * r); }
     if (o.tipo !== 'estrela' && o.tipo !== 'vl' && (S.names || eA)) rotulo(o.nome.split(' · ')[0], p[0] + Math.min(r, 40) + 6, p[1] + 4, eA ? '#f0cf9c' : '#e2ddd2', 13, eA ? 10 : o.corpo ? 6 : 4 - o.mag * .2);
     if (o.tipo === 'vl' && (S.names || eA)) rotulo('Centro da Via Láctea', p[0] + 18, p[1] + 4, '#f0cf9c', 13, eA ? 10 : 5);
@@ -293,8 +335,8 @@ function pAlinha(res) {
 function pObjeto(o) {
   SEL = o.nome; const h = deHz(dir(o, agora(), S.lat, S.lon)), N = noite(meioDia(agora()), S.lat, S.lon, o), c = cruza(t => alturaDe(o, t, S.lat, S.lon), agora(), agora() + 25 * HORA, 20 * 60e3, o.corpo === 'Sun' || o.corpo === 'Moon' ? -.833 : 0), nas = c.find(x => x.sobe), poe = c.find(x => !x.sobe), i = influencia(agora(), S.lat, S.lon, o);
   const r = [['Altura', br(h.alt, 1) + '°'], ['Direção', `${br(h.az, 1)}° (${rumo(h.az)})`], ['Próximo nascer', nas ? hm(nas.t) : 'não ocorre'], ['Próximo pôr', poe ? hm(poe.t) : 'não ocorre']]; if (o.tam > .02 && o.tipo !== 'vl') r.push(['Tamanho no céu', br(o.tam, o.tam < 1 ? 2 : 1) + '°']); if (o.tipo === 'lua') r.push(['Iluminada', br(i.ilum * 100) + '%'], ['Fase', phase(new Date(agora())).name]); else if (o.mag !== undefined && !o.corpo) r.push(['Magnitude', br(o.mag, 1)]);
-  painel(`<h2>${o.nome}</h2><p class="sub">${TIPO[o.tipo]}</p><div class="kv">${r.map(x => `<span>${x[0]}</span><span>${x[1]}</span>`).join('')}</div>${!['sol', 'lua'].includes(o.tipo) ? `<div class="res">${N.melhor ? `<b>${janTxt(N.melhor)}</b><p>Melhor horário nesta noite${N.melhor.limpa ? ', sem Lua atrapalhando' : ', com Lua no céu'}.</p>` : '<b>Não dá nesta noite</b><p>Fica baixo demais enquanto está escuro.</p>'}</div>` : ''}<div class="bts"><button class="bt p" data-do="plan">Planejar foto</button><button class="bt" data-do="cen">Centralizar</button>${AR ? '<button class="bt" data-do="cal">Alinhar câmera com ele</button>' : ''}</div>`,
-  { plan: () => { S.tgt = o.nome; salva(); pPlano(); }, cen: () => { fecha(); centra(o); }, cal: () => { if (!sen.ok) return avisa('O celular ainda não enviou a direção.'); S.yaw = ((h.az - deHz(sen.f).az + 540) % 360) - 180; salva(); fecha(); avisa('Câmera alinhada com ' + o.nome.split(' · ')[0]); } });
+  painel(`<h2>${o.nome}</h2><p class="sub">${TIPO[o.tipo]}</p><div class="kv">${r.map(x => `<span>${x[0]}</span><span>${x[1]}</span>`).join('')}</div>${!['sol', 'lua'].includes(o.tipo) ? `<div class="res">${N.melhor ? `<b>${janTxt(N.melhor)}</b><p>Melhor horário nesta noite${N.melhor.limpa ? ', sem Lua atrapalhando' : ', com Lua no céu'}.</p>` : '<b>Não dá nesta noite</b><p>Fica baixo demais enquanto está escuro.</p>'}</div>` : ''}<div class="bts"><button class="bt p" data-do="plan">Planejar foto</button><button class="bt" data-do="cen">Centralizar</button>${AR ? '<button class="bt" data-do="cal">Ajustar câmera por ele</button>' : ''}</div>`,
+  { plan: () => { S.tgt = o.nome; salva(); pPlano(); }, cen: () => { fecha(); centra(o); }, cal: () => { if (h.alt < 4) return avisa('Está baixo demais para ajustar.'); fecha(); irPara(Date.now()); AJ.o = o; AJ.on = true; ui(); } });
 }
 function pHoje() {
   const t0 = meioDia(agora()), l = OBJ.filter(o => !['estrela', 'sol', 'lua'].includes(o.tipo)).map(o => ({ o, j: noite(t0, S.lat, S.lon, o).melhor })).filter(x => x.j && x.j.horas >= .5).sort((a, b) => (b.j.limpa - a.j.limpa) || b.j.alt - a.j.alt).slice(0, 24);
@@ -314,27 +356,28 @@ function pLocal() {
 }
 function menu() {
   const tg = (k, n) => `<button class="row ${S[k] ? 'on' : ''}" data-t="${k}" role="switch" aria-checked="${!!S[k]}"><span>${n}</span><i class="sw"></i></button>`, ab = (k, n, s = '') => `<button class="row" data-p="${k}"><span>${n}</span><small>${s}</small></button>`;
-  $('drawer').innerHTML = `<h1>Céu</h1>${tg('red', 'Modo vermelho')}<h2>Planejamento</h2>${ab('pHoje', 'O que fotografar')}${ab('pLua', 'Lua nos próximos 30 dias')}${ab('pLocal', 'Local da foto', S.local)}${ab('pHora', 'Data e hora')}<h2>No céu</h2>${tg('mw', 'Via Láctea')}${tg('paths', 'Caminho do alvo e da Lua')}${tg('lines', 'Constelações')}${tg('names', 'Nomes')}${tg('ecl', 'Eclíptica')}${tg('grid', 'Grade de altura e direção')}<h2>Câmera</h2><div style="padding:4px 20px"><label>Força do céu sobre a imagem<input type="range" id="ov" min="0.3" max="1" step="0.05" value="${S.ov}" style="accent-color:var(--ac);padding:0"></label></div>${ab('zera', 'Zerar ajuste da bússola', br(S.yaw, 1) + '°')}<p style="margin:16px 20px 0;font-size:13px;color:var(--dim)">Com a câmera ligada, arraste para o lado para corrigir a bússola e use a pinça para igualar o zoom.</p><p style="margin:14px 20px 0;font-size:13px;color:var(--dim)">produzido por Jonathan Janjacomo<br>Dados do céu: d3-celestial, de Olaf Frohn (<a href="LICENCAS.txt" style="color:inherit">licença</a>)</p>`;
+  $('drawer').innerHTML = `<h1>Céu</h1>${tg('red', 'Modo vermelho')}<h2>Planejamento</h2>${ab('pHoje', 'O que fotografar')}${ab('pLua', 'Lua nos próximos 30 dias')}${ab('pLocal', 'Local da foto', S.local)}${ab('pHora', 'Data e hora')}<h2>No céu</h2>${tg('mw', 'Via Láctea')}${tg('paths', 'Caminho do alvo e da Lua')}${tg('lines', 'Constelações')}${tg('names', 'Nomes')}${tg('ecl', 'Eclíptica')}${tg('grid', 'Grade de altura e direção')}<h2>Câmera</h2><div style="padding:4px 20px"><label>Força do céu sobre a imagem<input type="range" id="ov" min="0.3" max="1" step="0.05" value="${S.ov}" style="accent-color:var(--ac);padding:0"></label></div>${ab('zera', 'Desfazer ajuste da câmera')}<p style="margin:16px 20px 0;font-size:13px;color:var(--dim)">Ao ligar a câmera, toque em Ajustar e depois na Lua ou em uma estrela brilhante. A pinça aproxima a imagem e o céu juntos.</p><p style="margin:14px 20px 0;font-size:13px;color:var(--dim)">produzido por Jonathan Janjacomo<br>Dados do céu: d3-celestial, de Olaf Frohn (<a href="LICENCAS.txt" style="color:inherit">licença</a>)</p>`;
   $('ov').oninput = e => { S.ov = +e.target.value; sujo = true; salva(); };
 }
-const PAINEIS = { pHoje, pLua, pLocal, pHora, zera: () => { S.yaw = 0; salva(); menu(); sujo = true; } };
+const PAINEIS = { pHoje, pLua, pLocal, pHora, zera: () => { S.yaw = 0; S.camG = 68; AJ.feito = false; salva(); fecha(); ui(); } };
 
 // ---------- controles ----------
-function ui() { document.body.classList.toggle('red', S.red); document.body.classList.toggle('ar', AR); $('tCam').classList.toggle('on', AR); $('tLente').classList.toggle('on', !!S.lente); $('lnm').textContent = S.lente ? `${fl()} mm${S.crop > 1 ? ' crop' : ''}` : 'Lente'; sujo = true; }
+function ui() { document.body.classList.toggle('red', S.red); document.body.classList.toggle('ar', AR); $('tCam').classList.toggle('on', AR); $('tLente').classList.toggle('on', !!S.lente); $('lnm').textContent = S.lente ? `${fl()} mm${S.crop > 1 ? ' crop' : ''}` : 'Lente'; $('cam').style.transform = AR ? `scale(${ZC})` : ''; barraAj(); sujo = true; }
 const pts = new Map(); let gst = null;
-sky.addEventListener('pointerdown', e => { sky.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) gst = { x: e.clientX, y: e.clientY, t: performance.now(), m: false }; else { const [a, b] = [...pts.values()]; gst = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), f: AR ? S.cfov : S.fov, m: true }; } });
+sky.addEventListener('pointerdown', e => { sky.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) gst = { x: e.clientX, y: e.clientY, t: performance.now(), m: false }; else { const [a, b] = [...pts.values()]; gst = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), f: AR ? ZC : S.fov, m: true }; } });
 sky.addEventListener('pointermove', e => {
   const p = pts.get(e.pointerId); if (!p) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pts.size === 2 && gst.d) { const [a, b] = [...pts.values()], f = gst.f * gst.d / Math.hypot(a[0] - b[0], a[1] - b[1]); if (AR) S.cfov = lim(f, 35, 100); else S.fov = lim(f, 3, 120); sujo = true; return; }
-  if (!gst || gst.d) return; if (Math.hypot(e.clientX - gst.x, e.clientY - gst.y) > 7) gst.m = true; if (!gst.m) return; const dx = (e.clientX - p[0]) / F * GD, dy = (e.clientY - p[1]) / F * GD;
-  if (AR) S.yaw = ((S.yaw - dx + 540) % 360) - 180; else { S.az = v360(S.az - dx / Math.max(.25, Math.cos(S.alt * SR))); S.alt = lim(S.alt + dy, -20, 89); } sujo = true;
+  if (pts.size === 2 && gst.d) { const [a, b] = [...pts.values()], f = gst.f * gst.d / Math.hypot(a[0] - b[0], a[1] - b[1]); if (AR) { ZC = lim(gst.f * Math.hypot(a[0] - b[0], a[1] - b[1]) / gst.d, 1, 8); $('cam').style.transform = `scale(${ZC})`; } else S.fov = lim(f, 3, 120); sujo = true; return; }
+  if (!gst || gst.d) return; if (Math.hypot(e.clientX - gst.x, e.clientY - gst.y) > (AR && AJ.on ? 16 : 7)) gst.m = true; if (!gst.m) return; const dx = (e.clientX - p[0]) / F * GD, dy = (e.clientY - p[1]) / F * GD;
+  if (!AR) { S.az = v360(S.az - dx / Math.max(.25, Math.cos(S.alt * SR))); S.alt = lim(S.alt + dy, -20, 89); } sujo = true;
 });
 const solta = e => {
-  if (!pts.delete(e.pointerId)) return; if (e.type === 'pointerup' && gst && !gst.m && performance.now() - gst.t < 500) { let m = null, d = 34; for (const o of OBJ) if (o.p) { const k = Math.hypot(o.p[0] - e.clientX, o.p[1] - e.clientY) - (o.tipo === 'estrela' ? 0 : 8); if (k < d) { d = k; m = o; } } if (m) pObjeto(m); }
+  if (!pts.delete(e.pointerId)) return; if (e.type === 'pointerup' && gst && !gst.m && AR && AJ.on) { ajusta(e.clientX, e.clientY); gst.m = true; }
+  if (e.type === 'pointerup' && gst && !gst.m && performance.now() - gst.t < 500) { let m = null, d = 34; for (const o of OBJ) if (o.p) { const k = Math.hypot(o.p[0] - e.clientX, o.p[1] - e.clientY) - (o.tipo === 'estrela' ? 0 : 8); if (k < d) { d = k; m = o; } } if (m) pObjeto(m); }
   if (!pts.size) { gst = null; salva(); } else gst = { m: true };
 };
 sky.addEventListener('pointerup', solta); sky.addEventListener('pointercancel', solta);
-sky.addEventListener('wheel', e => { S.fov = lim(S.fov * (e.deltaY > 0 ? 1.08 : .925), 3, 120); sujo = true; }, { passive: true });
+sky.addEventListener('wheel', e => { if (AR) return; S.fov = lim(S.fov * (e.deltaY > 0 ? 1.08 : .925), 3, 120); sujo = true; }, { passive: true });
 const tl = $('tl'); const puxa = e => { const r = tl.getBoundingClientRect(), k = lim((e.clientX - r.left) / r.width, 0, .999), N = tl._n; irPara(Math.round((N + TLa + k * (TLb - TLa)) / 60e3) * 60e3); };
 tl.addEventListener('pointerdown', e => { tl.setPointerCapture(e.pointerId); tl._n = meioDia(agora()); puxa(e); }); tl.addEventListener('pointermove', e => { if (tl.hasPointerCapture(e.pointerId)) puxa(e); });
 tl.addEventListener('keydown', e => { const k = { ArrowLeft: -10, ArrowRight: 10 }[e.key]; if (k) irPara(agora() + k * 60e3); });
@@ -349,5 +392,5 @@ $('searchBtn').onclick = () => { $('search').classList.add('open'); $('q').value
 $('results').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; $('search').classList.remove('open'); const o = POR[b.dataset.n]; centra(o); pObjeto(o); };
 addEventListener('resize', medidas); document.addEventListener('visibilitychange', () => { sujo = true; });
 let ult = 0; function laco() { requestAnimationFrame(laco); const n = Date.now(); if (!sujo && n - ult < 1000) return; ult = n; sujo = false; desenha(); linha(); hud(); }
-atualizaDecl(); ui(); medidas(); if (S.lente) encaixa(); laco();
+atualizaDecl(); medidas(); ui(); if (S.lente) encaixa(); laco();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

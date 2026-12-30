@@ -1,6 +1,6 @@
 // Offline: tenta a versão nova na rede e, sem sinal, abre a cópia guardada.
-const CACHE = 'ceu-v7';
-const ARQ = ['./', 'index.html', 'data.js?v=7', 'ceu-dados.js?v=7', 'astro.js?v=7', 'nucleo.js?v=7', 'app.js?v=7', 'manifest.json', 'icon.svg', 'LICENCAS.txt'];
+const CACHE = 'ceu-v8';
+const ARQ = ['./', 'index.html', 'data.js?v=8', 'ceu-dados.js?v=8', 'astro.js?v=8', 'nucleo.js?v=8', 'app.js?v=8', 'manifest.json', 'icon.svg', 'LICENCAS.txt'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('ceu-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
