@@ -2,330 +2,123 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06101f">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Céu para astrofoto</title>
 <style>
-:root{--fg:#e6e6e6;--dim:#777;--bg:#000;--line:#222}
-body.red{--fg:#ff2a2a;--dim:#7a1212;--line:#2a0000}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:12px system-ui,-apple-system,sans-serif}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh}
-#top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line)}
-#top label{display:flex;align-items:center;gap:4px;color:var(--dim)}
-input,select,button{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:3px 4px;font:inherit}
-input[type=number]{width:72px}
-input[type=datetime-local]{width:165px}
-button{cursor:pointer}
-#map{flex:1;min-height:0;position:relative}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#info{border-top:1px solid var(--line);padding:6px 8px;max-height:32vh;overflow:auto}
-#info p{margin:2px 0}
-table{border-collapse:collapse;width:100%}
-td,th{padding:2px 6px;text-align:left;font-weight:normal;border-bottom:1px solid var(--line)}
-th{color:var(--dim)}
-.warn{color:#ff8a3d}
-body.red .warn{color:#ff2a2a}
+:root{--fg:#e8eef8;--dim:#8ea3c2;--panel:rgba(10,20,38,.94);--line:rgba(160,190,255,.16);--acc:#7fb4ff;--onacc:#06101f}
+body.red{--fg:#ff3b3b;--dim:#8a1a1a;--panel:rgba(0,0,0,.96);--line:rgba(255,40,40,.25);--acc:#ff3b3b;--onacc:#000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#03060c;color:var(--fg);font:14px/1.35 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none}
+body.red{background:#000}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+body.ar #cam{display:block}
+body.red #cam{display:none!important}
+canvas#sky{position:fixed;inset:0;touch-action:none}
+.btn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,20,38,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
+body.red .btn{background:rgba(20,0,0,.75)}
+.btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.on{background:var(--acc);color:var(--onacc)}
+.fixed{position:fixed;z-index:5}
+#topL{top:calc(env(safe-area-inset-top) + 12px);left:12px}
+#topR{top:calc(env(safe-area-inset-top) + 12px);right:12px}
+#botL{bottom:calc(env(safe-area-inset-bottom) + 16px);left:12px}
+#botR{bottom:calc(env(safe-area-inset-bottom) + 14px);right:14px}
+#readout{bottom:calc(env(safe-area-inset-bottom) + 26px);left:50%;transform:translateX(-50%);font-size:12px;color:var(--dim);letter-spacing:.05em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#clock{background:none;border:0;color:var(--fg);padding:4px 6px;cursor:pointer;text-align:right;font:inherit;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#clock b{font-size:28px;font-weight:300;letter-spacing:.02em;display:block;line-height:1}
+#clock small{font-size:12px;color:var(--dim)}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--panel);transform:translateX(-104%);transition:transform .26s ease;overflow:auto;padding:calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 24px);z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+#drawer.open{transform:none}
+#drawer h1{margin:0 20px 14px;font-size:20px;font-weight:500}
+.sec{padding:18px 20px 6px;font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 20px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.row small{color:var(--dim);font-size:12px}
+.sw{flex:none;width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.14);position:relative;transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--acc)}
+.sw.on::after{transform:translateX(18px)}
+body.red .sw.on::after{background:#000}
+.pad{padding:6px 20px 12px}
+select,input[type=search],input[type=datetime-local]{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:11px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:15}
+#scrim.open{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:74vh;background:var(--panel);border-radius:20px 20px 0 0;transform:translateY(106%);transition:transform .28s ease;z-index:25;overflow:auto;padding:12px 20px calc(env(safe-area-inset-bottom) + 22px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+#sheet.open{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+#sheet h2{margin:0;font-size:22px;font-weight:500}
+.sub{color:var(--dim);font-size:13px;margin:4px 0 12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:14px 0;font-size:14px}
+.kv span:nth-child(odd){color:var(--dim)}
+.kv span:nth-child(even){text-align:right}
+.act{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:none;color:var(--fg);padding:9px 15px;border-radius:999px;font:inherit;cursor:pointer}
+.pill.primary{background:var(--acc);color:var(--onacc);border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r{text-align:right;color:var(--dim);white-space:nowrap}
+tr[data-do]{cursor:pointer}
+td small{color:var(--dim);font-size:12px}
+#search{position:fixed;inset:0;background:rgba(3,8,18,.97);z-index:30;padding:calc(env(safe-area-inset-top) + 12px) 16px 16px;display:none;flex-direction:column;gap:12px}
+#search.open{display:flex}
+body.red #search{background:#000}
+#sbar{display:flex;gap:10px;align-items:center}
+#sbar input{flex:1}
+#results{overflow:auto;flex:1}
+#results .row{padding:14px 4px}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 66px);transform:translateX(-50%);background:var(--panel);padding:9px 15px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40;font-size:13px;max-width:88vw;text-align:center;border:1px solid var(--line)}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
-<div id="top">
-  <label>Data/hora <input id="dt" type="datetime-local"></label>
-  <button id="now">agora</button>
-  <label>+<span id="offL">0h</span> <input id="off" type="range" min="-12" max="24" step="0.25" value="0" style="width:110px"></label>
-  <label>Lat <input id="lat" type="number" step="0.0001"></label>
-  <label>Lon <input id="lon" type="number" step="0.0001"></label>
-  <button id="gps" title="Usar localização do aparelho">📍</button>
-  <label>Lente <select id="lens"><option value="">nenhuma</option><option value="85">85 mm (full frame)</option><option value="12">12 mm (APS-C)</option></select></label>
-  <label>Apontar alt <input id="pa" type="number" min="0" max="90" step="1"></label>
-  <label>az <input id="pz" type="number" min="0" max="360" step="1"></label>
-  <button id="zen">zênite</button>
-  <button id="red">vermelho</button>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="sky"></canvas>
+
+<div id="topL" class="fixed"><button class="btn" id="menuBtn" aria-label="Menu de ferramentas"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div id="topR" class="fixed"><button class="btn" id="searchBtn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>
+<div id="botL" class="fixed"><button class="btn" id="arBtn" aria-label="Câmera e sensores"><svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.5h6l1.8 2.5h3.2v10.5h-16z"/><circle cx="12" cy="13.5" r="3.4"/></svg></button></div>
+<div id="readout" class="fixed"></div>
+<div id="botR" class="fixed"><button id="clock" aria-label="Data e hora"></button></div>
+
+<div id="scrim"></div>
+<nav id="drawer">
+  <h1>Céu</h1>
+  <div class="sec">Visualização</div>
+  <button class="row" data-tog="ar"><span>Câmera e sensores<br><small>realidade aumentada</small></span><i class="sw"></i></button>
+  <button class="row" data-tog="red"><span>Modo vermelho</span><i class="sw"></i></button>
+  <button class="row" data-tog="mw"><span>Via Láctea</span><i class="sw"></i></button>
+  <button class="row" data-tog="lines"><span>Linhas de constelações</span><i class="sw"></i></button>
+  <button class="row" data-tog="names"><span>Nomes</span><i class="sw"></i></button>
+  <button class="row" data-tog="grid"><span>Grade de coordenadas</span><i class="sw"></i></button>
+  <div class="sec">Ferramentas</div>
+  <button class="row" data-sheet="list"><span>Objetos visíveis</span><small>nascer e pôr</small></button>
+  <button class="row" data-sheet="moon"><span>Lua e fases</span><small>30 dias</small></button>
+  <button class="row" data-sheet="time"><span>Data e hora</span><small></small></button>
+  <button class="row" data-act="align"><span>Alinhar sensor</span><small>com o objeto selecionado</small></button>
+  <button class="row" data-act="resetAlign"><span>Zerar alinhamento</span><small></small></button>
+  <div class="sec">Enquadramento</div>
+  <div class="pad"><select id="lens"><option value="">Nenhum</option><option value="85">85 mm · full frame</option><option value="12">12 mm · APS-C</option></select></div>
+  <div class="sec">Campo de visão <span id="fovL"></span></div>
+  <div class="pad"><input type="range" id="fov" min="15" max="110" step="1"></div>
+  <div class="sec">Sobre</div>
+  <p class="pad" style="color:var(--dim);font-size:12px;line-height:1.5">Posições aproximadas (cerca de 0,5 a 1°). Na câmera, aponte para o céu real e alinhe com uma estrela conhecida. Arraste para girar o mapa, pinça para zoom e toque em um objeto para ver a ficha.</p>
+</nav>
+
+<section id="sheet"></section>
+
+<div id="search">
+  <div id="sbar"><input type="search" id="q" placeholder="Buscar estrela, planeta, nebulosa…" autocomplete="off"><button class="btn" id="closeSearch" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="results"></div>
 </div>
-<div id="map"><canvas id="cv"></canvas></div>
-<div id="info"></div>
+<div id="toast"></div>
 
 <script src="data.js"></script>
 <script src="astro.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const cv = $('cv'), ctx = cv.getContext('2d');
-const BASE = 5.5; // magnitude-limite de céu escuro sem Lua (estimativa)
-const LENS = { '85': { hx: 23.9 / 2, hy: 16.1 / 2, label: '85 mm FF' }, '12': { hx: 88.8 / 2, hy: 66 / 2, label: '12 mm APS-C' } };
-const PAL = {
-  star:[235,235,235], planet:[255,215,140], dso:[140,200,255], line:[90,110,150], horizon:[120,120,120],
-  grid:[50,50,60], mw:[150,150,190], txt:[190,190,190], moon:[225,225,225], moonEdge:[90,90,90], sun:[255,190,70]
-};
-const PALR = {
-  star:[255,40,40], planet:[255,40,40], dso:[255,40,40], line:[120,20,20], horizon:[160,30,30],
-  grid:[60,10,10], mw:[110,10,10], txt:[255,60,60], moon:[255,40,40], moonEdge:[90,10,10], sun:[255,30,30]
-};
-let RED = false, W = 0, H = 0, CX = 0, CY = 0, R = 0, LAST = null;
-
-const $v = id => parseFloat($(id).value);
-function getState() { return { lat: $v('lat'), lon: $v('lon'), alt: $v('pa'), az: $v('pz'), lens: $('lens').value }; }
-function currentDate() {
-  const base = $('dt').value ? new Date($('dt').value) : new Date();
-  return new Date(base.getTime() + $v('off') * 3600000);
-}
-function localISO(d) { return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
-function col(key, a) { const c = (RED ? PALR : PAL)[key]; return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
-
-// ---------- cálculo de todos os objetos ----------
-function compute(date, st) {
-  const lst = lstDeg(date, st.lon), lat = st.lat;
-  const sunQ = bodyEq('Sun', date), moonQ = bodyEq('Moon', date);
-  const ph = phase(date);
-  const mh = altaz(moonQ.ra, moonQ.dec, lat, lst);
-  const M = { ra: moonQ.ra, dec: moonQ.dec, alt: mh.alt, az: mh.az, illum: ph.illum };
-  const sunH = altaz(sunQ.ra, sunQ.dec, lat, lst);
-  const lim0 = limitMag(BASE, M, lst, lat); // limite no zênite (aprox.)
-  const items = [];
-  const add = (name, kind, ra, dec, mag) => {
-    const h = altaz(ra, dec, lat, lst);
-    const eff = mag + (kind === 'dso' ? 1.5 : 0); // objetos extensos são menos contrastantes
-    const lim = limitMag(BASE, M, ra, dec);
-    const status = eff <= lim ? 'visível' : (eff <= BASE ? 'ofuscado pela Lua' : 'fraco demais');
-    items.push({ name, kind, ra, dec, mag, alt: h.alt, az: h.az, status });
-  };
-  STARS.forEach(s => add(s[0], 'star', s[1] * 15, s[2], s[3]));
-  DSO.forEach(s => add(s[0], 'dso', s[1] * 15, s[2], s[3]));
-  for (const p of Object.keys(PLANET_MAG)) { const q = bodyEq(p, date); add(PLANET_PT[p], 'planet', q.ra, q.dec, PLANET_MAG[p]); }
-  return { items, M, ph, lim0, lst, sun: { ra: sunQ.ra, dec: sunQ.dec, alt: sunH.alt, az: sunH.az } };
-}
-
-// ---------- projeção (estereográfica centrada no ponto apontado) ----------
-function basis(alt, az) {
-  const c = dirOf(alt, az);
-  let e1 = [0, 1, 0]; // referência: norte
-  const k = dot(e1, c);
-  e1 = [e1[0] - k * c[0], e1[1] - k * c[1], e1[2] - k * c[2]];
-  if (Math.hypot(...e1) < 1e-6) { const u = [0, 0, 1], ku = dot(u, c); e1 = [u[0] - ku * c[0], u[1] - ku * c[1], u[2] - ku * c[2]]; }
-  e1 = unit(e1);
-  const e2 = cross(e1, c); // direita da imagem (leste quando apontado ao zênite)
-  return { c, e1, e2 };
-}
-function proj(p, B) {
-  const cs = Math.max(-1, Math.min(1, dot(p, B.c)));
-  const rr = R * Math.tan(Math.acos(cs) / 2);
-  const xe = dot(p, B.e2), ye = dot(p, B.e1), s = Math.hypot(xe, ye);
-  if (s < 1e-12) return [CX, CY];
-  return [CX + rr * xe / s, CY - rr * ye / s];
-}
-function resize() {
-  const r = $('map').getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-  W = r.width; H = r.height; CX = W / 2; CY = H / 2; R = Math.min(W, H) / 2 - 6;
-  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-// ---------- desenho ----------
-function draw() {
-  if (!W) resize();
-  const st = getState();
-  if (!isFinite(st.lat) || !isFinite(st.lon)) return;
-  const date = currentDate();
-  const D = compute(date, st);
-  LAST = { D, st, date };
-  const B = basis(st.alt, st.az);
-  const P = (alt, az) => alt > 0 ? proj(dirOf(alt, az), B) : null;
-  const pathPts = (list, color, width, dash) => {
-    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
-    ctx.beginPath(); let pen = false;
-    for (const [alt, az] of list) {
-      const q = P(alt, az);
-      if (!q) { pen = false; continue; }
-      if (!pen) { ctx.moveTo(q[0], q[1]); pen = true; } else ctx.lineTo(q[0], q[1]);
-    }
-    ctx.stroke(); ctx.restore();
-  };
-
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); ctx.clip();
-
-  // Via Láctea: plano galáctico (b=0) como faixa suave, e bordas tracejadas
-  const mwList = (b) => { const out = []; for (let l = 0; l <= 360; l += 2) { const e = galToEq(l, b), h = altaz(e.ra, e.dec, st.lat, D.lst); out.push([h.alt, h.az]); } return out; };
-  const band = mwList(0);
-  pathPts(band, col('mw', 0.10), Math.max(12, R * 0.09));
-  pathPts(band, col('mw', 0.25), 1, [2, 4]);
-  pathPts(mwList(9), col('mw', 0.18), 1, [1, 3]);
-  pathPts(mwList(-9), col('mw', 0.18), 1, [1, 3]);
-
-  // Altitude 30° e 60°
-  for (const a of [30, 60]) { const L = []; for (let z = 0; z <= 360; z += 3) L.push([a, z]); pathPts(L, col('grid', 0.9), 1, [3, 4]); }
-  // Horizonte
-  const hor = []; for (let z = 0; z <= 360; z += 2) hor.push([0, z]);
-  pathPts(hor, col('horizon', 0.9), 1.2);
-
-  // Linhas de constelação
-  const byName = {}; D.items.forEach(i => { byName[i.name] = i; });
-  ctx.save(); ctx.strokeStyle = col('line', 0.8); ctx.lineWidth = 1;
-  for (const [a, b] of LINES) {
-    const A = byName[a], Bq = byName[b];
-    if (!A || !Bq) continue;
-    const p1 = P(A.alt, A.az), p2 = P(Bq.alt, Bq.az);
-    if (p1 && p2) { ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
-  }
-  ctx.restore();
-
-  // Campo da lente (retângulo ao redor do ponto apontado)
-  if (st.lens && LENS[st.lens]) {
-    const L = LENS[st.lens], tx = Math.tan(L.hx * RAD), ty = Math.tan(L.hy * RAD);
-    const corners = [[-tx, ty], [tx, ty], [tx, -ty], [-tx, -ty], [-tx, ty]];
-    ctx.save(); ctx.strokeStyle = col('txt', 0.8); ctx.setLineDash([6, 4]); ctx.beginPath();
-    let first = true;
-    for (let k = 0; k < 4; k++) {
-      const [x0, y0] = corners[k], [x1, y1] = corners[k + 1];
-      for (let s = 0; s <= 30; s++) {
-        const x = x0 + (x1 - x0) * s / 30, y = y0 + (y1 - y0) * s / 30;
-        const p = unit([B.c[0] + x * B.e2[0] + y * B.e1[0], B.c[1] + x * B.e2[1] + y * B.e1[1], B.c[2] + x * B.e2[2] + y * B.e1[2]]);
-        const q = proj(p, B);
-        if (first) { ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]);
-      }
-    }
-    ctx.stroke(); ctx.restore();
-  }
-
-  // Objetos de céu profundo
-  for (const o of D.items) {
-    if (o.kind !== 'dso') continue;
-    const q = P(o.alt, o.az); if (!q) continue;
-    const a = o.status === 'visível' ? 0.9 : (o.status === 'ofuscado pela Lua' ? 0.3 : 0.1);
-    ctx.strokeStyle = col('dso', a); ctx.lineWidth = 1; ctx.setLineDash([2, 2]);
-    ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
-  }
-
-  // Estrelas
-  for (const o of D.items) {
-    if (o.kind !== 'star') continue;
-    const q = P(o.alt, o.az); if (!q) continue;
-    const a = o.status === 'visível' ? 1 : (o.status === 'ofuscado pela Lua' ? 0.25 : 0.1);
-    const r = Math.max(0.7, (3.6 - o.mag) * 0.8) * Math.max(0.7, R / 300);
-    ctx.fillStyle = col('star', a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 2 * Math.PI); ctx.fill();
-  }
-
-  // Planetas
-  for (const o of D.items) {
-    if (o.kind !== 'planet') continue;
-    const q = P(o.alt, o.az); if (!q) continue;
-    const a = o.status === 'visível' ? 1 : 0.3;
-    ctx.fillStyle = col('planet', a); ctx.beginPath(); ctx.arc(q[0], q[1], 3.2, 0, 2 * Math.PI); ctx.fill();
-  }
-
-  // Lua (com fase: limbo iluminado voltado para o Sol)
-  const M = D.M;
-  const qm = P(M.alt, M.az);
-  if (qm) {
-    const sp = dirOf(D.sun.alt, D.sun.az), mp = dirOf(M.alt, M.az);
-    const near = unit([mp[0] + 0.02 * (sp[0] - mp[0]), mp[1] + 0.02 * (sp[1] - mp[1]), mp[2] + 0.02 * (sp[2] - mp[2])]);
-    const q2 = proj(near, B);
-    const ang = Math.atan2(q2[1] - qm[1], q2[0] - qm[0]);
-    const mr = Math.max(6, R * 0.035), k = M.illum;
-    ctx.save(); ctx.translate(qm[0], qm[1]); ctx.rotate(ang);
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(0, 0, mr, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = col('moon', 0.95); ctx.beginPath();
-    if (k < 0.5) {
-      ctx.arc(0, 0, mr, -Math.PI / 2, Math.PI / 2); ctx.fill();
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(0, 0, mr * (1 - 2 * k), mr, 0, -Math.PI / 2, Math.PI / 2); ctx.fill();
-    } else {
-      ctx.arc(0, 0, mr, 0, 2 * Math.PI); ctx.fill();
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(0, 0, mr * (2 - 2 * k), mr, 0, Math.PI / 2, 3 * Math.PI / 2); ctx.fill();
-    }
-    ctx.strokeStyle = col('moonEdge', 1); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, mr, 0, 2 * Math.PI); ctx.stroke();
-    ctx.restore();
-  }
-
-  // Sol (só se estiver acima do horizonte)
-  const qs = P(D.sun.alt, D.sun.az);
-  if (qs) { ctx.fillStyle = col('sun', 1); ctx.beginPath(); ctx.arc(qs[0], qs[1], Math.max(6, R * 0.03), 0, 2 * Math.PI); ctx.fill(); }
-
-  // Rótulos
-  ctx.font = '11px system-ui,sans-serif'; ctx.textBaseline = 'middle';
-  const label = (text, q, a) => { ctx.fillStyle = col('txt', a); ctx.fillText(text, q[0] + 6, q[1] - 6); };
-  for (const [name, anchor] of CONST_LABELS) {
-    const o = byName[anchor]; if (!o) continue;
-    const q = P(o.alt, o.az); if (q) label(name, q, 0.5);
-  }
-  for (const o of D.items) {
-    if (o.kind === 'planet' || (o.kind === 'star' && o.mag < 1.8) || (o.kind === 'dso' && o.status === 'visível' && o.mag < 6)) {
-      const q = P(o.alt, o.az); if (q) label(o.name, q, o.status === 'visível' ? 0.9 : 0.35);
-    }
-  }
-  if (qm) label('Lua', qm, 0.9);
-  ctx.restore();
-
-  // Contorno do mapa e pontos cardeais no horizonte
-  ctx.strokeStyle = col('grid', 1); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); ctx.stroke();
-  ctx.font = '12px system-ui,sans-serif';
-  for (const [t, az] of [['N', 0], ['L', 90], ['S', 180], ['O', 270]]) {
-    const q = proj(dirOf(0, az), B);
-    const dx = q[0] - CX, dy = q[1] - CY, d = Math.hypot(dx, dy) || 1;
-    if (d > R + 2) continue;
-    const x = CX + dx / d * (R + 0), y = CY + dy / d * (R + 0);
-    ctx.fillStyle = col('txt', 0.9); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(t, CX + dx / d * (R - 10), CY + dy / d * (R - 10));
-  }
-  ctx.textAlign = 'left';
-
-  renderInfo(D, st, date);
-}
-
-function renderInfo(D, st, date) {
-  const M = D.M, ph = D.ph;
-  const dtxt = date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  const warn = D.sun.alt > 0 ? '<p class="warn">Sol acima do horizonte: não aponte a lente para o Sol.</p>' : '';
-  const rows = D.items
-    .filter(i => i.alt > 5 && i.kind !== 'sun')
-    .sort((a, b) => b.alt - a.alt).slice(0, 40)
-    .map(i => `<tr><td>${i.name}</td><td>${i.alt.toFixed(0)}°</td><td>${i.az.toFixed(0)}°</td><td>${i.mag.toFixed(1)}</td><td>${i.status}</td></tr>`).join('');
-  $('info').innerHTML =
-    `<p>${dtxt} · ${st.lat.toFixed(3)}, ${st.lon.toFixed(3)}</p>` +
-    `<p>Lua: ${ph.name}, ${(ph.illum * 100).toFixed(0)}% iluminada · alt ${M.alt.toFixed(0)}°, az ${M.az.toFixed(0)}°</p>` +
-    `<p>Limite de magnitude no zênite: ${D.lim0.toFixed(1)} (sem Lua: ${BASE})</p>` + warn +
-    `<table><tr><th>objeto</th><th>alt</th><th>az</th><th>mag</th><th>situação</th></tr>${rows}</table>`;
-}
-
-// ---------- controles ----------
-function save() {
-  const st = getState();
-  localStorage.setItem('ceu', JSON.stringify({ lat: st.lat, lon: st.lon, lens: st.lens, alt: st.alt, az: st.az, red: RED }));
-}
-function setRed(on) {
-  RED = on; document.body.classList.toggle('red', on);
-  document.querySelector('meta[name=theme-color]').content = '#000000';
-}
-function updateOffLabel() {
-  const o = $v('off'), h = Math.floor(Math.abs(o)), m = Math.round((Math.abs(o) - h) * 60);
-  $('offL').textContent = (o < 0 ? '-' : '') + h + 'h' + String(m).padStart(2, '0');
-}
-
-function init() {
-  const s = Object.assign({ lat: -20.12, lon: -40.31, lens: '', alt: 90, az: 0, red: false }, JSON.parse(localStorage.getItem('ceu') || '{}'));
-  $('lat').value = s.lat; $('lon').value = s.lon; $('lens').value = s.lens;
-  $('pa').value = s.alt; $('pz').value = s.az;
-  $('dt').value = localISO(new Date());
-  setRed(!!s.red);
-
-  document.getElementById('top').addEventListener('input', () => { updateOffLabel(); save(); draw(); });
-  document.getElementById('top').addEventListener('change', () => { save(); draw(); });
-  $('now').onclick = () => { $('dt').value = localISO(new Date()); $('off').value = 0; updateOffLabel(); save(); draw(); };
-  $('zen').onclick = () => { $('pa').value = 90; $('pz').value = 0; save(); draw(); };
-  $('red').onclick = () => { setRed(!RED); save(); draw(); };
-  $('gps').onclick = () => {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(p => {
-      $('lat').value = p.coords.latitude.toFixed(4); $('lon').value = p.coords.longitude.toFixed(4);
-      save(); draw();
-    }, () => {});
-  };
-  window.addEventListener('resize', () => { resize(); draw(); });
-  updateOffLabel();
-  resize(); draw();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
-}
-init();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

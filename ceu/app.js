@@ -1,0 +1,582 @@
+// Céu para astrofoto — interface, câmera/sensores e desenho.
+const $ = id => document.getElementById(id);
+const BASE = 5.5; // RAD e DEG vêm de astro.js
+const cv = $('sky'), ctx = cv.getContext('2d');
+const LENS = { '85': { hx: 23.9 / 2, hy: 16.1 / 2 }, '12': { hx: 88.8 / 2, hy: 66 / 2 } };
+const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, red: false, mw: true, lines: true, names: true, grid: true, lens: '', dalt: 0, daz: 0 };
+const S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('ceu2') || '{}'));
+let AR = false, OFF = 0, SKY = null, SKYT = 0, SEL = null, BB = null, F = 600, W = 0, H = 0, CX = 0, CY = 0, DPR = 1;
+let stream = null, sensorEvt = '';
+const sensor = { ok: false, f: null, u: null };
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const wrap180 = x => ((x + 540) % 360 + 360) % 360 - 180;
+const hexRGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const rgbStr = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const vecAltAz = v => [Math.asin(clamp(v[2], -1, 1)) * DEG, ((Math.atan2(v[0], v[1]) * DEG) % 360 + 360) % 360];
+const pad = n => String(n).padStart(2, '0');
+const fmtT = d => d ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—';
+function localISO(d) { return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
+function now() { return new Date(Date.now() + OFF * 3600e3); }
+function save() {
+  const { lat, lon, alt, az, fov, red, mw, lines, names, grid, lens, dalt, daz } = S;
+  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, red, mw, lines, names, grid, lens, dalt, daz }));
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ---------- catálogo ----------
+const STAR_COL = { Betelgeuse: '#ffb08a', Antares: '#ff9d78', Arcturus: '#ffd9a0', Aldebaran: '#ffc68c', Pollux: '#ffdcb0', Capella: '#fff2d4', Rigel: '#b9d4ff', Sirius: '#dbe9ff', Vega: '#e4eeff', Spica: '#bcd3ff', Canopus: '#f4f8ff', Procyon: '#fff7ea', Regulus: '#e6efff', Mimosa: '#bcd3ff', Acrux: '#bcd3ff', Hadar: '#bcd3ff', Achernar: '#d0e2ff', Fomalhaut: '#fff6e6', Polaris: '#fff4dc', Mirfak: '#fff3e6', Deneb: '#eef4ff', Altair: '#fffdf8', Castor: '#f5f9ff', Mintaka: '#c8dcff', Alnilam: '#c8dcff', Alnitak: '#c8dcff' };
+const PLANET_COL = { Mercury: '#cfc8bb', Venus: '#fff3d2', Mars: '#ff8059', Jupiter: '#f4dcb6', Saturn: '#f3e0a4', Uranus: '#a9e7f0', Neptune: '#86a9ff' };
+const PLANET_DESC = {
+  Mercury: 'Planeta mais próximo do Sol; fica sempre perto dele, visível logo após o pôr ou antes do nascer do Sol.',
+  Venus: 'O objeto mais brilhante do céu depois da Lua; aparece ao entardecer ou ao amanhecer.',
+  Mars: 'Planeta avermelhado; brilho e tamanho aparente variam bastante conforme a distância da Terra.',
+  Jupiter: 'O maior planeta; suas quatro luas maiores podem ser vistas com binóculo.',
+  Saturn: 'Famoso pelos anéis, visíveis com telescópio.',
+  Uranus: 'No limite da visão a olho nu em céu muito escuro; na prática precisa de binóculo ou telescópio.',
+  Neptune: 'Gigante gelado, visível apenas com telescópio.'
+};
+const DSO_DESC = {
+  'M42 Nebulosa de Órion': 'Nebulosa de emissão e berçário de estrelas; alvo clássico de astrofoto.',
+  'M31 Andrômeda': 'Grande galáxia espiral, visível a olho nu como uma mancha em céu escuro.',
+  'M45 Plêiades': 'Aglomerado aberto jovem, bem visível a olho nu.',
+  'M44 Presépio': 'Aglomerado aberto na constelação de Câncer, bonito com binóculo.',
+  'M13 Hércules': 'Aglomerado globular brilhante na constelação de Hércules.',
+  'M8 Laguna': 'Nebulosa de emissão na região densa da Via Láctea em Sagitário.',
+  'M20 Trífida': 'Nebulosa de emissão cortada por faixas escuras de poeira.',
+  'M16 Nebulosa da Águia': 'Nebulosa de emissão com os famosos "Pilares da Criação".',
+  'M104 Sombrero': 'Galáxia vista de lado, com um anel de poeira bem marcado.',
+  'M51': 'Galáxia espiral com companheira próxima, em interação.',
+  'M1 Caranguejo': 'Remanescente de supernova observada em 1054.',
+  'M57 Anel': 'Nebulosa planetária com forma de anel.',
+  'LMC Grande Nuvem': 'Galáxia satélite da Via Láctea, visível no céu do hemisfério sul.',
+  'SMC Pequena Nuvem': 'Outra galáxia satélite da Via Láctea, no hemisfério sul.',
+  'ω Centauri': 'Um dos maiores aglomerados globulares da Via Láctea.',
+  'NGC 3372 Eta Carinae': 'Grande nebulosa de emissão em torno da estrela Eta Carinae.',
+  'NGC 869 Duplo Aglomerado': 'Par de aglomerados abertos em Perseu, bonito com binóculo.'
+};
+const CAT = [];
+STARS.forEach(s => CAT.push({ name: s[0], kind: 'star', ra: s[1] * 15, dec: s[2], mag: s[3], col: STAR_COL[s[0]] || '#eef4ff' }));
+DSO.forEach(s => CAT.push({ name: s[0], kind: 'dso', ra: s[1] * 15, dec: s[2], mag: s[3], desc: DSO_DESC[s[0]] || 'Objeto de céu profundo.' }));
+for (const p in PLANET_MAG) CAT.push({ name: PLANET_PT[p], kind: 'planet', body: p, mag: PLANET_MAG[p], col: PLANET_COL[p], desc: PLANET_DESC[p] });
+
+// Posições de todos os objetos (alt/az verdadeiros, sem calibração).
+function sky(t) {
+  const lat = S.lat, lst = lstDeg(t, S.lon);
+  const sq = bodyEq('Sun', t), mq = bodyEq('Moon', t), ph = phase(t);
+  const mh = altaz(mq.ra, mq.dec, lat, lst), sh = altaz(sq.ra, sq.dec, lat, lst);
+  const M = { ra: mq.ra, dec: mq.dec, alt: mh.alt, illum: ph.illum };
+  const items = CAT.map(c => {
+    let ra = c.ra, dec = c.dec, dist = null;
+    if (c.body) { const q = bodyEq(c.body, t); ra = q.ra; dec = q.dec; dist = q.r; }
+    const h = altaz(ra, dec, lat, lst);
+    const eff = c.mag + (c.kind === 'dso' ? 1.5 : 0);
+    const lim = limitMag(BASE, M, ra, dec);
+    const status = eff <= lim ? 'visível' : (eff <= BASE ? 'ofuscado pela Lua' : 'fraco demais');
+    return Object.assign({}, c, { ra, dec, alt: h.alt, az: h.az, dist, status });
+  });
+  items.push({ name: 'Sol', kind: 'sun', ra: sq.ra, dec: sq.dec, mag: -26.7, alt: sh.alt, az: sh.az, dist: sq.r, status: '', desc: 'Estrela no centro do Sistema Solar. Nunca aponte a lente para o Sol.' });
+  items.push({ name: 'Lua', kind: 'moon', ra: mq.ra, dec: mq.dec, mag: -12.7, alt: mh.alt, az: mh.az, dist: mq.r * 6378, illum: ph.illum, status: ph.name, desc: ph.name + ' · ' + Math.round(ph.illum * 100) + '% iluminada' });
+  const byName = {};
+  items.forEach(o => { byName[o.name] = o; });
+  return { t, lst, items, byName, M, lim0: limitMag(BASE, M, lst, lat) };
+}
+
+// Nascer e pôr nas próximas ~26 h (amostragem de 10 min).
+function riseSet(o, t) {
+  let prev = null, rise = null, set = null;
+  for (let k = 0; k <= 156; k++) {
+    const d = new Date(t.getTime() + k * 600e3);
+    const q = o.body ? bodyEq(o.body, d) : (o.kind === 'moon' ? bodyEq('Moon', d) : (o.kind === 'sun' ? bodyEq('Sun', d) : { ra: o.ra, dec: o.dec }));
+    const a = altaz(q.ra, q.dec, S.lat, lstDeg(d, S.lon)).alt;
+    if (prev !== null) {
+      if (prev < 0 && a >= 0 && !rise) rise = d;
+      if (prev >= 0 && a < 0 && !set) set = d;
+    }
+    prev = a;
+    if (rise && set) break;
+  }
+  return { rise, set };
+}
+
+// ---------- orientação da câmera ----------
+// Base da câmera: f = direção para onde aponta, u = "cima" da imagem, r = "direita" da imagem.
+function basis() {
+  if (AR && sensor.ok) return { f: sensor.f, u: sensor.u, r: cross(sensor.f, sensor.u) };
+  const f = dirOf(S.alt, S.az);
+  let u = [0, 0, 1];
+  let k = dot(u, f);
+  u = [u[0] - k * f[0], u[1] - k * f[1], u[2] - k * f[2]];
+  if (Math.hypot(u[0], u[1], u[2]) < 1e-4) {
+    u = [0, 1, 0]; k = dot(u, f);
+    u = [u[0] - k * f[0], u[1] - k * f[1], u[2] - k * f[2]];
+  }
+  u = unit(u);
+  return { f, u, r: cross(f, u) };
+}
+// Projeção perspectiva (pinhole) de um vetor da esfera celeste na tela.
+function P(v, B) {
+  const zc = dot(v, B.f);
+  if (zc < 0.02) return null;
+  const k = F / zc;
+  return [CX + k * dot(v, B.r), CY - k * dot(v, B.u)];
+}
+// Com calibração do sensor, todos os objetos são deslocados pelo offset (dalt, daz).
+const VV = (alt, az) => dirOf(alt + (AR ? S.dalt : 0), az + (AR ? S.daz : 0));
+const PP = v => P(v, BB);
+
+// Sensor: matriz do W3C (dispositivo -> terra; terra = leste, norte, zênite).
+function onOri(e) {
+  if (e.alpha == null || e.beta == null || e.gamma == null) return;
+  const a = e.alpha * RAD, b = e.beta * RAD, g = e.gamma * RAD;
+  const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+  const X = [ca * cg - sa * sb * sg, cg * sa + ca * sb * sg, -cb * sg];
+  const Y = [-cb * sa, ca * cb, sb];
+  const Z = [ca * sg + cg * sa * sb, sa * sg - ca * cg * sb, cb * cg];
+  const f = [-Z[0], -Z[1], -Z[2]]; // câmera traseira olha para -Z do aparelho
+  const th = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * RAD;
+  let u = [Math.cos(th) * Y[0] - Math.sin(th) * X[0], Math.cos(th) * Y[1] - Math.sin(th) * X[1], Math.cos(th) * Y[2] - Math.sin(th) * X[2]];
+  u = unit(u);
+  if (!sensor.ok) { sensor.f = f; sensor.u = u; sensor.ok = true; }
+  else {
+    const mix = (p, q) => [p[0] + (q[0] - p[0]) * 0.35, p[1] + (q[1] - p[1]) * 0.35, p[2] + (q[2] - p[2]) * 0.35];
+    sensor.f = unit(mix(sensor.f, f));
+    sensor.u = unit(mix(sensor.u, u));
+  }
+  const k = dot(sensor.u, sensor.f);
+  sensor.u = unit([sensor.u[0] - k * sensor.f[0], sensor.u[1] - k * sensor.f[1], sensor.u[2] - k * sensor.f[2]]);
+}
+
+async function toggleAR() {
+  if (AR) return stopAR();
+  if (!window.isSecureContext) { toast('Use HTTPS para acessar câmera e sensores'); return; }
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      if ((await DeviceOrientationEvent.requestPermission()) !== 'granted') { toast('Permissão de movimento negada'); return; }
+    }
+  } catch (e) { toast('Sensor de movimento indisponível'); return; }
+  sensorEvt = ('ondeviceorientationabsolute' in window) ? 'deviceorientationabsolute' : 'deviceorientation';
+  window.addEventListener(sensorEvt, onOri, true);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    $('cam').srcObject = stream; await $('cam').play();
+  } catch (e) { toast('Câmera indisponível: mostrando o céu sobre fundo escuro'); }
+  AR = true; document.body.classList.add('ar'); syncUI();
+  setTimeout(() => { if (AR && !sensor.ok) toast('Sem leitura do sensor de movimento'); }, 2500);
+  try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+function stopAR() {
+  window.removeEventListener(sensorEvt, onOri, true);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('cam').srcObject = null;
+  AR = false; sensor.ok = false; document.body.classList.remove('ar'); syncUI();
+}
+
+// ---------- desenho ----------
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  CX = W / 2; CY = H / 2;
+}
+function draw() {
+  const T = SKY; if (!T) return;
+  const B = BB, oa = AR ? S.dalt : 0, oz = AR ? S.daz : 0;
+  const V = (alt, az) => dirOf(alt + oa, az + oz);
+  const Pv = v => P(v, B);
+  const cc = k => (S.red ? PR : PN)[k];
+  const col = (k, a) => rgbStr(cc(k), a);
+  const stroke = (vs, w, c, dash) => {
+    ctx.beginPath(); let pen = false;
+    for (const v of vs) {
+      const q = v && Pv(v);
+      if (!q) { pen = false; continue; }
+      if (pen) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); pen = true; }
+    }
+    ctx.lineWidth = w; ctx.strokeStyle = c; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+  };
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (S.red) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else if (!AR) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0c1c38'); g.addColorStop(1, '#02050b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  // Via Láctea (faixa do plano galáctico)
+  if (S.mw) {
+    const band = b => {
+      const vs = [];
+      for (let l = 0; l <= 360; l += 3) {
+        const e = galToEq(l, b), h = altaz(e.ra, e.dec, S.lat, T.lst);
+        vs.push(h.alt >= 0 ? V(h.alt, h.az) : null);
+      }
+      return vs;
+    };
+    const b0 = band(0);
+    stroke(b0, F * 0.55, col('mw', 0.05));
+    stroke(b0, F * 0.2, col('mw', 0.07));
+    stroke(b0, 1, col('mw', 0.16), [2, 4]);
+  }
+
+  // Grade
+  if (S.grid) {
+    for (const a of [15, 30, 45, 60, 75]) {
+      const vs = []; for (let z = 0; z <= 360; z += 3) vs.push(V(a, z));
+      stroke(vs, 1, col('grid', 0.22), [3, 5]);
+    }
+    for (let z = 0; z < 360; z += 30) {
+      const vs = []; for (let a = 0; a <= 90; a += 2) vs.push(V(a, z));
+      stroke(vs, 1, col('grid', 0.18), [3, 5]);
+    }
+  }
+  // Horizonte
+  const hz = []; for (let z = 0; z <= 360; z += 2) hz.push(V(0, z));
+  stroke(hz, 1.4, col('hor', 0.7));
+
+  // Linhas de constelação
+  if (S.lines) {
+    ctx.lineWidth = 1; ctx.strokeStyle = col('line', 0.75); ctx.beginPath();
+    for (const [a, b] of LINES) {
+      const A = T.byName[a], Bq = T.byName[b];
+      if (!A || !Bq || A.alt < 0 || Bq.alt < 0) continue;
+      const p = Pv(V(A.alt, A.az)), q = Pv(V(Bq.alt, Bq.az));
+      if (p && q) { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+    }
+    ctx.stroke();
+  }
+  // Nomes de constelações
+  if (S.names) {
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.font = '11px -apple-system,system-ui,sans-serif'; ctx.fillStyle = col('line', 0.95);
+    for (const [n, anchor] of CONST_LABELS) {
+      const o = T.byName[anchor]; if (!o || o.alt < 0) continue;
+      const q = Pv(V(o.alt, o.az)); if (q) ctx.fillText(n.toUpperCase(), q[0] + 8, q[1] + 12);
+    }
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  }
+
+  // Céu profundo
+  for (const o of T.items) {
+    if (o.kind !== 'dso' || o.alt < 0) continue;
+    const q = Pv(V(o.alt, o.az)); if (!q) continue;
+    const a = o.status === 'visível' ? 0.95 : (o.status.startsWith('ofusc') ? 0.35 : 0.12);
+    ctx.strokeStyle = col('dso', a); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(5, F * 0.012), 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // Estrelas
+  for (const o of T.items) {
+    if (o.kind !== 'star' || o.alt < 0) continue;
+    const q = Pv(V(o.alt, o.az)); if (!q) continue;
+    const a = o.status === 'visível' ? 1 : (o.status.startsWith('ofusc') ? 0.3 : 0.12);
+    const c = S.red ? [255, 50, 50] : hexRGB(o.col);
+    const r = Math.max(0.8, (3.4 - o.mag) * 0.75 + 0.8) * Math.max(0.6, F / 600);
+    ctx.fillStyle = rgbStr(c, a * 0.16); ctx.beginPath(); ctx.arc(q[0], q[1], r * 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = rgbStr(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
+  }
+  // Planetas
+  for (const o of T.items) {
+    if (o.kind !== 'planet' || o.alt < 0) continue;
+    const q = Pv(V(o.alt, o.az)); if (!q) continue;
+    const c = S.red ? [255, 50, 50] : hexRGB(o.col);
+    const r = Math.max(3, F * 0.0065);
+    ctx.fillStyle = rgbStr(c, 0.2); ctx.beginPath(); ctx.arc(q[0], q[1], r * 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = rgbStr(c, 1); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
+  }
+  // Sol
+  const sun = T.byName['Sol'];
+  if (sun.alt >= 0) {
+    const q = Pv(V(sun.alt, sun.az));
+    if (q) {
+      const r = Math.max(10, F * 0.025);
+      ctx.fillStyle = rgbStr(cc('sun'), 0.22); ctx.beginPath(); ctx.arc(q[0], q[1], r * 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rgbStr(cc('sun'), 1); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // Lua, com a parte iluminada voltada para o Sol
+  const mo = T.byName['Lua'];
+  if (mo.alt >= 0) {
+    const qm = Pv(V(mo.alt, mo.az));
+    if (qm) {
+      const sp = V(sun.alt, sun.az), mp = V(mo.alt, mo.az);
+      const near = unit([mp[0] + 0.02 * (sp[0] - mp[0]), mp[1] + 0.02 * (sp[1] - mp[1]), mp[2] + 0.02 * (sp[2] - mp[2])]);
+      const qn = Pv(near) || qm;
+      const ang = Math.atan2(qn[1] - qm[1], qn[0] - qm[0]);
+      const rM = Math.max(9, F * 0.0045), k = mo.illum;
+      ctx.save(); ctx.translate(qm[0], qm[1]); ctx.rotate(ang);
+      ctx.fillStyle = S.red ? '#1a0000' : '#0b1220';
+      ctx.beginPath(); ctx.arc(0, 0, rM, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col('moon', 0.95); ctx.beginPath();
+      if (k < 0.5) {
+        ctx.arc(0, 0, rM, -Math.PI / 2, Math.PI / 2); ctx.fill();
+        ctx.fillStyle = S.red ? '#1a0000' : '#0b1220';
+        ctx.beginPath(); ctx.ellipse(0, 0, rM * (1 - 2 * k), rM, 0, -Math.PI / 2, Math.PI / 2); ctx.fill();
+      } else {
+        ctx.arc(0, 0, rM, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = S.red ? '#1a0000' : '#0b1220';
+        ctx.beginPath(); ctx.ellipse(0, 0, rM * (2 - 2 * k), rM, 0, Math.PI / 2, 3 * Math.PI / 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Rótulos
+  if (S.names) {
+    ctx.font = '12px -apple-system,system-ui,sans-serif';
+    for (const o of T.items) {
+      if (o.alt < 0) continue;
+      const show = o.kind === 'planet' || o.kind === 'sun' || o.kind === 'moon' || (o.kind === 'star' && o.mag < 1.9) || (o.kind === 'dso' && o.status === 'visível' && o.mag < 7);
+      if (!show) continue;
+      const q = Pv(V(o.alt, o.az)); if (!q) continue;
+      ctx.fillStyle = col('txt', (o.status === 'visível' || o.kind !== 'dso') ? 0.92 : 0.4);
+      ctx.fillText(o.name, q[0] + 10, q[1] - 8);
+    }
+  }
+  // Seleção
+  if (SEL) {
+    const o = T.byName[SEL];
+    if (o && o.alt >= 0) {
+      const q = Pv(V(o.alt, o.az));
+      if (q) { ctx.strokeStyle = col('acc', 0.95); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], 17, 0, Math.PI * 2); ctx.stroke(); }
+    }
+  }
+  // Mira (modo câmera)
+  if (AR) {
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.moveTo(CX - 11, CY); ctx.lineTo(CX + 11, CY); ctx.moveTo(CX, CY - 11); ctx.lineTo(CX, CY + 11); ctx.stroke();
+  }
+  // Enquadramento da lente
+  if (S.lens && LENS[S.lens]) {
+    const L = LENS[S.lens], tx = Math.tan(L.hx * RAD), ty = Math.tan(L.hy * RAD);
+    const cs = [[-tx, ty], [tx, ty], [tx, -ty], [-tx, -ty], [-tx, ty]];
+    ctx.beginPath(); let first = true;
+    for (let k = 0; k < 4; k++) for (let s = 0; s <= 30; s++) {
+      const x = cs[k][0] + (cs[k + 1][0] - cs[k][0]) * s / 30, y = cs[k][1] + (cs[k + 1][1] - cs[k][1]) * s / 30;
+      const v = unit([B.f[0] + x * B.r[0] + y * B.u[0], B.f[1] + x * B.r[1] + y * B.u[1], B.f[2] + x * B.r[2] + y * B.u[2]]);
+      const q = Pv(v);
+      if (!q) { first = true; continue; }
+      if (first) { ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]);
+    }
+    ctx.strokeStyle = col('txt', 0.7); ctx.setLineDash([6, 5]); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+
+// Paleta: normal (azul-noturno) e vermelha (preserva a visão noturna).
+const PN = { grid: [110, 140, 200], hor: [140, 180, 255], line: [120, 160, 235], mw: [160, 185, 255], txt: [225, 235, 250], dso: [160, 220, 255], moon: [242, 240, 232], sun: [255, 200, 90], acc: [127, 180, 255] };
+const PR = { grid: [110, 18, 18], hor: [220, 40, 40], line: [170, 25, 25], mw: [120, 12, 12], txt: [255, 70, 70], dso: [255, 60, 60], moon: [255, 80, 80], sun: [255, 50, 50], acc: [255, 60, 60] };
+
+// ---------- tela de informações ----------
+function hms(deg) {
+  const h = deg / 15, H_ = Math.floor(h), m = (h - H_) * 60, M_ = Math.floor(m), s = Math.round((m - M_) * 60);
+  return `${pad(H_)}h ${pad(M_)}m ${pad(s)}s`;
+}
+function dms(deg) {
+  const a = Math.abs(deg), d = Math.floor(a), m = Math.round((a - d) * 60);
+  return `${deg < 0 ? '−' : '+'}${d}° ${pad(m)}′`;
+}
+function infoHTML(o) {
+  const rs = riseSet(o, now());
+  const kind = { star: 'Estrela', dso: 'Céu profundo', planet: 'Planeta', sun: 'Sol', moon: 'Lua' }[o.kind];
+  const rows = [['Tipo', kind], ['Magnitude', o.mag.toFixed(1)], ['Altitude', o.alt.toFixed(1) + '°'], ['Azimute', o.az.toFixed(1) + '°']];
+  if (o.kind !== 'moon' && o.kind !== 'sun') rows.push(['Nascer', fmtT(rs.rise)], ['Pôr', fmtT(rs.set)]);
+  if (o.kind === 'moon') rows.push(['Nascer', fmtT(rs.rise)], ['Pôr', fmtT(rs.set)], ['Iluminação', Math.round(o.illum * 100) + '%']);
+  rows.push(['AR', hms(o.ra)], ['Dec', dms(o.dec)]);
+  if (o.dist) rows.push(['Distância', o.kind === 'moon' ? Math.round(o.dist).toLocaleString('pt-BR') + ' km' : o.dist.toFixed(2).replace('.', ',') + ' UA']);
+  if (o.status && o.kind !== 'sun' && o.kind !== 'moon') rows.push(['Visibilidade', o.status]);
+  const action = AR ? `<button class="pill primary" data-do="align" data-name="${o.name}">Alinhar sensor aqui</button>`
+                    : `<button class="pill primary" data-do="center" data-name="${o.name}">Centralizar</button>`;
+  return `<h2>${o.name}</h2><div class="sub">${o.desc || kind}</div><div class="kv">${rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('')}</div><div class="act">${action}<button class="pill" data-do="close">Fechar</button></div>`;
+}
+function openSheet(html) {
+  $('sheet').innerHTML = '<div class="grab"></div>' + html;
+  $('sheet').classList.add('open'); $('scrim').classList.add('open');
+}
+function closeAll() {
+  $('sheet').classList.remove('open'); $('scrim').classList.remove('open'); $('drawer').classList.remove('open');
+}
+function showInfo(name) {
+  const o = SKY.byName[name]; if (!o) return;
+  SEL = name; openSheet(infoHTML(o));
+}
+function centerOn(name) {
+  const o = SKY.byName[name]; if (!o) return;
+  if (!AR) { S.alt = o.alt; S.az = o.az; save(); }
+  SEL = name;
+}
+function alignTo(name) {
+  const o = SKY.byName[name]; if (!o) return;
+  if (!AR || !sensor.ok) { toast('Ative a câmera e espere o sensor responder'); return; }
+  const [fa, fz] = vecAltAz(sensor.f);
+  S.dalt = fa - o.alt; S.daz = wrap180(fz - o.az); save();
+  closeAll(); toast('Sensor alinhado com ' + name);
+}
+function openTime() {
+  openSheet(`<h2>Data e hora</h2><div class="sub">O céu segue o relógio. Use para planejar outras noites.</div>
+    <input type="datetime-local" id="tdt" value="${localISO(now())}">
+    <div class="act"><button class="pill" data-do="shift" data-h="-1">−1 h</button><button class="pill" data-do="shift" data-h="1">+1 h</button><button class="pill primary" data-do="now">Agora</button></div>`);
+  $('tdt').onchange = e => { OFF = (new Date(e.target.value) - Date.now()) / 3600e3; SKYT = 0; };
+}
+function openList() {
+  const T = SKY;
+  const list = T.items.filter(o => ['star', 'dso', 'planet'].includes(o.kind) && o.alt > 0).sort((a, b) => b.alt - a.alt).slice(0, 60);
+  const rows = list.map(o => {
+    const rs = riseSet(o, now());
+    return `<tr data-do="info" data-name="${o.name}"><td>${o.name}<br><small>${o.status} · ↑ ${fmtT(rs.rise)} ↓ ${fmtT(rs.set)}</small></td><td class="r">${o.alt.toFixed(0)}°<br><small>mag ${o.mag.toFixed(1)}</small></td></tr>`;
+  }).join('');
+  openSheet(`<h2>Objetos visíveis</h2><div class="sub">Acima do horizonte agora · ${list.length} objetos</div><table>${rows}</table>`);
+}
+function openMoon() {
+  const t = now(), ph = phase(t), rs = riseSet({ kind: 'moon' }, t);
+  const rows = [];
+  for (let k = 0; k < 30; k++) {
+    const d = new Date(t.getTime() + k * 86400e3), p = phase(d);
+    rows.push(`<tr><td>${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</td><td>${p.name}</td><td class="r">${Math.round(p.illum * 100)}%</td></tr>`);
+  }
+  openSheet(`<h2>${ph.name}</h2><div class="sub">${Math.round(ph.illum * 100)}% iluminada · nascer ${fmtT(rs.rise)} · pôr ${fmtT(rs.set)}</div><table>${rows.join('')}</table>`);
+}
+
+// ---------- busca ----------
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function renderResults(q) {
+  const n = norm(q);
+  const list = SKY.items.filter(o => norm(o.name).includes(n)).slice(0, 60);
+  const kindTxt = { star: 'estrela', dso: 'céu profundo', planet: 'planeta', sun: 'Sol', moon: 'Lua' };
+  $('results').innerHTML = list.map(o => `<button class="row" data-name="${o.name}"><span>${o.name}</span><small>${kindTxt[o.kind]} · ${o.alt > 0 ? 'acima' : 'abaixo'} do horizonte</small></button>`).join('');
+}
+
+// ---------- controles ----------
+function syncUI() {
+  document.querySelectorAll('[data-tog]').forEach(b => {
+    const k = b.dataset.tog, on = k === 'ar' ? AR : !!S[k];
+    b.querySelector('.sw').classList.toggle('on', on);
+  });
+  document.body.classList.toggle('red', !!S.red);
+  document.body.classList.toggle('ar', AR);
+  $('arBtn').classList.toggle('on', AR);
+  $('lens').value = S.lens || '';
+  $('fov').value = S.fov; $('fovL').textContent = Math.round(S.fov) + '°';
+}
+function updateHUD() {
+  const T = SKY, t = T.t;
+  const B = BB;
+  const [alt, az] = vecAltAz(B.f);
+  $('readout').textContent = `Az ${az.toFixed(0)}° · Alt ${alt.toFixed(0)}° · campo ${Math.round(S.fov)}°${AR ? (sensor.ok ? '' : ' · sem sensor') : ''}`;
+  $('clock').innerHTML = `<b>${pad(t.getHours())}:${pad(t.getMinutes())}</b><small>${t.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}${OFF ? ' · ' + (OFF > 0 ? '+' : '') + OFF.toFixed(1) + ' h' : ''}</small>`;
+}
+
+// Gestos: arrastar (mapa), pinça (zoom), toque (ficha).
+const pts = new Map(); let gesture = null;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 1) gesture = { x: e.clientX, y: e.clientY, moved: false, t: performance.now() };
+  else if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    gesture = { pinch: Math.hypot(a.x - b.x, a.y - b.y), fov: S.fov };
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId);
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2 && gesture && gesture.pinch) {
+    const [a, b] = [...pts.values()];
+    S.fov = clamp(gesture.fov * gesture.pinch / Math.hypot(a.x - b.x, a.y - b.y), 15, 110);
+    gesture.moved = true; syncUI();
+  } else if (pts.size === 1 && gesture) {
+    if (Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 8) gesture.moved = true;
+    if (!AR && gesture.moved) {
+      const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      S.az = (S.az - dx / F * DEG + 360) % 360;
+      S.alt = clamp(S.alt + dy / F * DEG, -5, 89.5);
+    }
+  }
+});
+function hitTest(x, y) {
+  let best = null, bd = 28;
+  for (const o of SKY.items) {
+    if (o.alt < 0) continue;
+    const q = PP(VV(o.alt, o.az)); if (!q) continue;
+    const d = Math.hypot(q[0] - x, q[1] - y);
+    if (d < bd) { bd = d; best = o; }
+  }
+  return best;
+}
+const endGesture = e => {
+  const tap = gesture && !gesture.moved && pts.size === 1 && performance.now() - gesture.t < 450;
+  pts.delete(e.pointerId);
+  if (pts.size === 0) {
+    if (tap) { const o = hitTest(e.clientX, e.clientY); if (o) showInfo(o.name); }
+    gesture = null; save();
+  } else if (pts.size === 1) gesture = null;
+};
+cv.addEventListener('pointerup', endGesture);
+cv.addEventListener('pointercancel', endGesture);
+cv.addEventListener('wheel', e => { S.fov = clamp(S.fov * (e.deltaY > 0 ? 1.07 : 0.93), 15, 110); syncUI(); }, { passive: true });
+
+// Eventos de interface
+$('menuBtn').onclick = () => { $('drawer').classList.add('open'); $('scrim').classList.add('open'); };
+$('clock').onclick = openTime;
+$('arBtn').onclick = toggleAR;
+$('scrim').onclick = closeAll;
+$('searchBtn').onclick = () => { $('search').classList.add('open'); $('q').value = ''; renderResults(''); setTimeout(() => $('q').focus(), 50); };
+$('closeSearch').onclick = () => $('search').classList.remove('open');
+$('q').oninput = () => renderResults($('q').value);
+$('results').onclick = e => {
+  const b = e.target.closest('[data-name]'); if (!b) return;
+  $('search').classList.remove('open');
+  centerOn(b.dataset.name); showInfo(b.dataset.name);
+};
+document.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => {
+  const k = b.dataset.tog;
+  if (k === 'ar') { toggleAR(); return; }
+  S[k] = !S[k]; save(); syncUI();
+});
+document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => {
+  $('drawer').classList.remove('open');
+  ({ list: openList, moon: openMoon, time: openTime })[b.dataset.sheet]();
+});
+document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+  if (b.dataset.act === 'align') {
+    if (!SEL) { toast('Toque em um objeto no céu primeiro'); return; }
+    alignTo(SEL);
+  } else if (b.dataset.act === 'resetAlign') { S.dalt = 0; S.daz = 0; save(); toast('Alinhamento zerado'); }
+});
+$('lens').onchange = e => { S.lens = e.target.value; save(); syncUI(); };
+$('fov').oninput = e => { S.fov = +e.target.value; $('fovL').textContent = Math.round(S.fov) + '°'; save(); };
+$('sheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const d = b.dataset.do;
+  if (d === 'close') closeAll();
+  else if (d === 'info' || d === 'tr') showInfo(b.dataset.name);
+  else if (d === 'center') { centerOn(b.dataset.name); closeAll(); }
+  else if (d === 'align') alignTo(b.dataset.name);
+  else if (d === 'shift') { OFF += +b.dataset.h; SKYT = 0; openTime(); }
+  else if (d === 'now') { OFF = 0; SKYT = 0; openTime(); }
+});
+document.addEventListener('click', e => {
+  const r = e.target.closest('#sheet tr[data-do="info"]');
+  if (r) showInfo(r.dataset.name);
+});
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', resize);
+
+// Laço principal
+function loop() {
+  requestAnimationFrame(loop);
+  F = (Math.max(W, H) / 2) / Math.tan(S.fov * RAD / 2);
+  if (!SKY || Date.now() - SKYT > 400) { SKY = sky(now()); SKYT = Date.now(); }
+  BB = basis();
+  draw();
+  updateHUD();
+}
+resize();
+syncUI();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+loop();
