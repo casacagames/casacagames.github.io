@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const BASE = 5.5; // RAD e DEG vêm de astro.js
 const cv = $('sky'), ctx = cv.getContext('2d');
 const LENS = { '85': { hx: 23.9 / 2, hy: 16.1 / 2 }, '12': { hx: 88.8 / 2, hy: 66 / 2 } };
-const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, red: false, mw: true, lines: true, names: true, grid: true, lens: '', dalt: 0, daz: 0 };
+const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, ov: 0.85, red: false, mw: true, lines: true, names: true, grid: true, lens: '', dalt: 0, daz: 0 };
 const S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('ceu2') || '{}'));
 let AR = false, OFF = 0, SKY = null, SKYT = 0, SEL = null, BB = null, F = 600, W = 0, H = 0, CX = 0, CY = 0, DPR = 1;
 let stream = null, sensorEvt = '';
@@ -19,8 +19,8 @@ const fmtT = d => d ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '
 function localISO(d) { return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
 function now() { return new Date(Date.now() + OFF * 3600e3); }
 function save() {
-  const { lat, lon, alt, az, fov, red, mw, lines, names, grid, lens, dalt, daz } = S;
-  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, red, mw, lines, names, grid, lens, dalt, daz }));
+  const { lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz } = S;
+  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz }));
 }
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -208,6 +208,7 @@ function draw() {
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.globalAlpha = AR ? S.ov : 1; // sobreposição sobre a imagem da câmera
 
   // Via Láctea (faixa do plano galáctico)
   if (S.mw) {
@@ -329,6 +330,7 @@ function draw() {
   // Rótulos
   if (S.names) {
     ctx.font = '12px -apple-system,system-ui,sans-serif';
+    if (AR) { ctx.shadowColor = 'rgba(0,0,0,.95)'; ctx.shadowBlur = 4; }
     for (const o of T.items) {
       if (o.alt < 0) continue;
       const show = o.kind === 'planet' || o.kind === 'sun' || o.kind === 'moon' || (o.kind === 'star' && o.mag < 1.9) || (o.kind === 'dso' && o.status === 'visível' && o.mag < 7);
@@ -337,6 +339,7 @@ function draw() {
       ctx.fillStyle = col('txt', (o.status === 'visível' || o.kind !== 'dso') ? 0.92 : 0.4);
       ctx.fillText(o.name, q[0] + 10, q[1] - 8);
     }
+    ctx.shadowBlur = 0;
   }
   // Seleção
   if (SEL) {
@@ -346,6 +349,7 @@ function draw() {
       if (q) { ctx.strokeStyle = col('acc', 0.95); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], 17, 0, Math.PI * 2); ctx.stroke(); }
     }
   }
+  ctx.globalAlpha = 1;
   // Mira (modo câmera)
   if (AR) {
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath();
@@ -460,6 +464,7 @@ function syncUI() {
   document.body.classList.toggle('ar', AR);
   $('arBtn').classList.toggle('on', AR);
   $('lens').value = S.lens || '';
+  $('ov').value = S.ov; $('ov').disabled = !AR;
   $('fov').value = S.fov; $('fovL').textContent = Math.round(S.fov) + '°';
 }
 function updateHUD() {
@@ -549,6 +554,7 @@ document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
   } else if (b.dataset.act === 'resetAlign') { S.dalt = 0; S.daz = 0; save(); toast('Alinhamento zerado'); }
 });
 $('lens').onchange = e => { S.lens = e.target.value; save(); syncUI(); };
+$('ov').oninput = e => { S.ov = +e.target.value; save(); };
 $('fov').oninput = e => { S.fov = +e.target.value; $('fovL').textContent = Math.round(S.fov) + '°'; save(); };
 $('sheet').addEventListener('click', e => {
   const b = e.target.closest('[data-do]'); if (!b) return;
