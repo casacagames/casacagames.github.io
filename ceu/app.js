@@ -370,16 +370,16 @@ function draw() {
   // Rótulos
   if (S.names) {
     ctx.font = '12px -apple-system,system-ui,sans-serif';
-    if (AR) { ctx.shadowColor = 'rgba(0,0,0,.95)'; ctx.shadowBlur = 4; }
+    ctx.lineJoin = 'round';
     for (const o of T.items) {
       if (o.alt < 0) continue;
       const show = o.kind === 'planet' || o.kind === 'sun' || o.kind === 'moon' || (o.kind === 'star' && o.mag < 1.9) || (o.kind === 'dso' && o.status === 'visível' && o.mag < 7);
       if (!show) continue;
       const q = Pv(V(o.alt, o.az)); if (!q) continue;
+      if (AR) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(o.name, q[0] + 10, q[1] - 8); }
       ctx.fillStyle = col('txt', (o.status === 'visível' || o.kind !== 'dso') ? 0.92 : 0.4);
       ctx.fillText(o.name, q[0] + 10, q[1] - 8);
     }
-    ctx.shadowBlur = 0;
   }
   // Seleção
   if (SEL) {
@@ -491,11 +491,27 @@ const fmtM = m => m === Infinity ? 'infinito' : (m < 1 ? `${Math.round(m * 100)}
 const fmtS = s => s < 60 ? `${s.toFixed(1).replace('.', ',')} s` : `${(s / 60).toFixed(1).replace('.', ',')} min`;
 const localDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 // Escala de 9 faixas da influência da Lua: a faixa atual fica destacada.
+function moonDisc(k) {
+  const d = 100 - k / 8 * 100; // parte iluminada da Lua, da direita para a esquerda
+  return `<i class="md" style="background:linear-gradient(90deg,#0c1628 ${d}%,#e9f0fb ${d}%)"></i>`;
+}
 function scaleHTML(step) {
-  return '<div class="scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => {
-    const a = (1 - 0.85 * k / 8).toFixed(2);
-    return `<div><i class="${k === step ? 'on' : ''}" style="background:rgba(190,205,255,${a})"></i><small>${Math.floor(k * 12.5)}%</small></div>`;
-  }).join('') + '</div>';
+  return '<div class="scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k =>
+    `<div class="${k === step ? 'on' : ''}">${moonDisc(k)}<small>${Math.floor(k * 12.5)}%</small></div>`).join('') + '</div>';
+}
+// Faixa compacta (para a tela principal).
+let PLANC = { key: '', P: null }, PLT = 0;
+function todayPlan() {
+  const n = now(), key = localDate(n) + '|' + S.lat + '|' + S.lon;
+  if (PLANC.key !== key) PLANC = { key, P: dayPlan(new Date(n.getFullYear(), n.getMonth(), n.getDate()), S.lat, S.lon) };
+  return PLANC.P;
+}
+function updatePlanStrip() {
+  const t = now(), P = todayPlan(), inf = moonInfluence(t, S.lat, S.lon);
+  const cur = P.windows.find(w => w.a <= t && t < w.b), nxt = P.windows.find(w => w.a > t), ev = P.events.find(e => e.t > t);
+  const l1 = cur ? `<b>Agora:</b> ${cur.text} até ${fmtT(cur.b)}` : nxt ? `<b>Próxima:</b> ${nxt.text} ${fmtT(nxt.a)}` : 'Sem janela de luz hoje';
+  const l2 = ev ? `${ev.text} ${fmtT(ev.t)} · ` : '';
+  $('plan').innerHTML = `<div>${l1}</div><div class="pl2">${l2}Lua ${inf.pct}%</div><div class="mrow">${[0,1,2,3,4,5,6,7,8].map(k => `<span class="${k === inf.step ? 'on' : ''}">${moonDisc(k)}</span>`).join('')}</div>`;
 }
 function openDay() {
   const d = planDay(), P = dayPlan(d, S.lat, S.lon), inf = moonInfluence(now(), S.lat, S.lon);
@@ -645,6 +661,8 @@ cv.addEventListener('wheel', e => { S.fov = clamp(S.fov * (e.deltaY > 0 ? 1.07 :
 // Eventos de interface
 $('menuBtn').onclick = () => { $('drawer').classList.add('open'); $('scrim').classList.add('open'); };
 $('clock').onclick = openTime;
+$('plan').onclick = openDay;
+$('plBtn').onclick = openDay;
 $('arBtn').onclick = toggleAR;
 $('scrim').onclick = closeAll;
 $('searchBtn').onclick = () => { $('search').classList.add('open'); $('q').value = ''; renderResults(''); setTimeout(() => $('q').focus(), 50); };
@@ -706,6 +724,7 @@ function loop() {
   BB = basis();
   draw();
   updateHUD();
+  if (Date.now() - PLT > 1000) { PLT = Date.now(); updatePlanStrip(); }
 }
 resize();
 syncUI();

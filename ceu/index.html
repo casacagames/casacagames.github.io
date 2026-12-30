@@ -28,7 +28,19 @@ body.red .btn{background:rgba(20,0,0,.75)}
 #topR{top:calc(env(safe-area-inset-top) + 12px);right:12px}
 #botL{bottom:calc(env(safe-area-inset-bottom) + 16px);left:12px}
 #botR{bottom:calc(env(safe-area-inset-bottom) + 14px);right:14px}
-#readout{bottom:calc(env(safe-area-inset-bottom) + 26px);left:50%;transform:translateX(-50%);font-size:12px;color:var(--dim);letter-spacing:.05em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#botL{display:flex;gap:8px;align-items:center}
+#plan{top:calc(env(safe-area-inset-top) + 64px);left:12px;right:12px;background:rgba(6,12,24,.78);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12px;color:var(--fg);cursor:pointer;z-index:4;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#plan b{font-weight:600;color:var(--acc)}
+#plan .pl2{color:var(--dim);margin-top:2px}
+.mrow{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:6px}
+.mrow span{border-radius:50%;padding:1px;opacity:.55}
+.mrow span.on{opacity:1;outline:1.5px solid var(--acc);outline-offset:1px}
+.md{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:1px solid #3b5279}
+.scale{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px 0 4px;text-align:center}
+.scale > div{padding:2px;border-radius:50%}
+.scale > div.on{outline:2px solid var(--acc);outline-offset:1px;border-radius:50%}
+body.ar .btn,body.ar #sheet,body.ar #drawer{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,12,24,.88)}
+#readout{bottom:calc(env(safe-area-inset-bottom) + 74px);left:50%;transform:translateX(-50%);font-size:12px;color:var(--dim);letter-spacing:.05em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 #clock{background:none;border:0;color:var(--fg);padding:4px 6px;cursor:pointer;text-align:right;font:inherit;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #clock b{font-size:28px;font-weight:300;letter-spacing:.02em;display:block;line-height:1}
 #clock small{font-size:12px;color:var(--dim)}
@@ -50,8 +62,6 @@ input[type=number],input[type=date]{width:100%;background:rgba(255,255,255,.06);
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #sheet h3{font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-weight:500;margin:18px 0 6px}
 .scale{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px 0 4px;text-align:center}
-.scale i{display:block;height:26px;border-radius:5px;border:1px solid var(--line)}
-.scale i.on{outline:2px solid var(--acc);outline-offset:1px}
 .scale small{font-size:9px;color:var(--dim)}
 select,input[type=search],input[type=datetime-local]{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:11px;font:inherit}
 input[type=range]{width:100%;accent-color:var(--acc)}
@@ -90,7 +100,8 @@ body.red #search{background:#000}
 
 <div id="topL" class="fixed"><button class="btn" id="menuBtn" aria-label="Menu de ferramentas"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div id="topR" class="fixed"><button class="btn" id="searchBtn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>
-<div id="botL" class="fixed"><button class="btn" id="arBtn" aria-label="Câmera e sensores"><svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.5h6l1.8 2.5h3.2v10.5h-16z"/><circle cx="12" cy="13.5" r="3.4"/></svg></button></div>
+<div id="botL" class="fixed"><button class="btn" id="arBtn" aria-label="Câmera e sensores"><svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.5h6l1.8 2.5h3.2v10.5h-16z"/><circle cx="12" cy="13.5" r="3.4"/></svg></button><button class="btn" id="plBtn" aria-label="Planejador"><svg viewBox="0 0 24 24"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 4v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></svg></button></div>
+<div id="plan" class="fixed"></div>
 <div id="readout" class="fixed"></div>
 <div id="botR" class="fixed"><button id="clock" aria-label="Data e hora"></button></div>
 
