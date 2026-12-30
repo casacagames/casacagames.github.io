@@ -2,8 +2,9 @@
 const $ = id => document.getElementById(id);
 const BASE = 5.5; // RAD e DEG vêm de astro.js
 const cv = $('sky'), ctx = cv.getContext('2d');
-const LENS = { '85': { hx: 23.9 / 2, hy: 16.1 / 2 }, '12': { hx: 88.8 / 2, hy: 66 / 2 } };
-const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, ov: 0.85, red: false, mw: true, lines: true, names: true, grid: true, lens: '', dalt: 0, daz: 0, pday: '', paths: false, land: null };
+const LENS = { '85': 85, '12': 12 }; // distância focal nominal (mm)
+const SENSOR_W = 36, SENSOR_H = 24; // full frame (mm)
+const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, ov: 0.85, red: false, mw: true, lines: true, names: true, grid: true, lens: '', crop: 1, dalt: 0, daz: 0, pday: '', paths: false, land: null };
 const S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('ceu2') || '{}'));
 let AR = false, OFF = 0, SKY = null, SKYT = 0, SEL = null, BB = null, F = 600, W = 0, H = 0, CX = 0, CY = 0, DPR = 1;
 let stream = null, sensorEvt = '';
@@ -19,8 +20,8 @@ const fmtT = d => d ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '
 function localISO(d) { return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
 function now() { return new Date(Date.now() + OFF * 3600e3); }
 function save() {
-  const { lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz, pday, paths, land } = S;
-  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz, pday, paths, land }));
+  const { lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, crop, dalt, daz, pday, paths, land } = S;
+  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, crop, dalt, daz, pday, paths, land }));
 }
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -396,7 +397,8 @@ function draw() {
   }
   // Enquadramento da lente
   if (S.lens && LENS[S.lens]) {
-    const L = LENS[S.lens], tx = Math.tan(L.hx * RAD), ty = Math.tan(L.hy * RAD);
+    // Meio-campo do sensor usado (com ou sem crop) dividido pela focal: tangente do ângulo de cada lado.
+    const fl = LENS[S.lens], tx = (SENSOR_W / 2 / S.crop) / fl, ty = (SENSOR_H / 2 / S.crop) / fl;
     const cs = [[-tx, ty], [tx, ty], [tx, -ty], [-tx, -ty], [-tx, ty]];
     ctx.beginPath(); let first = true;
     for (let k = 0; k < 4; k++) for (let s = 0; s <= 30; s++) {
@@ -531,10 +533,10 @@ function runAlign() {
 function openDof() {
   openSheet(`<h2>Profundidade de campo e exposição</h2>
     <div class="sub">Valores para planejar o foco e o tempo máximo sem rastro das estrelas.</div>
-    <div class="two"><label>Focal (mm)<input type="number" id="dF" value="85"></label>
+    <div class="two"><label>Focal (mm)<input type="number" id="dF" value="${S.lens ? LENS[S.lens] : 85}"></label>
     <label>Abertura (f/)<input type="number" id="dN" step="0.1" value="1.8"></label></div>
     <div class="two"><label>Objeto a (m)<input type="number" id="dD" value="20"></label>
-    <label>Sensor<select id="dC"><option value="1">Full frame</option><option value="1.5">APS-C</option></select></label></div>
+    <label>Sensor<select id="dC"><option value="1" ${S.crop == 1 ? 'selected' : ''}>Sem crop (full frame)</option><option value="1.5" ${S.crop == 1.5 ? 'selected' : ''}>Crop APS-C nativo da A7 (1,5×)</option></select></label></div>
     <label>Pixel do sensor (µm)<input type="number" id="dP" step="0.1" value="6"></label>
     <div class="act"><button class="pill primary" data-do="calcDof">Calcular</button></div>
     <div id="dRes"></div>`);
@@ -578,6 +580,7 @@ function syncUI() {
   document.body.classList.toggle('ar', AR);
   $('arBtn').classList.toggle('on', AR);
   $('lens').value = S.lens || '';
+  $('crop').value = String(S.crop);
   $('ov').value = S.ov; $('ov').disabled = !AR;
   $('fov').value = S.fov; $('fovL').textContent = Math.round(S.fov) + '°';
 }
@@ -670,6 +673,7 @@ document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
   else if (b.dataset.act === 'clearLand') { S.land = null; save(); toast('Ponto removido'); }
 });
 $('lens').onchange = e => { S.lens = e.target.value; save(); syncUI(); };
+$('crop').onchange = e => { S.crop = +e.target.value; PATHS = null; save(); syncUI(); };
 $('ov').oninput = e => { S.ov = +e.target.value; save(); };
 $('fov').oninput = e => { S.fov = +e.target.value; $('fovL').textContent = Math.round(S.fov) + '°'; save(); };
 $('sheet').addEventListener('click', e => {
