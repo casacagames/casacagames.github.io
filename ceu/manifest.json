@@ -1,7 +1,7 @@
 {
-  "name": "Céu para astrofoto",
-  "short_name": "Céu",
-  "description": "Simulação do céu offline para planejar astrofotografia, com modo vermelho.",
+  "name": "Astrognomo",
+  "short_name": "Astrognomo",
+  "description": "Planejador de astrofotografia que funciona sem internet: céu, Lua, Via Láctea, câmera e lentes.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,6 +10,23 @@
   "theme_color": "#000000",
   "lang": "pt-BR",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
