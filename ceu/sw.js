@@ -1,6 +1,6 @@
 // Service worker: guarda o app inteiro para uso offline.
-const CACHE = 'ceu-v3';
-const ASSETS = ['./', 'index.html', 'astro.js', 'data.js', 'manifest.json', 'icon.svg'];
+const CACHE = 'ceu-v4';
+const ASSETS = ['./', 'index.html', 'astro.js', 'data.js', 'planner.js', 'app.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

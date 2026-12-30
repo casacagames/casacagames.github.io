@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const BASE = 5.5; // RAD e DEG vêm de astro.js
 const cv = $('sky'), ctx = cv.getContext('2d');
 const LENS = { '85': { hx: 23.9 / 2, hy: 16.1 / 2 }, '12': { hx: 88.8 / 2, hy: 66 / 2 } };
-const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, ov: 0.85, red: false, mw: true, lines: true, names: true, grid: true, lens: '', dalt: 0, daz: 0 };
+const DEF = { lat: -20.12, lon: -40.31, alt: 30, az: 180, fov: 70, ov: 0.85, red: false, mw: true, lines: true, names: true, grid: true, lens: '', dalt: 0, daz: 0, pday: '', paths: false, land: null };
 const S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('ceu2') || '{}'));
 let AR = false, OFF = 0, SKY = null, SKYT = 0, SEL = null, BB = null, F = 600, W = 0, H = 0, CX = 0, CY = 0, DPR = 1;
 let stream = null, sensorEvt = '';
@@ -19,8 +19,8 @@ const fmtT = d => d ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '
 function localISO(d) { return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
 function now() { return new Date(Date.now() + OFF * 3600e3); }
 function save() {
-  const { lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz } = S;
-  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz }));
+  const { lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz, pday, paths, land } = S;
+  localStorage.setItem('ceu2', JSON.stringify({ lat, lon, alt, az, fov, ov, red, mw, lines, names, grid, lens, dalt, daz, pday, paths, land }));
 }
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -82,7 +82,28 @@ function sky(t) {
   items.push({ name: 'Lua', kind: 'moon', ra: mq.ra, dec: mq.dec, mag: -12.7, alt: mh.alt, az: mh.az, dist: mq.r * 6378, illum: ph.illum, status: ph.name, desc: ph.name + ' · ' + Math.round(ph.illum * 100) + '% iluminada' });
   const byName = {};
   items.forEach(o => { byName[o.name] = o; });
-  return { t, lst, items, byName, M, lim0: limitMag(BASE, M, lst, lat) };
+  const infl = moonInfluence(t, lat, S.lon).f; // influência da Lua (0 a 1) sobre a Via Láctea
+  return { t, lst, items, byName, M, infl, lim0: limitMag(BASE, M, lst, lat) };
+}
+
+// Dia do planejador (meia-noite local). Sem escolha, usa hoje.
+function planDay() {
+  if (S.pday) { const [y, m, d] = S.pday.split('-').map(Number); return new Date(y, m - 1, d); }
+  const n = now(); return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+// Trajetórias do Sol, da Lua e do centro galáctico para o dia escolhido (cache).
+let PATHS = null;
+function pathsFor() {
+  if (!S.paths) return null;
+  const d = planDay(), key = d.getTime() + '|' + S.lat + '|' + S.lon;
+  if (!PATHS || PATHS.key !== key) {
+    const e = new Date(d.getTime() + 864e5), st = 10;
+    PATHS = { key,
+      sun: trajectory(TARGETS.Sol, d, e, st, S.lat, S.lon),
+      moon: trajectory(TARGETS.Lua, d, e, st, S.lat, S.lon),
+      core: trajectory(TARGETS['Centro da Via Láctea'], d, e, st, S.lat, S.lon) };
+  }
+  return PATHS;
 }
 
 // Nascer e pôr nas próximas ~26 h (amostragem de 10 min).
@@ -210,7 +231,7 @@ function draw() {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.globalAlpha = AR ? S.ov : 1; // sobreposição sobre a imagem da câmera
 
-  // Via Láctea (faixa do plano galáctico)
+  // Via Láctea (faixa do plano galáctico). A Lua mais influente apaga a faixa em degradê de 9 faixas.
   if (S.mw) {
     const band = b => {
       const vs = [];
@@ -220,10 +241,10 @@ function draw() {
       }
       return vs;
     };
-    const b0 = band(0);
-    stroke(b0, F * 0.55, col('mw', 0.05));
-    stroke(b0, F * 0.2, col('mw', 0.07));
-    stroke(b0, 1, col('mw', 0.16), [2, 4]);
+    const b0 = band(0), k = 1 - 0.7 * T.infl;
+    stroke(b0, F * 0.55, col('mw', 0.05 * k));
+    stroke(b0, F * 0.2, col('mw', 0.07 * k));
+    stroke(b0, 1, col('mw', 0.16 * k), [2, 4]);
   }
 
   // Grade
@@ -240,6 +261,14 @@ function draw() {
   // Horizonte
   const hz = []; for (let z = 0; z <= 360; z += 2) hz.push(V(0, z));
   stroke(hz, 1.4, col('hor', 0.7));
+
+  // Trajetórias do dia escolhido (Sol, Lua e centro da Via Láctea)
+  const PT = pathsFor();
+  if (PT) {
+    for (const [pts, key, dash, a] of [[PT.sun, 'sun', [2, 4], 0.9], [PT.moon, 'moon', [6, 5], 0.9], [PT.core, 'mw', [1, 4], 0.7]]) {
+      stroke(pts.map(p => V(p.alt, p.az)), 1.2, col(key, a), dash);
+    }
+  }
 
   // Linhas de constelação
   if (S.lines) {
@@ -298,6 +327,16 @@ function draw() {
       const r = Math.max(10, F * 0.025);
       ctx.fillStyle = rgbStr(cc('sun'), 0.22); ctx.beginPath(); ctx.arc(q[0], q[1], r * 2.4, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = rgbStr(cc('sun'), 1); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // Ponto marcado na paisagem (mira em terra)
+  if (S.land) {
+    const lq = Pv(V(S.land.alt, S.land.az));
+    if (lq) {
+      ctx.strokeStyle = col('acc', 0.95); ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(lq[0] - 9, lq[1]); ctx.lineTo(lq[0] + 9, lq[1]); ctx.moveTo(lq[0], lq[1] - 9); ctx.lineTo(lq[0], lq[1] + 9); ctx.stroke();
+      ctx.font = '11px -apple-system,system-ui,sans-serif'; ctx.fillStyle = col('txt', 0.9);
+      ctx.fillText('ponto da paisagem', lq[0] + 12, lq[1] + 14);
     }
   }
   // Lua, com a parte iluminada voltada para o Sol
@@ -445,6 +484,81 @@ function openMoon() {
   openSheet(`<h2>${ph.name}</h2><div class="sub">${Math.round(ph.illum * 100)}% iluminada · nascer ${fmtT(rs.rise)} · pôr ${fmtT(rs.set)}</div><table>${rows.join('')}</table>`);
 }
 
+// ---------- planejador (estilo PhotoPills) ----------
+const fmtM = m => m === Infinity ? 'infinito' : (m < 1 ? `${Math.round(m * 100)} cm` : `${m.toFixed(1).replace('.', ',')} m`);
+const fmtS = s => s < 60 ? `${s.toFixed(1).replace('.', ',')} s` : `${(s / 60).toFixed(1).replace('.', ',')} min`;
+const localDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+// Escala de 9 faixas da influência da Lua: a faixa atual fica destacada.
+function scaleHTML(step) {
+  return '<div class="scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => {
+    const a = (1 - 0.85 * k / 8).toFixed(2);
+    return `<div><i class="${k === step ? 'on' : ''}" style="background:rgba(190,205,255,${a})"></i><small>${Math.floor(k * 12.5)}%</small></div>`;
+  }).join('') + '</div>';
+}
+function openDay() {
+  const d = planDay(), P = dayPlan(d, S.lat, S.lon), inf = moonInfluence(now(), S.lat, S.lon);
+  const ev = P.events.map(e => `<tr><td>${fmtT(e.t)}</td><td>${e.text}</td></tr>`).join('') || '<tr><td colspan="2">Sem eventos neste dia</td></tr>';
+  const wn = P.windows.map(w => `<tr><td>${fmtT(w.a)} – ${fmtT(w.b)}</td><td>${w.text}</td></tr>`).join('') || '<tr><td colspan="2">Nenhuma janela neste dia</td></tr>';
+  openSheet(`<h2>Planejador do dia</h2>
+    <div class="sub">${d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })} · ${S.lat.toFixed(2)}°, ${S.lon.toFixed(2)}°</div>
+    <label>Dia<input type="date" id="pdate" value="${localDate(d)}"></label>
+    <h3>Eventos</h3><table>${ev}</table>
+    <h3>Janelas de luz</h3><table>${wn}</table>
+    <h3>Influência da Lua agora: ${inf.pct}%</h3>${scaleHTML(inf.step)}
+    <div class="sub">Quanto mais clara a faixa, menos a Lua atrapalha a Via Láctea. A faixa destacada é a de agora.</div>`);
+}
+const TGT_NAMES = Object.keys(TARGETS);
+function openAlign() {
+  const L = S.land || { az: 180, alt: 10 };
+  openSheet(`<h2>Alinhamento com a paisagem</h2>
+    <div class="sub">Descubra quando o alvo passa sobre um ponto fixo do terreno. Para usar um ponto real, aponte a câmera para ele e toque em "Marcar ponto na paisagem".</div>
+    <label>Alvo<select id="aT">${TGT_NAMES.map(n => `<option>${n}</option>`).join('')}</select></label>
+    <div class="two"><label>Azimute (°)<input type="number" id="aAz" step="0.1" value="${L.az.toFixed(1)}"></label>
+    <label>Altura (°)<input type="number" id="aAlt" step="0.1" value="${L.alt.toFixed(1)}"></label></div>
+    <div class="two"><label>Tolerância (°)<input type="number" id="aTol" step="0.1" value="1"></label>
+    <label>Período (dias)<input type="number" id="aDays" value="60"></label></div>
+    <div class="act"><button class="pill primary" data-do="calc">Calcular</button><button class="pill" data-do="close">Fechar</button></div>
+    <div id="aRes"></div>`);
+}
+function runAlign() {
+  const name = $('aT').value, L = { az: +$('aAz').value, alt: +$('aAlt').value };
+  const tol = +$('aTol').value || 1, days = Math.min(365, +$('aDays').value || 60);
+  const hits = findAlignments(TARGETS[name], L, S.lat, S.lon, now(), days, tol);
+  $('aRes').innerHTML = hits.length
+    ? `<h3>${hits.length} passagem(ns)</h3><table>${hits.slice(0, 60).map(h => `<tr><td>${h.t.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} ${fmtT(h.t)}</td><td>${name}<br><small>az ${h.az.toFixed(1)}° · alt ${h.alt.toFixed(1)}° · ${Math.round(h.sep * 60)}′ do ponto</small></td></tr>`).join('')}</table>`
+    : '<div class="sub">Nenhum alinhamento dentro da tolerância neste período.</div>';
+}
+function openDof() {
+  openSheet(`<h2>Profundidade de campo e exposição</h2>
+    <div class="sub">Valores para planejar o foco e o tempo máximo sem rastro das estrelas.</div>
+    <div class="two"><label>Focal (mm)<input type="number" id="dF" value="85"></label>
+    <label>Abertura (f/)<input type="number" id="dN" step="0.1" value="1.8"></label></div>
+    <div class="two"><label>Objeto a (m)<input type="number" id="dD" value="20"></label>
+    <label>Sensor<select id="dC"><option value="1">Full frame</option><option value="1.5">APS-C</option></select></label></div>
+    <label>Pixel do sensor (µm)<input type="number" id="dP" step="0.1" value="6"></label>
+    <div class="act"><button class="pill primary" data-do="calcDof">Calcular</button></div>
+    <div id="dRes"></div>`);
+}
+function runDof() {
+  const f = +$('dF').value, N = +$('dN').value, D = +$('dD').value, crop = +$('dC').value, p = +$('dP').value;
+  if (!(f > 0 && N > 0 && D > 0)) { toast('Preencha focal, abertura e distância'); return; }
+  const d = dofInfo(f, N, D, crop), e = exposure(f, N, crop, p);
+  $('dRes').innerHTML = `<h3>Profundidade de campo</h3><div class="kv">
+    <span>Hiperfocal</span><span>${fmtM(d.H)}</span>
+    <span>Nítido de</span><span>${fmtM(d.near)}</span>
+    <span>Até</span><span>${fmtM(d.far)}</span></div>
+    <h3>Exposição máxima sem rastro</h3><div class="kv">
+    <span>Regra dos 500</span><span>${fmtS(e.r500)}</span>
+    <span>Regra NPF</span><span>${fmtS(e.npf)}</span></div>
+    <div class="sub">Para céu com foco no infinito, a hiperfocal dá o melhor equilíbrio. Confirme o foco com a tela ampliada.</div>`;
+}
+function markLandmark() {
+  if (!AR || !sensor.ok) { toast('Ative a câmera e espere o sensor responder'); return; }
+  const [fa, fz] = vecAltAz(sensor.f);
+  S.land = { alt: fa - S.dalt, az: norm360(fz - S.daz) }; save();
+  toast(`Ponto marcado: az ${S.land.az.toFixed(1)}° · alt ${S.land.alt.toFixed(1)}°`);
+}
+
 // ---------- busca ----------
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function renderResults(q) {
@@ -545,13 +659,15 @@ document.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => {
 });
 document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => {
   $('drawer').classList.remove('open');
-  ({ list: openList, moon: openMoon, time: openTime })[b.dataset.sheet]();
+  ({ list: openList, moon: openMoon, time: openTime, day: openDay, align: openAlign, dof: openDof })[b.dataset.sheet]();
 });
 document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
   if (b.dataset.act === 'align') {
     if (!SEL) { toast('Toque em um objeto no céu primeiro'); return; }
     alignTo(SEL);
   } else if (b.dataset.act === 'resetAlign') { S.dalt = 0; S.daz = 0; save(); toast('Alinhamento zerado'); }
+  else if (b.dataset.act === 'mark') markLandmark();
+  else if (b.dataset.act === 'clearLand') { S.land = null; save(); toast('Ponto removido'); }
 });
 $('lens').onchange = e => { S.lens = e.target.value; save(); syncUI(); };
 $('ov').oninput = e => { S.ov = +e.target.value; save(); };
@@ -565,6 +681,11 @@ $('sheet').addEventListener('click', e => {
   else if (d === 'align') alignTo(b.dataset.name);
   else if (d === 'shift') { OFF += +b.dataset.h; SKYT = 0; openTime(); }
   else if (d === 'now') { OFF = 0; SKYT = 0; openTime(); }
+  else if (d === 'calc') runAlign();
+  else if (d === 'calcDof') runDof();
+});
+$('sheet').addEventListener('change', e => {
+  if (e.target.id === 'pdate') { S.pday = e.target.value; PATHS = null; save(); openDay(); }
 });
 document.addEventListener('click', e => {
   const r = e.target.closest('#sheet tr[data-do="info"]');
