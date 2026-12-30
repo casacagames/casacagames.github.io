@@ -1,23 +1,15 @@
-// Service worker: guarda o app inteiro para uso offline.
-const CACHE = 'ceu-v6';
-const ASSETS = ['./', 'index.html', 'astro.js', 'data.js', 'planner.js', 'app.js', 'manifest.json', 'icon.svg'];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
-});
-
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then((res) => {
-      if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
-      return res;
-    }).catch(() => caches.match('index.html')))
-  );
+// Offline: tenta a versão nova na rede e, sem sinal, abre a cópia guardada.
+const CACHE = 'ceu-v7';
+const ARQ = ['./', 'index.html', 'data.js?v=7', 'ceu-dados.js?v=7', 'astro.js?v=7', 'nucleo.js?v=7', 'app.js?v=7', 'manifest.json', 'icon.svg', 'LICENCAS.txt'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('ceu-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const guardado = await caches.match(e.request);
+    if (guardado && e.request.url.includes('?v=')) return guardado;
+    const rede = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const k = r.clone(); caches.open(CACHE).then(c => c.put(e.request, k)); } return r; });
+    if (!guardado) return rede.catch(() => caches.match('index.html'));
+    return Promise.race([rede.catch(() => guardado), new Promise(ok => setTimeout(() => ok(guardado), 2500))]);
+  })());
 });

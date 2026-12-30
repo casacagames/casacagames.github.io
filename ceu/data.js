@@ -20,13 +20,13 @@ const STARS = [
   ["Megrez",12.2572,57.033,3.31],["Phecda",11.8972,53.695,2.44],["Merak",11.0307,56.382,2.37],
   ["Mizar",13.3988,54.925,2.27],["Nunki",18.9211,-26.297,2.02],["Ascella",19.0437,-29.880,2.60],
   ["Tarazed",19.7710,10.613,2.72],["Sabik",17.1729,-15.725,2.43],["Rasalhague",17.5822,12.560,2.08],
-  ["Eltanin",17.9435,51.489,2.23],["Sheliak",18.3503,33.363,3.52],["Dschubba",16.0055,-22.622,2.32],
+  ["Eltanin",17.9435,51.489,2.23],["Sheliak",18.8347,33.363,3.52],["Dschubba",16.0055,-22.622,2.32],
   ["Wezen",7.1399,-26.393,1.84],["Adhara",6.9771,-28.972,1.50],["Aludra",7.4017,-29.303,2.45],
   ["Naos",8.0597,-40.003,2.25],["Suhail",9.1334,-43.433,2.21],["Avior",8.3750,-59.510,1.86],
   ["Miaplacidus",9.2200,-69.717,1.68],["Menkent",14.1114,-36.370,2.06],["Zubenelgenubi",14.8479,-16.042,2.75],
-  ["Zubeneschamali",15.5833,-9.383,2.61],["Unukalhai",15.7381,6.426,2.65],["Kaus Media",18.3497,-25.422,2.70],
+  ["Zubeneschamali",15.2835,-9.383,2.61],["Unukalhai",15.7381,6.426,2.65],["Kaus Borealis",18.4662,-25.422,2.70],
   ["Sargas",17.6221,-42.998,1.87],["Ankaa",0.4380,-42.306,2.40],["Diphda",0.7265,-17.987,2.02],
-  ["Mirzam",6.3783,-17.956,1.98],["Sheratan",1.9100,19.729,2.64],["Menkar",3.0380,4.090,2.53],
+  ["Mirzam",6.3783,-17.956,1.98],["Sheratan",1.9107,20.808,2.64],["Menkar",3.0380,4.090,2.53],
   ["Algenib",0.2206,15.184,2.83],["Alhena",6.6285,16.399,1.93],["Tejat",6.3825,22.507,2.87],
   ["Sadalsuud",21.5260,-5.571,2.91],["Sadalmelik",22.0964,-0.320,2.96],["Alderamin",21.3096,62.586,2.51],
   ["Gamma Cas",0.9451,60.717,2.47],["Ruchbah",1.4303,60.235,2.68],["Imai",12.2520,-58.749,2.80],
@@ -35,58 +35,15 @@ const STARS = [
   ["Elnath",5.4382,28.608,1.65],["Menkalinan",5.9921,44.948,1.90]
 ];
 
-// Ligações de constelações (pares de nomes de estrelas acima).
-const LINES = [
-  ["Betelgeuse","Bellatrix"],["Bellatrix","Mintaka"],["Mintaka","Alnilam"],["Alnilam","Alnitak"],
-  ["Betelgeuse","Alnitak"],["Rigel","Mintaka"],["Saiph","Alnitak"],
-  ["Dubhe","Merak"],["Merak","Phecda"],["Phecda","Megrez"],["Megrez","Dubhe"],["Megrez","Alioth"],
-  ["Alioth","Mizar"],["Mizar","Alkaid"],
-  ["Caph","Schedar"],["Schedar","Gamma Cas"],["Gamma Cas","Ruchbah"],
-  ["Acrux","Gacrux"],["Mimosa","Imai"],
-  ["Dschubba","Antares"],["Antares","Sabik"],["Shaula","Sargas"],
-  ["Regulus","Algieba"],["Algieba","Denebola"],
-  ["Deneb","Sadr"],["Sadr","Albireo"],["Sadr","Fawaris"],
-  ["Vega","Sheliak"],["Sheliak","Sulafat"],
-  ["Altair","Tarazed"],["Altair","Alshain"],
-  ["Kaus Media","Kaus Australis"],["Kaus Australis","Nunki"],["Nunki","Ascella"],["Ascella","Kaus Media"],
-  ["Castor","Pollux"],["Castor","Tejat"],["Pollux","Alhena"],
-  ["Aldebaran","Elnath"],["Capella","Menkalinan"],["Capella","Elnath"],
-  ["Sirius","Mirzam"],["Mirzam","Adhara"],["Adhara","Wezen"],["Wezen","Aludra"],
-  ["Rigil Kentaurus","Hadar"],["Hadar","Menkent"],
-  ["Markab","Scheat"],["Scheat","Alpheratz"],["Alpheratz","Algenib"],["Algenib","Markab"],
-  ["Alpheratz","Mirach"],["Mirfak","Algol"],["Zubenelgenubi","Zubeneschamali"],["Spica","Porrima"],
-  ["Hamal","Sheratan"],["Sadalsuud","Sadalmelik"],["Menkar","Diphda"]
-];
-
-// Rótulos de constelações (texto, estrela-âncora).
-const CONST_LABELS = [
-  ["Órion","Mintaka"],["Ursa Maior","Dubhe"],["Ursa Menor","Polaris"],["Cassiopeia","Schedar"],
-  ["Cruzeiro do Sul","Acrux"],["Escorpião","Antares"],["Leão","Regulus"],["Cisne","Deneb"],
-  ["Lira","Vega"],["Águia","Altair"],["Sagitário","Nunki"],["Gêmeos","Castor"],["Touro","Aldebaran"],
-  ["Cocheiro","Capella"],["Cão Maior","Sirius"],["Centauro","Rigil Kentaurus"],["Pégaso","Markab"],
-  ["Andrômeda","Alpheratz"],["Perseu","Mirfak"],["Libra","Zubenelgenubi"],["Virgem","Spica"],
-  ["Áries","Hamal"],["Aquário","Sadalmelik"]
-];
-
-// Objetos de céu profundo: nome, AR (h), Dec (°), mag.
+// Céu profundo: nome, AR (h), Dec (°), mag, tamanho aparente (°), tipo (n nebulosa, g galáxia, a aglomerado).
 const DSO = [
-  ["M42 Nebulosa de Órion",5.588,-5.39,4.0],["M31 Andrômeda",0.712,41.27,3.4],["M45 Plêiades",3.790,24.12,1.6],
-  ["M44 Presépio",8.668,19.67,3.7],["M13 Hércules",16.695,36.46,5.8],["M8 Laguna",18.063,-24.38,6.0],
-  ["M20 Trífida",18.043,-23.03,6.3],["M16 Nebulosa da Águia",18.313,-13.79,6.0],["M17 Ômega",18.347,-16.18,6.0],
-  ["M7 Ptolomeu",17.897,-34.79,3.3],["M6 Borboleta",17.668,-32.22,4.2],["M4",16.393,-26.53,5.6],
-  ["M22",18.455,-23.90,5.1],["M33 Triângulo",1.564,30.66,5.7],["M1 Caranguejo",5.575,22.01,8.4],
-  ["M27 Haltere",19.994,22.72,7.5],["M57 Anel",18.893,33.03,8.8],["M81",9.926,69.07,6.9],
-  ["M82",9.931,69.68,8.4],["M51",13.498,47.20,8.4],["M104 Sombrero",12.666,-11.62,8.0],
-  ["M101",14.054,54.35,7.9],["M3",13.703,28.38,6.2],["M5",15.310,2.08,5.7],
-  ["M11 Pato Selvagem",18.851,-6.27,6.3],["M78",5.776,0.08,8.3],["NGC 2237 Roseta",6.53,4.95,9.0],
-  ["NGC 3372 Eta Carinae",10.75,-59.87,3.0],["ω Centauri",13.447,-47.48,3.9],["47 Tucanae",0.4,-72.08,4.0],
-  ["NGC 4755 Caixa de Joias",12.894,-60.33,4.2],["NGC 869 Duplo Aglomerado",2.35,57.14,4.3],
-  ["NGC 7000 América do Norte",20.98,44.33,4.0],["LMC Grande Nuvem",5.39,-69.75,0.9],
-  ["SMC Pequena Nuvem",0.87,-72.8,2.7]
+["Nebulosa de Órion · M42",5.588,-5.39,4.0,1.1,"n"],["Eta Carinae · NGC 3372",10.752,-59.87,3.0,2,"n"],["Laguna · M8",18.06,-24.38,5.8,1.3,"n"],["Trífida · M20",18.045,-23.03,6.3,0.5,"n"],
+["Águia · M16",18.313,-13.79,6.0,0.6,"n"],["Ômega · M17",18.347,-16.18,6.0,0.6,"n"],["Roseta · NGC 2237",6.53,4.95,9.0,1.3,"n"],["Cabeça de Cavalo",5.683,-2.46,7.3,0.9,"n"],["América do Norte · NGC 7000",20.98,44.33,5,2,"n"],
+["Rho Ophiuchi",16.43,-24.2,5,4,"n"],["Pata de Gato · NGC 6334",17.34,-35.9,7,0.6,"n"],["Hélice · NGC 7293",22.494,-20.84,7.6,0.4,"n"],["Tarântula · NGC 2070",5.644,-69.1,7.3,0.6,"n"],["Galinha Fugitiva · IC 2944",11.6,-63.0,6,1.2,"n"],
+["Véu · NGC 6992",20.85,31.2,7,2.5,"n"],["Haltere · M27",19.994,22.72,7.5,0.13,"n"],["Anel · M57",18.893,33.03,8.8,0.05,"n"],["Caranguejo · M1",5.575,22.01,8.4,0.1,"n"],
+["Grande Nuvem de Magalhães",5.39,-69.75,0.9,9,"g"],["Pequena Nuvem de Magalhães",0.877,-72.8,2.7,4.5,"g"],["Andrômeda · M31",0.712,41.27,3.4,3,"g"],["Triângulo · M33",1.564,30.66,5.7,1.1,"g"],["Escultor · NGC 253",0.793,-25.29,7.2,0.45,"g"],["Centaurus A · NGC 5128",13.425,-43.02,6.8,0.4,"g"],
+["Sombrero · M104",12.666,-11.62,8.0,0.14,"g"],["Cata-vento · M101",14.054,54.35,7.9,0.45,"g"],["Redemoinho · M51",13.498,47.2,8.4,0.18,"g"],["M81",9.926,69.07,6.9,0.4,"g"],["Cata-vento do Sul · M83",13.617,-29.87,7.5,0.2,"g"],
+["Plêiades · M45",3.79,24.12,1.6,1.8,"a"],["Presépio · M44",8.668,19.67,3.7,1.5,"a"],["Ômega Centauri",13.447,-47.48,3.9,0.6,"a"],["47 Tucanae",0.401,-72.08,4.0,0.5,"a"],["Caixa de Joias · NGC 4755",12.894,-60.33,4.2,0.17,"a"],
+["Ptolomeu · M7",17.897,-34.79,3.3,1.3,"a"],["Borboleta · M6",17.668,-32.22,4.2,0.4,"a"],["Pato Selvagem · M11",18.851,-6.27,6.3,0.23,"a"],["Hércules · M13",16.695,36.46,5.8,0.33,"a"],["M22",18.607,-23.9,5.1,0.5,"a"],["M4",16.393,-26.53,5.6,0.6,"a"],["Duplo de Perseu · NGC 869",2.35,57.14,4.3,1,"a"]
 ];
-
-// Magnitudes aproximadas dos planetas (variam; valores típicos).
-const PLANET_MAG = { Mercury: 0, Venus: -4, Mars: 1, Jupiter: -2, Saturn: 0.5, Uranus: 5.8, Neptune: 7.9 };
-const PLANET_PT = { Mercury: 'Mercúrio', Venus: 'Vênus', Mars: 'Marte', Jupiter: 'Júpiter', Saturn: 'Saturno', Uranus: 'Urano', Neptune: 'Netuno' };
-
-if (typeof module !== 'undefined' && module.exports) module.exports = { STARS, LINES, CONST_LABELS, DSO, PLANET_MAG, PLANET_PT };
+if (typeof module !== 'undefined' && module.exports) module.exports = { STARS, DSO };

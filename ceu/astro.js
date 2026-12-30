@@ -45,10 +45,23 @@ function geo(name, d) {
   const s = helio(EL.Sun, d);
   if (name === 'Sun') return { lon: Math.atan2(s.y, s.x), lat: 0, r: s.r };
   if (name === 'Moon') {
-    const m = helio(EL.Moon, d);
-    return { lon: Math.atan2(m.y, m.x), lat: Math.atan2(m.z, Math.hypot(m.x, m.y)), r: m.r };
+    const m = helio(EL.Moon, d), S = x => Math.sin(x * RAD), C = x => Math.cos(x * RAD);
+    // Principais perturbações da órbita da Lua (evecção, variação, equação anual...).
+    const Ms = pv(EL.Sun.M, d), Mm = pv(EL.Moon.M, d), Nm = pv(EL.Moon.N, d);
+    const Ls = Ms + pv(EL.Sun.w, d), Lm = Mm + Nm + pv(EL.Moon.w, d), D = Lm - Ls, F = Lm - Nm;
+    const dl = -1.274 * S(Mm - 2 * D) + 0.658 * S(2 * D) - 0.186 * S(Ms) - 0.059 * S(2 * Mm - 2 * D) - 0.057 * S(Mm - 2 * D + Ms) + 0.053 * S(Mm + 2 * D)
+      + 0.046 * S(2 * D - Ms) + 0.041 * S(Mm - Ms) - 0.035 * S(D) - 0.031 * S(Mm + Ms) - 0.015 * S(2 * F - 2 * D) + 0.011 * S(Mm - 4 * D);
+    const db = -0.173 * S(F - 2 * D) - 0.055 * S(Mm - F - 2 * D) - 0.046 * S(Mm + F - 2 * D) + 0.033 * S(F + 2 * D) + 0.017 * S(2 * Mm + F);
+    return { lon: Math.atan2(m.y, m.x) + dl * RAD, lat: Math.atan2(m.z, Math.hypot(m.x, m.y)) + db * RAD, r: m.r - 0.58 * C(Mm - 2 * D) - 0.46 * C(2 * D) };
   }
   const p = helio(EL[name], d);
+  if (name === 'Jupiter' || name === 'Saturn') { // perturbação mútua
+    const j = pv(EL.Jupiter.M, d), q = pv(EL.Saturn.M, d), S = x => Math.sin(x * RAD), C = x => Math.cos(x * RAD);
+    const k = (name === 'Jupiter'
+      ? -0.332 * S(2 * j - 5 * q - 67.6) - 0.056 * S(2 * j - 2 * q + 21) + 0.042 * S(3 * j - 5 * q + 21) - 0.036 * S(j - 2 * q) + 0.022 * C(j - q) + 0.023 * S(2 * j - 3 * q + 52) - 0.016 * S(j - 5 * q - 69)
+      : 0.812 * S(2 * j - 5 * q - 67.6) - 0.229 * C(2 * j - 4 * q - 2) + 0.119 * S(j - 2 * q - 3) + 0.046 * S(2 * j - 6 * q - 69) + 0.014 * S(j - 3 * q + 32)) * RAD;
+    const x0 = p.x; p.x = x0 * Math.cos(k) - p.y * Math.sin(k); p.y = x0 * Math.sin(k) + p.y * Math.cos(k);
+  }
   const x = p.x + s.x, y = p.y + s.y, z = p.z;
   return { lon: Math.atan2(y, x), lat: Math.atan2(z, Math.hypot(x, y)), r: Math.hypot(x, y, z) };
 }
